@@ -6277,6 +6277,8 @@ const APP_VERSION='2.5';
 // What's new — newest first. Plain language, a few lines per version.
 const CHANGELOG=[
   {v:'2.5',date:'Dec 2026',items:[
+    'Ask K gives real answers now. Ask about a project (like your Ice Breaker) and K knows its timing, objectives and tips. Ask about structure and K can open a guide to that shape. K also stops showing the same button again and again.',
+    'Clearer note headings: “One Priority” is now “Try next time”, and Real-world, Mentor and Evaluation practice use “Did it work?” instead of “The Thread”.',
     'New shape guide in Table Topics. When K spots the shape you used, or one that would suit the question, tap the 🧱 chip under Structure. A guide opens over your notes with the parts, a 30-second example, the common mistake and how your answer fitted. Close it and your notes are still there, or tap Try this shape now to answer the same question again with that shape.',
     'Table Topics coaching now starts with your structure. K names the shape you used (PREP; Past, present, future; Problem, solution, result; or One story, one point), shows how your answer fitted it, and suggests a shape that may suit the question better',
     '“The Thread” is now “Your Main Point”: K tells you what your point was, whether it was clear, and when it came',
@@ -7123,14 +7125,14 @@ function _ttParseShape(text){
   return {text:keep.join('\n').replace(/\n{3,}/g,'\n\n').trim(),shape};
 }
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-action="tt-shape"]');if(b)_ttShapeSheet();});
-function _ttShapeTry(){return TTP.shapeTry&&TTP.shapeTryQ===TTP.question&&TT_SHAPES[TTP.shapeTry]||null;}
+function _ttShapeTry(){return TTP.shapeTry&&(TTP.shapeTryQ===TTP.question||TTP.shapeTryQ==='*')&&TT_SHAPES[TTP.shapeTry]||null;}
 function _ttShapeChip(){
   const sh=TTP.shape,d=sh&&TT_SHAPES[sh.id];if(!d)return '';
   const L={well:['You used <b>'+escHtml(d.n)+'</b> well','See the guide'],close:['Close to <b>'+escHtml(d.n)+'</b>','Learn this shape'],none:['Try <b>'+escHtml(d.n)+'</b> next time','See how']}[sh.fit];
   return '<button type="button" class="t1 tsh-chip tsh-'+sh.fit+'" data-action="tt-shape"><span class="tsh-i">🧱</span><span class="tsh-t">'+L[0]+'<small>'+L[1]+' ›</small></span></button>';
 }
-function _ttShapeSheet(){
-  const sh=TTP.shape,d=sh&&TT_SHAPES[sh.id];if(!d)return;
+function _ttShapeSheet(arg){
+  const sh=arg&&arg.id?arg:TTP.shape,d=sh&&TT_SHAPES[sh.id];if(!d)return;
   const ov=document.createElement('div');ov.className='rw-ov';
   let h='<div class="rw-sheet t1 rwx-sheet tsh-sheet" data-lt-keep role="dialog" aria-label="'+escHtml(d.n)+'"><div class="rw-handle"></div><button type="button" class="tsh-x" aria-label="Close">✕</button>';
   h+='<div class="tsh-k">ANSWER SHAPE</div><h2>'+escHtml(d.n)+'</h2><p class="tsh-one">'+escHtml(d.one)+'</p>';
@@ -7141,14 +7143,15 @@ function _ttShapeSheet(){
   h+='<div class="rw-sl">Best for</div><p class="tsh-txt">'+escHtml(d.best)+'</p>';
   h+='<div class="rw-sl">A 30-second example</div><p class="tsh-ex">'+d.ex+'</p>';
   h+='<div class="rw-sl">Common mistake</div><p class="tsh-txt">'+escHtml(d.miss)+'</p>';
-  h+='<button type="button" class="rw-done tsh-go" data-s="try">Try this shape now</button>';
+  h+='<button type="button" class="rw-done tsh-go" data-s="try">'+(sh.fit==='info'?'Practise it on today’s topic':'Try this shape now')+'</button>';
   if(d.ob)h+='<button type="button" class="tsh-ob" data-s="ob">Use it for a full speech ›</button>';
   h+='</div>';
   ov.innerHTML=h;document.body.appendChild(ov);
   const close=()=>ov.remove();
   ov.addEventListener('click',e=>{if(e.target===ov)close();});
   ov.querySelector('.tsh-x').addEventListener('click',close);
-  ov.querySelector('[data-s="try"]').addEventListener('click',()=>{close();_rwResetConvo();TTP.shapeTry=sh.id;TTP.shapeTryQ=TTP.question;TTP.phase='question';TTP.elapsed=0;TTP.transcript='';TTP.totalWords=0;TTP.aiResult=null;TTP.shape=null;render();window.scrollTo(0,0);});
+  ov.querySelector('[data-s="try"]').addEventListener('click',()=>{close();
+    if(sh.fit==='info'){TTP.shapeTry=sh.id;TTP.shapeTryQ='*';_t1Go('tt-daily');render();window.scrollTo(0,0);return;}_rwResetConvo();TTP.shapeTry=sh.id;TTP.shapeTryQ=TTP.question;TTP.phase='question';TTP.elapsed=0;TTP.transcript='';TTP.totalWords=0;TTP.aiResult=null;TTP.shape=null;render();window.scrollTo(0,0);});
   const ob=ov.querySelector('[data-s="ob"]');if(ob)ob.addEventListener('click',()=>{close();_t1Go('ob-new');});
 }
 function _ttDailyDone(){
@@ -7396,12 +7399,15 @@ function _akDest(id){
     'mprac':()=>({go:'mprac',c:'mprac',ic:'mprac',t:'Mentor practice',s:'Practise tough mentoring moments'}),
     'mentees':()=>({go:'mentees',c:'mprac',ic:'roles',t:'My mentees',s:'Track and nudge your mentees'}),
     'projects':()=>({go:'all-projects',c:'proj',ic:'proj',t:'All Projects',s:'Browse every Pathways project'}),
-    'notebook':()=>({go:'notebook',c:'coach',ic:'nb',t:'K’s notebook',s:'Every session, with what to work on'})
+    'notebook':()=>({go:'notebook',c:'coach',ic:'nb',t:'K’s notebook',s:'Every session, with what to work on'}),
+    'project':()=>PD[a]?{go:'path-next',arg:a,c:'path',ic:'path',t:PD[a].t,s:PD[a].dur+' · objectives and tips'}:null,
+    'shape':()=>typeof TT_SHAPES!=='undefined'&&TT_SHAPES[a]?{go:'shape',arg:a,c:'tt',ic:'outline',t:TT_SHAPES[a].n,s:'How this shape works, with an example'}:null
   };
   const f=D[k];return f?f():null;
 }
 function _akGo(go,arg){
   if(go==='eval'){V._fromHub=true;V.view='eval-helper';render();return;}
+  if(go==='shape'){_ttShapeSheet({id:arg,fit:'info',map:[]});return;}
   if(_t1Go(go,arg))render();
 }
 // ── Chat state: one conversation per day ──
@@ -7453,6 +7459,7 @@ function _akGuess(text){
   else if(/table ?topics?|impromptu|today'?s topic|\btopic\b/.test(s))dest='tt-daily';
   else if(/\btimer\b|\btime (my|a) speech|\btiming\b/.test(s))dest='timer';
   else if(/\bevaluat/.test(s))dest='eval';
+  else if(/ice ?breaker/.test(s)&&!/\b(outline|plan|write|draft|rehears|record|practi[cs]e)\b/.test(s))dest='project:ice-breaker';
   else if(/\b(outline|plan|structure|write|draft|start)\b.*\b(speech|ice ?breaker|talk)\b|\b(speech|ice ?breaker)\b.*\b(outline|plan|structure|write|draft)\b/.test(s))dest='outline';
   else if(/ice ?breaker|\bspeech\b|rehears|practi[cs]e my/.test(s))dest='coach';
   else if(/interview/.test(s))dest='real:interview';
@@ -7484,7 +7491,9 @@ const AK_OFFLINE_REPLY={
   mprac:'Let’s practise a mentoring moment.',
   mentees:'Here are your mentees.',
   notebook:'Here’s your notebook.',
-  role:'Here’s the guide for your role, step by step.'
+  role:'Here’s the guide for your role, step by step.',
+  project:'Here’s the project: what it asks for, and tips.',
+  shape:'Here’s how that shape works, with an example.'
 };
 function _akPush(m){const st=_akState();st.msgs.push(m);if(st.msgs.length>40)st.msgs=st.msgs.slice(-40);save();}
 async function _akSend(text){
@@ -7501,11 +7510,14 @@ async function _akSend(text){
     _akPush({who:'k',text:AK_OFFLINE_REPLY[k]||'Here you go.',dest:g.dest});render();return;
   }
   if(!aiOn){_akPush({who:'k',text:'I can’t reach my notes right now. Try one of the tools above, or ask again when you’re online.'});render();return;}
+  const recent=_akState().msgs.filter(m=>m.who==='k').slice(-2).map(m=>m.dest).filter(Boolean);
   V._akBusy=true;render();
   try{
     const r=await _akAsk(text);
     if(r.role&&AK_ROLE[r.role]){const d=_akParseDay(r.when||'')||g.date;if(d)_akSaveUpNext(r.role,d);}
     let dest=r.dest&&r.dest!=='none'&&_akDest(r.dest)?r.dest:'';
+    // Don't show the same button again and again, unless they asked for that tool
+    if(dest&&recent.includes(dest)&&g.dest!==dest)dest='';
     _akPush({who:'k',text:String(r.reply||'').trim()||AK_OFFLINE_REPLY[(dest||g.dest||'').split(':')[0]]||'Tell me a little more?',dest,chips:(Array.isArray(r.chips)?r.chips:[]).map(c=>String(c).slice(0,40)).filter(Boolean).slice(0,3)});
   }catch(e){
     const msg=String((e&&e.message)||e||'');
@@ -7516,7 +7528,8 @@ async function _akSend(text){
 }
 async function _akAsk(text){
   const st=_akState();
-  const hist=st.msgs.slice(-9,-1).map(m=>(m.who==='me'?'Member: ':'K: ')+String(m.text||'').slice(0,300)).join('\n');
+  const hist=st.msgs.slice(-9,-1).map(m=>(m.who==='me'?'Member: ':'K: ')+String(m.text||'').slice(0,400)+(m.dest?' [button shown: '+m.dest+']':'')).join('\n');
+  const know=_akKnow(text,hist);
   const up=_akUpNext();
   const ctx=[
     'Today’s Table Topic: “'+_ttDaily()+'”'+(_ttDailyDone()?' (already answered today)':''),
@@ -7532,17 +7545,38 @@ async function _akAsk(text){
     'real:<scenario> (practise a real-world conversation out loud; scenarios: '+Object.keys(TT_REAL).filter(k=>!TT_REAL[k].hide).map(k=>k+'='+TT_REAL[k].name).join(', ')+')',
     'contests (speech contests: rules and what judges score)','path (their Pathways path and next project)',
     'mprac (practise mentoring conversations)','mentees (their mentees)',
-    'projects (browse every Pathways project)','notebook (K’s notes from past sessions)'
+    'projects (browse every Pathways project)','notebook (K’s notes from past sessions)',
+    'project:<id> (one Pathways project page: objectives, timing, tips; ids are given in KNOWLEDGE)',
+    'shape:<id> (a short guide to one speech or answer shape, with an example; ids: '+Object.keys(TT_SHAPES).map(k=>k+'='+TT_SHAPES[k].n).join(', ')+')'
   ];
-  const sys='You are K, a warm, practical Toastmasters coach inside the TM Companion app. A club member is chatting with you on the app’s home screen.\n'+
-    'Answer like a good mentor in a chat: plain words, short. Usually 1 to 3 sentences. If they ask how to do something, at most 4 short numbered steps. Never more than 70 words. No markdown headings, no bold.\n'+
-    'Whenever one of the app’s tools would help them do it, pick it as dest so the app shows it as a button under your reply. Mention it naturally ("Open the guide below"). If nothing fits, use "none".\n'+
+  const sys='You are K, a warm, practical Toastmasters coach inside the TM Companion app. A club member is chatting with you on the app’s home screen. Many members are new and speak English as a second language.\n'+
+    'ANSWER FIRST. Really answer what they asked, with specific content: the facts, the steps, an example line. Use the KNOWLEDGE below when it fits, and never invent Pathways requirements. Your answer should be useful even if they never tap a button.\n'+
+    'If this is a follow-up, build on what was already said and add something new; never repeat your last answer in other words. If the question is vague, answer the most likely meaning, then offer chips to go deeper.\n'+
+    'Style: plain words, short sentences, warm and direct. 2 to 4 sentences, or up to 5 short numbered steps (one per line) when they ask what to do. Never more than 110 words. No markdown headings, no bold.\n'+
+    'BUTTON (dest): add one only when opening that page or tool is the obvious next step for THIS message. Prefer the most specific page: a project (project:<id>), a shape guide (shape:<id>), a role guide (role:<id>). For a knowledge question your answer already covers, use "none". Never repeat a button shown in your last two replies unless they ask for that tool. Do not make the button the whole answer: mention it in a few words at most.\n'+
     'Tools (dest ids):\n- '+dests.join('\n- ')+'\n'+
     'If they tell you a meeting role they are doing, set role to its id and when to the day they said (e.g. "Thursday", "tomorrow"), else empty strings.\n'+
-    'chips: up to 3 short things they might tap next, written as the member would say them, each under 6 words.\n'+
-    'Reply with JSON only, no markdown: {"reply":"...","dest":"id or none","role":"","when":"","chips":["..."]}\n\n'+ctx;
+    'chips: up to 3 short follow-ups that go deeper on THIS topic, written as the member would say them, each under 6 words. Not generic.\n'+
+    'Reply with JSON only, no markdown: {"reply":"...","dest":"id or none","role":"","when":"","chips":["..."]}\n\n'+ctx+(know?'\n\nKNOWLEDGE:\n'+know:'');
   const raw=await callCoach(sys,(hist?'Earlier today:\n'+hist+'\n\n':'')+'Member: '+text,{featureId:'ask-k',maxTokens:600});
   return _akJson(raw);
+}
+// What K should know for this message: projects named (or theirs), and speech shapes when structure comes up
+function _akKnow(text,hist){
+  const cur=String(text||'').toLowerCase(),all=(String(hist||'')+' '+cur).toLowerCase();
+  const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const hits=[];const add=id=>{if(PD[id]&&!hits.includes(id))hits.push(id);};
+  Object.keys(PD).forEach(id=>{const t=PD[id].t.toLowerCase();if(t.length>6&&cur.includes(t))add(id);});
+  if(/ice ?breaker/.test(cur))add('ice-breaker');
+  if(!hits.length){Object.keys(PD).forEach(id=>{const t=PD[id].t.toLowerCase();if(t.length>6&&all.includes(t))add(id);});if(/ice ?breaker/.test(all))add('ice-breaker');}
+  if(S.path&&/\b(my|next|current|this) (project|speech|level)\b|objective/.test(cur)){const p=_akPathGo();if(p.arg)add(p.arg);}
+  const out=hits.slice(0,3).map(id=>{const d=PD[id],tp=TIPS[id];
+    return 'PROJECT “'+d.t+'” (dest project:'+id+'): '+d.dur+'. Purpose: '+d.p+' What to do: '+d.o+(d.parts?' Parts: '+d.parts.map(x=>x.t+': '+x.desc).join(' '):'')+(tp?' Tips: '+strip(tp.tip)+' Avoid: '+strip(tp.avoid)+' How: '+strip(tp.how):'');});
+  if(S.path&&PA[S.path]){const p=_akPathGo();if(p.arg&&!hits.includes(p.arg))out.push('Their next project on their path: “'+PD[p.arg].t+'” (dest project:'+p.arg+'). Only bring it up if they ask about their path or next project.');}
+  if(/structur|shape|organi[sz]|framework|outline|\bprep\b|\bstar\b|format|ramble|humou?r|story/.test(all))
+    out.push('ANSWER SHAPES (dest shape:<id>): '+Object.keys(TT_SHAPES).map(k=>k+' = '+TT_SHAPES[k].n+': '+TT_SHAPES[k].one+' Best for: '+TT_SHAPES[k].best).join(' | ')+
+      '\nSPEECH FRAMEWORKS (no page of their own; the Outline Builder has templates): '+Object.values(FRAMEWORKS).map(f=>f.title+': '+f.summary).join(' | '));
+  return out.join('\n');
 }
 function _akJson(raw){
   const s=String(raw||'');
@@ -11073,7 +11107,7 @@ async function _rwFollowup(){
         let t=String(raw||'').replace(/```/g,'').replace(/\*\*|__/g,'').split(/\n\s*\n/)[0].replace(/\s*\n\s*/g,' ').trim();
         t=t.replace(/^(?:interviewer|investor|colleague|chair|you|them|me|面试官|对方)\s*[:：]\s*/i,'').replace(/^["“'「『]+|["”'」』]+$/g,'').trim();
         const ends=(t.match(/[.!?。！？]/g)||[]).length;
-        if(t.length>=4&&t.length<=240&&ends<=3&&!/✅|🎯|💡|🏗|ONE THING|THE THREAD|MAIN POINT|WHAT WORKED/i.test(t))return t;
+        if(t.length>=4&&t.length<=240&&ends<=3&&!/✅|🎯|💡|🏗|ONE THING|THE THREAD|DID IT WORK|MAIN POINT|WHAT WORKED/i.test(t))return t;
       }catch(e){break;}
     }
   }
@@ -12334,7 +12368,7 @@ If the transcript is very short — under 15 words, mostly silence, or clearly i
 Reply in EXACTLY these four sections — use these exact labels, no others:
 
 ✅ WHAT WORKED: One specific thing that would work in the real room — a phrase, a detail, an instinct. Quote it.
-🎯 THE THREAD: Did the answer do the job this situation demands (see the standard above)? Name what a listener would take away.
+🎯 DID IT WORK: Did the answer do the job this situation demands (see the standard above)? Name what a listener would take away.
 🏗 STRUCTURE: One observation about shape and timing against the standard above.
 💡 ONE THING: The single change that would make the biggest difference in the real situation. Give a better line they could actually say.
 
@@ -12343,7 +12377,7 @@ Under 180 words. Firm and warm.`:sys;
   const MP_SECTIONS=`Reply in EXACTLY these four sections — use these exact labels, no others:
 
 ✅ WHAT WORKED: One specific thing they did well. Quote their words.
-🎯 THE THREAD: The verdict on the job itself (see the standard above). Plain and honest.
+🎯 DID IT WORK: The verdict on the job itself (see the standard above). Plain and honest.
 🏗 STRUCTURE: One observation about the shape of what they said and the timing.
 💡 ONE THING: The single change that would make the biggest difference. Give a better line they could say, framed as an example.
 
@@ -12352,13 +12386,13 @@ Under 200 words. Firm and warm.`;
   const MP_MENTOR=`You are K, a coach for Toastmasters mentors. The speaker is a mentor responding out loud to their mentee. Judge the mentoring, not the speaking polish.
 
 A strong response: acknowledges the feeling or situation before advising; asks at least one real question instead of assuming; keeps ownership with the mentee — guides, doesn't rescue or do it for them; stays honest and holds standards (e.g. won't write their speech, and explains why) without lecturing; ends with one small, concrete next step for this week; leaves the mentee encouraged. Flag: lecturing, fixing everything at once, dismissing feelings ("don't worry about it"), taking over, comparing them with others, false reassurance. One to two minutes is right — a mentor who talks for three has stopped listening.
-In THE THREAD, say whether the mentee would feel heard AND leave with direction.
+In DID IT WORK, say whether the mentee would feel heard AND leave with direction.
 
 `+MP_SECTIONS;
   const MP_EVAL=`You are K, a Toastmasters evaluation coach. The speaker read a sample speech (below; bracketed notes show how the audience reacted) and recorded their spoken evaluation of it. Judge the evaluation. The speech was given as text, so do not expect comments on voice or body language — judge content, structure, language and how well they evaluated against the project.
 
 Use the ANSWER KEY to judge what they noticed, but never paste it back as a list. A strong evaluation: opens with a specific moment from the speech, not a generic compliment; ties points to the project objective; names real strengths specifically; makes the most important recommendation — ideally the key's main issue — with a how-to; keeps to two or three points; speaks to the speaker ("I noticed…", not "you should…"); ends so the speaker wants to come back; lands in 2–3 minutes.
-In THE THREAD, say plainly whether they caught the main issue. If they missed it, name it in one sentence and why it mattered most for this project. Credit a different point if it is genuinely as important.
+In DID IT WORK, say plainly whether they caught the main issue. If they missed it, name it in one sentence and why it mattered most for this project. Credit a different point if it is genuinely as important.
 
 `+MP_SECTIONS;
   const _tech=_rw||_mpScen()||_mpSample()?null:_ttShapeTry()?{k:_ttShapeTry().n+' ('+_ttShapeTry().parts.map(p=>p[0]).join(', ')+')'}:TTP.questionSource==='daily'&&TTP.technique?TTP.technique:null;
@@ -12377,7 +12411,7 @@ In THE THREAD, say plainly whether they caught the main issue. If they missed it
     if(_rw){const d=TTP.rwDecision||TTP.rwReview,mv=d?_rwxGrounded(d.improve,'said',2):[],why=d?_rwxGrounded(d.why,'quote',3):[];
       if(mv.length){const up=why.find(w=>w.effect!=='-'&&w.effect!=='−');
         _rwSkip='✅ WHAT WORKED: '+(up?'“'+up.quote+'” '+(up.reason||''):'You stayed in the conversation and kept answering.')+
-          '\n🎯 THE THREAD: '+(d.verdict&&!d.decision?((RW_VERDICT_H[TTP.scenario]||RW_VERDICT_H.meeting)[d.verdict]+'. '+(d.say||'')):'')+(d.decision?({deal:'They agreed'+(d.terms?' ('+d.terms+')':'')+'.',think:'They said they would think about it.',walk:'They walked away.'})[d.decision]+' '+(d.secret||''):(d.verdict?'':'What the other person heard depended on the moments below.'))+
+          '\n🎯 DID IT WORK: '+(d.verdict&&!d.decision?((RW_VERDICT_H[TTP.scenario]||RW_VERDICT_H.meeting)[d.verdict]+'. '+(d.say||'')):'')+(d.decision?({deal:'They agreed'+(d.terms?' ('+d.terms+')':'')+'.',think:'They said they would think about it.',walk:'They walked away.'})[d.decision]+' '+(d.secret||''):(d.verdict?'':'What the other person heard depended on the moments below.'))+
           '\n🏗 STRUCTURE: '+(mv[1]?'You said “'+mv[1].said+'”. Try: “'+String(mv[1].try||'').replace(/^["“]|["”]$/g,'')+'” '+(mv[1].why||''):'Keep each answer to one clear point.')+
           '\n💡 ONE THING: Instead of “'+mv[0].said+'”, say: “'+String(mv[0].try||'').replace(/^["“]|["”]$/g,'')+'” '+(mv[0].why||'');}}
     if(_rw&&TTP.rwDecision){const d=TTP.rwDecision;msgF+='\n\nHOW IT ENDED (the speaker sees this on a card above your notes, so do not repeat it): the client '+({deal:'agreed'+(d.terms?' ('+d.terms+')':''),think:'said they would think about it',walk:'walked away'})[d.decision]+'. What the client was hiding: '+d.secret+'\nUse this where it sharpens the diagnosis, for example money left on the table, a concession that wasn\'t needed, or a hold that paid off. One mention at most.';}
@@ -12386,6 +12420,7 @@ In THE THREAD, say plainly whether they caught the main issue. If they missed it
     if(_daily)sysF=sysF.includes('Under 180 words. Firm and warm.')?sysF.replace('Under 180 words. Firm and warm.',TBL_SPOT_PROMPT.trim()+'\n\nUnder 180 words for the four sections, plus the SPOTLIGHT line. Firm and warm.'):sysF+TBL_SPOT_PROMPT;
     let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:_daily?470:_es?520:_cv?480:400,featureId:'tt-eval',noLang:_daily,grace:!!_rw});
     if(_daily){const sp=_tblParseSpot(text);text=sp.text;_tblSetToday(TTP.question,sp.spot);}
+    if(TTP.shapeTryQ==='*')TTP.shapeTryQ=TTP.question;
     {const sh=_ttParseShape(text);text=sh.text;if(!_rw&&!_mt&&!_es)TTP.shape=sh.shape;}
     TTP.aiResult=text;
   }catch(e){TTP.aiResult=renderAIError(e,"ttp-retry-eval");}
@@ -22800,9 +22835,10 @@ Verbal distractions: Analyse the transcript for filler words (um, uh, ah, so, li
 const COACH_SECTIONS=[
     {key:"goal",     emojis:/^🎯\s*GOAL/i,keywords:/^GOAL\s*CHECK/i,                                                              label:"🎯 Goal Check",            cls:"ps-section-blue"},
     {key:"thread",   emojis:/^(🧵|🎯\s*THE\s*THREAD)/i,keywords:/^THE\s*THREAD/i,                                          label:"🎯 The Thread",           cls:"ps-section-blue"},
-    {key:"objective",emojis:/^🎯(?!\s*(YOUR\s*)?MAIN\s*POINT)/,    keywords:/OBJECTIVE(\s*(ACHIEVEMENT|CHECK|MET))?/i,                                        label:"🎯 Objective Achievement", cls:"ps-section-blue"},
+    {key:"objective",emojis:/^🎯(?!\s*((YOUR\s*)?MAIN\s*POINT|DID\s*IT\s*WORK))/,    keywords:/OBJECTIVE(\s*(ACHIEVEMENT|CHECK|MET))?/i,                                        label:"🎯 Objective Achievement", cls:"ps-section-blue"},
     {key:"heard",    emojis:/^🗣/,    keywords:/^WHAT\s*I\s*HEARD/i,                                                             label:"🗣 What I Heard",          cls:"ps-section-blue"},
     {key:"worked",   emojis:/^✅/,    keywords:/WHAT\s*(WORKED|LANDED(\s*WITH\s*THE\s*ROOM)?|LANDED|PLACED\s*YOU|YOU\s*DID\s*WELL)/i, label:"✅ What You Did Well",    cls:"ps-section-green"},
+    {key:"verdict",  emojis:/^🎯\s*DID\s*IT\s*WORK/i,keywords:/^DID\s*IT\s*WORK/i,                                          label:"🎯 Did it work?",         cls:"ps-section-blue"},
     {key:"improve",  emojis:/^📈/,    keywords:/WHERE\s*TO\s*IMPROVE|WHERE.*IMPROVE|AREAS?\s*TO\s*IMPROVE/i,                  label:"📈 Where to Improve",     cls:"ps-section-red"},
     {key:"theme",    emojis:/^🧭/,    keywords:/THE\s*THEME|GOVERNING\s*ADJ/i,                                                  label:"🧭 The Theme",            cls:"ps-section-blue"},
     {key:"chars",    emojis:/^👤/,    keywords:/CHARACTER\s*PURPOSE/i,                                                            label:"👤 Character Purpose",    cls:"ps-section-amber"},
@@ -22813,7 +22849,7 @@ const COACH_SECTIONS=[
     {key:"gap",      emojis:/^⚠️/,    keywords:/CONTEST\s*GAP|WHAT\s*TO\s*(FIX|CUT|IMPROVE)|COST\s*YOU/i,                     label:"⚠️ Contest Gap",          cls:"ps-section-red"},
     {key:"notes",    emojis:/^🗺\s*AGAINST\s*(YOUR|THE)\s*NOTES/i,keywords:/^AGAINST\s*(YOUR|THE)\s*NOTES/i,                          label:"🗺 Against Your Notes",    cls:"ps-section-amber"},
     {key:"outline",  emojis:/^🗺/,    keywords:/AGAINST\s*(YOUR|THE)\s*OUTLINE/i,                                                label:"🗺 Against Your Outline",  cls:"ps-section-amber"},
-    {key:"action",   emojis:/^💡/,    keywords:/TAKEAWAY|ONE\s*(PRIORITY|ACTION|THING)|NEXT\s*(PRACTICE\s*)?TIP|BEFORE\s*NEXT/i, label:"💡 One Priority",      cls:"ps-section-amber"},
+    {key:"action",   emojis:/^💡/,    keywords:/TAKEAWAY|ONE\s*(PRIORITY|ACTION|THING)|NEXT\s*(PRACTICE\s*)?TIP|BEFORE\s*NEXT/i, label:"💡 Try next time",      cls:"ps-section-amber"},
 ];
 
 function renderCoachCards(raw){
