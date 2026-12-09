@@ -3601,6 +3601,8 @@ html[data-theme="dark"] .t1-c-eval{--c:#C4AEFF} html[data-theme="dark"] .t1-c-pa
 .t1 .ak-slide .ak-p{font-size:14px;opacity:.72;line-height:1.4;margin:0}
 .ak-slide .t1-btn-row{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:16px}
 .ak-slide .t1-btn-row>.t1-btn-h,.ak-slide .t1-btn-row>.t1-btn-ghost{flex:1;white-space:nowrap;padding-left:8px;padding-right:8px}
+.t1 .ak-slide{min-width:0;max-width:100%}
+.ak-slide .t1-btn-row>.t1-btn-h,.ak-slide .t1-btn-row>.t1-btn-ghost{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ak-ic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:var(--glow);flex:none}
 .ak-ic svg{width:17px;height:17px;stroke-width:1.8}
 .ak-tool-tag{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--glow);white-space:nowrap}
@@ -7721,7 +7723,7 @@ function _akSlides(){
   // 1 · Today's topic
   out.push('<section class="t1-hero t1-h-coach ak-slide ak-s-topic"><div class="ak-hero-top">'+kav+'<span class="t1-kick">K · TODAY’S TOPIC</span></div>'+
     '<h2>“'+escHtml(_ttDaily())+'”</h2><p class="ak-p">'+(done?'Done today. See what worked for everyone else.':'Try: '+escHtml(_ttTechnique().short)+'.')+'</p>'+
-    row(done?'<button type="button" class="t1-btn-h" data-ak-go="table">'+_t1sv('tt')+'See what worked</button>':'<button type="button" class="t1-btn-h" data-ak-go="tt-daily">'+_akSv('mic')+'Answer it</button>',
+    row(done?'<button type="button" class="t1-btn-h" data-ak-go="table">'+_t1sv('tt')+'What worked</button>':'<button type="button" class="t1-btn-h" data-ak-go="tt-daily">'+_akSv('mic')+'Answer it</button>',
       '<button type="button" class="t1-btn-ghost" data-ak-go="tt">Another topic</button>'+
       (streak>0?'<span class="ak-streak" aria-label="'+streak+' day streak"><i>🔥</i><span><b>'+streak+'</b>'+(streak===1?'day':'days')+'</span></span>':''))+'</section>');
   // 2 · The meeting role they told K about
