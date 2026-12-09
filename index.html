@@ -3616,6 +3616,27 @@ html[data-theme="dark"] .t1-c-eval{--c:#C4AEFF} html[data-theme="dark"] .t1-c-pa
 .ak-pi{width:25px;height:25px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,transparent)}
 .ak-pi svg{width:14px;height:14px;stroke-width:1.8;color:var(--c)}
 .t1 .ak-lbl{margin:14px 2px 7px}
+.t1 .ak-lbl-row{display:flex;align-items:center;justify-content:space-between}
+.t1 .ak-edit{font-size:12px;font-weight:800;letter-spacing:0;color:#6447D6;padding:2px 0 2px 8px}
+html[data-theme="dark"] .t1 .ak-edit{color:#B9A6FF}
+.t1.hc{height:auto;min-height:var(--app-h,100dvh);padding-bottom:110px}
+.t1 .hc-q{font-size:25px;font-weight:900;line-height:1.2;margin:14px 2px 6px;color:var(--ink)}
+.t1 .hc-s{font-size:14px;line-height:1.45;color:var(--ink-2);margin:0 2px 16px}
+.t1 .hc-card{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-bottom:9px;box-shadow:var(--shadow);overflow:hidden}
+.t1 .hc-card.on{border-color:#6447D6;background:color-mix(in srgb,#6447D6 7%,var(--card))}
+.t1 .hc-top{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;text-align:left;color:var(--ink)}
+.t1 .hc-e{font-size:24px;flex:none;width:30px;text-align:center}
+.t1 .hc-t{min-width:0;flex:1}.t1 .hc-t b{display:block;font-size:15.5px}.t1 .hc-t small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.t1 .hc-ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff}
+.t1 .hc-card.on .hc-ck{background:#6447D6;border-color:#6447D6}
+.t1 .hc-tools{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 13px 56px}
+.t1 .hc-tool{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink)}
+.t1 .hc-tool i{font-style:normal;font-size:11px;font-weight:900;color:#6447D6;margin-left:2px}
+.t1 .hc-tool.off{background:transparent;border-style:dashed;color:var(--ink-3)}.t1 .hc-tool.off .ak-pi{filter:grayscale(1);opacity:.5}
+.t1 .hc-all{display:block;margin:14px auto 0;font-size:13.5px;font-weight:700;color:var(--ink-2);padding:8px}
+.t1 .hc-cta-wrap{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(to top,var(--bg) 70%,transparent);display:flex;justify-content:center}
+.t1 .hc-cta{display:flex;align-items:center;justify-content:center;width:100%;max-width:444px;height:52px;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:800;font-size:15.5px}
+.t1 .hc-cta:disabled{opacity:.4}
 /* The chat box is a shortcut into chat mode */
 .t1 .ak-box-btn{width:100%;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:52px;padding:5px 6px 5px 16px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left}
 .ak-box-btn .ph{flex:1;min-width:0;font-size:16px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -6277,6 +6298,7 @@ const APP_VERSION='2.5';
 // What's new — newest first. Plain language, a few lines per version.
 const CHANGELOG=[
   {v:'2.5',date:'Dec 2026',items:[
+    'Make home yours. Tap ✎ Edit above your tools, tick what you do at your club (speeches, Table Topics, meeting roles, evaluating, mentoring, contests), and home shows just those tools. Untick any single tool you don’t need. Every tool is still in All tools at the top.',
     'Ask K gives real answers now. Ask about a project (like your Ice Breaker) and K knows its timing, objectives and tips. Ask about structure and K can open a guide to that shape. K also stops showing the same button again and again.',
     'Clearer note headings: “One Priority” is now “Try next time”, and Real-world, Mentor and Evaluation practice use “Did it work?” instead of “The Thread”.',
     'New shape guide in Table Topics. When K spots the shape you used, or one that would suit the question, tap the 🧱 chip under Structure. A guide opens over your notes with the parts, a 30-second example, the common mistake and how your answer fitted. Close it and your notes are still there, or tap Try this shape now to answer the same question again with that shape.',
@@ -6819,8 +6841,8 @@ function render(){
   app.classList.toggle("no-anim",_same);
   // Hub is a fixed one-viewport layout; every other view scrolls normally.
   app.classList.toggle("is-hub",V.view==="hub"||V.view==="hub-all"||V.view==="askk");
-  app.classList.toggle("is-t1pg",(V.view==="tt-practice"&&TTP.track==="real")||V.view==="notebook"||V.view==="coach-history"||V.view==="settings"||V.view==="sync"||V.view==="table");
-  document.body.classList.toggle("on-hub",V.view==="hub"||V.view==="hub-all"||V.view==="askk");
+  app.classList.toggle("is-t1pg",(V.view==="tt-practice"&&TTP.track==="real")||V.view==="hub-custom"||V.view==="notebook"||V.view==="coach-history"||V.view==="settings"||V.view==="sync"||V.view==="table");
+  document.body.classList.toggle("on-hub",V.view==="hub"||V.view==="hub-all"||V.view==="askk"||V.view==="hub-custom");
   app.classList.toggle("is-tt",V.view==="tt-practice"&&TTP.phase==="question");
   app.classList.toggle("is-tts",V.view==="tt-practice"&&TTP.phase==="setup");
   app.classList.toggle("is-psr",V.view==="ai-coach"&&PS.phase!=="done");
@@ -6855,6 +6877,7 @@ function render(){
   if(_syPending)_syMaybeJoinLink();
   if(V.view==="hub"){renderHub(app);}
   else if(V.view==="hub-all"){renderHubModes(app);}
+  else if(V.view==="hub-custom"){renderHomeCustom(app);}
   else if(V.view==="askk"){renderAskK(app);}
   else if(V.view==="sync"){renderSync(app);}
   else if(V.view==="table"){renderTable(app);}
@@ -7624,6 +7647,43 @@ const AK_GROUPS=[
   ['MEETINGS',[['roles','Meeting Roles'],['timer','Timer'],['eval','Evaluate']]],
   ['GROW',[['path','My path'],['projects','All Projects'],['contests','Contests'],['mprac','Mentor practice'],['mentees','Mentees']]]
 ];
+// Custom home: members tick what they do at their club, and home shows the tools for those things
+const AK_CATS=[
+  {id:'speech',e:'🎤',t:'I give speeches',lbl:'FOR YOUR SPEECHES',tools:[['coach','Speech Coach'],['outline','Outline'],['path','My path']]},
+  {id:'tt',e:'💬',t:'I answer Table Topics',lbl:'FOR TABLE TOPICS',tools:[['tt','Table Topics'],['real','Real-world']]},
+  {id:'roles',e:'⏱',t:'I take meeting roles',lbl:'FOR MEETING ROLES',tools:[['roles','Meeting Roles'],['timer','Timer']]},
+  {id:'eval',e:'📝',t:'I evaluate',lbl:'FOR EVALUATING',tools:[['eval','Evaluate']]},
+  {id:'mentor',e:'🤝',t:'I mentor',lbl:'FOR MENTORING',tools:[['mentees','Mentees'],['mprac','Mentor practice']]},
+  {id:'compete',e:'🏆',t:'I compete',lbl:'FOR CONTESTS',tools:[['contests','Contests'],['projects','All Projects']]}
+];
+function _akHomeGroups(){
+  const cats=Array.isArray(S.homeCats)?S.homeCats:null;
+  if(!cats||!cats.length)return AK_GROUPS;
+  const off=S.homeOff||[];
+  const g=cats.map(id=>AK_CATS.find(c=>c.id===id)).filter(Boolean).map(c=>[c.lbl,c.tools.filter(t=>!off.includes(t[0]))]).filter(x=>x[1].length);
+  return g.length?g:AK_GROUPS;
+}
+function renderHomeCustom(app){
+  if(!V._hc)V._hc={cats:Array.isArray(S.homeCats)?S.homeCats.slice():[],off:(S.homeOff||[]).slice()};
+  const d=V._hc,n=d.cats.reduce((a,id)=>{const c=AK_CATS.find(x=>x.id===id);return a+(c?c.tools.filter(t=>!d.off.includes(t[0])).length:0);},0);
+  let h='<main class="t1 hc fade-up" data-lt-keep><header class="t1-head"><button type="button" class="ak-back" data-hc="back">'+_t1sv('chev')+'Home</button><div class="t1-mark">YOUR HOME</div><span style="width:56px"></span></header>';
+  h+='<h1 class="hc-q">What do you do at your club?</h1><p class="hc-s">Pick all that fit. Your home will show the tools for each. Untick a tool to leave it out. You can change this any time.</p>';
+  AK_CATS.forEach(c=>{
+    const on=d.cats.includes(c.id),ord=d.cats.indexOf(c.id);
+    h+='<div class="hc-card'+(on?' on':'')+'"><button type="button" class="hc-top" data-hc-cat="'+c.id+'" aria-pressed="'+on+'"><span class="hc-e">'+c.e+'</span><span class="hc-t"><b>'+escHtml(c.t)+'</b><small>'+escHtml(c.tools.map(x=>x[1]).join(', '))+'</small></span><span class="hc-ck">'+(on?'✓':'')+'</span></button>';
+    if(on)h+='<div class="hc-tools">'+c.tools.map(([id,name])=>{const dd=_akDest(id),off=d.off.includes(id);return '<button type="button" class="hc-tool t1-c-'+dd.c+(off?' off':'')+'" data-hc-tool="'+id+'" aria-pressed="'+!off+'"><span class="ak-pi">'+_akSv(dd.ic)+'</span>'+escHtml(name)+'<i>'+(off?'+':'✓')+'</i></button>';}).join('')+'</div>';
+    h+='</div>';
+  });
+  h+='<button type="button" class="hc-all" data-hc="all">Show every tool instead</button>';
+  h+='<div class="hc-cta-wrap"><button type="button" class="hc-cta" data-hc="save"'+(n?'':' disabled')+'>'+(n?'Set up my home · '+n+' tool'+(n===1?'':'s'):'Pick at least one')+'</button></div></main>';
+  app.innerHTML=h;
+  app.querySelectorAll('[data-hc-cat]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.hcCat,i=d.cats.indexOf(id);if(i>=0)d.cats.splice(i,1);else d.cats.push(id);render();}));
+  app.querySelectorAll('[data-hc-tool]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.hcTool,i=d.off.indexOf(id);if(i>=0)d.off.splice(i,1);else d.off.push(id);render();}));
+  app.querySelectorAll('[data-hc]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.hc;
+    if(a==='save'){S.homeCats=d.cats.slice();S.homeOff=d.off.filter(id=>d.cats.some(c=>AK_CATS.find(x=>x.id===c).tools.some(t=>t[0]===id)));save();}
+    else if(a==='all'){S.homeCats=null;S.homeOff=[];save();}
+    V._hc=null;V.view='hub';render();window.scrollTo(0,0);}));
+}
 // ── Hero: swipeable slides. Today's topic always; the rest only when they have something to say ──
 // K's tips: each useful on its own, and each opens the tool that helps. One a day, favouring tools not used yet.
 const AK_TIPS=[
@@ -7692,7 +7752,7 @@ function renderHub(app){
   h+='<header class="t1-head"><div class="t1-mark">SPEAK · LEAD · GROW</div>'+_akHeadBtns()+'</header>';
   h+='<div class="ak-scroll"><div class="ak-hw"><div class="ak-slides" id="ak-slides">'+slides.join('')+'</div>'+
     (slides.length>1?'<div class="ak-dots">'+slides.map((_,i)=>'<button type="button" aria-label="Slide '+(i+1)+'" data-ak-dot="'+i+'"'+(i===(V._akSlide||0)?' class="on"':'')+'></button>').join('')+'</div>':'')+'</div>';
-  h+=AK_GROUPS.map(([lbl,items])=>'<div class="ak-lbl">'+lbl+'</div><div class="ak-pills'+(items.length===4?' ak-two':'')+'">'+items.map(([id,name])=>{const d=_akDest(id);return '<button type="button" class="ak-pill t1-c-'+d.c+'" data-ak-go="'+escHtml(d.go)+'" data-ak-arg="'+escHtml(d.arg||'')+'"><span class="ak-pi">'+_akSv(d.ic)+'</span>'+escHtml(name)+'</button>';}).join('')+'</div>').join('');
+  h+=_akHomeGroups().map(([lbl,items],gi)=>(gi?'<div class="ak-lbl">'+lbl+'</div>':'<div class="ak-lbl ak-lbl-row"><span>'+lbl+'</span><button type="button" class="ak-edit" data-ak-act="home-edit">✎ Edit</button></div>')+'<div class="ak-pills'+(items.length===4||items.length===2?' ak-two':'')+'">'+items.map(([id,name])=>{const d=_akDest(id);return '<button type="button" class="ak-pill t1-c-'+d.c+'" data-ak-go="'+escHtml(d.go)+'" data-ak-arg="'+escHtml(d.arg||'')+'"><span class="ak-pi">'+_akSv(d.ic)+'</span>'+escHtml(name)+'</button>';}).join('')+'</div>').join('');
   h+='</div>';
   const n=_akState().msgs.length;
   h+='<div class="ak-in ak-in-home t1-h-coach"><button type="button" class="ak-box ak-box-btn" data-ak-act="chat" aria-label="Ask K"><span class="ak-av ak-av-in"><img src="'+COACH_AVATAR+'" alt=""></span><span class="ph">'+(n?'Continue your chat with K…':'Ask K anything…')+'</span>'+
@@ -7748,6 +7808,7 @@ function _akWire(app){
   app.querySelectorAll('[data-ak-act]').forEach(el=>el.addEventListener('click',e=>{
     const a=el.dataset.akAct;
     if(a==='all'){V.view='hub-all';render();}
+    else if(a==='home-edit'){V._hc=null;V.view='hub-custom';render();window.scrollTo(0,0);}
     else if(a==='home'){V.view='hub';render();}
     else if(a==='chat'){V._akFocus=true;V.view='askk';render();}
     else if(a==='chat-mic'){e.stopPropagation();V._akMicStart=true;V.view='askk';render();}
