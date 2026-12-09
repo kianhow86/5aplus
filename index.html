@@ -773,6 +773,34 @@ body.on-hub .t1-grid{margin-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
 .mp-tips{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:rgba(235,235,245,.8)}.mp-tips li{margin-bottom:6px}.mp-tips b{color:#F2F2F4}
 .ttq-try{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(139,111,247,.1);border:1px solid rgba(139,111,247,.28);font-size:14px;font-weight:600;color:#E6DEFF;line-height:1.4}
 .ttq-try b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C4AEFF;margin-bottom:3px}
+.t1.tsh-chip{--sc:#8B6FF7;--sh:#D9CCFF;display:flex;flex-direction:row;height:auto;max-width:none;box-sizing:border-box;align-items:center;gap:10px;width:100%;margin:-4px 0 12px;padding:11px 13px;border-radius:14px;font-family:inherit;text-align:left;cursor:pointer;font-size:14px;line-height:1.35;color:var(--ink);background:color-mix(in srgb,var(--sc) 12%,transparent);border:1px solid color-mix(in srgb,var(--sc) 38%,transparent)}
+.t1.tsh-chip.tsh-none{--sc:#E8B250;--sh:#FFD98A}
+.t1.tsh-chip.tsh-well{--sc:#3FC98A;--sh:#8FE6BD}
+html[data-theme="light"] .t1.tsh-chip{--sh:#5B3FD0}
+html[data-theme="light"] .t1.tsh-chip.tsh-none{--sh:#8A5A00}
+html[data-theme="light"] .t1.tsh-chip.tsh-well{--sh:#1D7A50}
+.t1.tsh-chip b{color:var(--sh)}
+.t1 .tsh-i{font-size:20px;flex:none}
+.t1 .tsh-t{min-width:0}
+.t1 .tsh-t small{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-top:2px}
+.t1.tsh-sheet{position:relative;--acc:#C4AEFF;--ok:#8FE6BD;--bad:#FF9A9A}
+html[data-theme="light"] .t1.tsh-sheet{--acc:#5B3FD0;--ok:#1D7A50;--bad:#C0392B}
+.t1 .tsh-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:15px;cursor:pointer}
+.t1 .tsh-k{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--acc);margin-bottom:4px}
+.t1.tsh-sheet h2{margin:0 0 4px;color:var(--ink)}
+.t1 .tsh-one{margin:0 0 12px;font-size:15px;color:var(--ink-2);line-height:1.45}
+.t1 .tsh-parts,.t1 .tsh-map{display:flex;flex-direction:column;gap:8px}
+.t1 .tsh-p,.t1 .tsh-m{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px;line-height:1.4;color:var(--ink-2)}
+.t1 .tsh-p b,.t1 .tsh-m b{display:block;color:var(--ink);font-size:14px}
+.t1 .tsh-p>span{flex:none;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,#8B6FF7 25%,transparent);color:var(--acc);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.t1 .tsh-m i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,#3FC98A 20%,transparent);color:var(--ok);font-weight:800;display:flex;align-items:center;justify-content:center}
+.t1 .tsh-m.tsh-miss i{background:color-mix(in srgb,#FF6B6B 18%,transparent);color:var(--bad)}
+.t1 .tsh-m.tsh-miss>div{color:var(--bad)}
+.t1 .tsh-txt{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.t1 .tsh-ex{margin:0;padding:12px 14px;border-radius:12px;border-left:3px solid #8B6FF7;background:color-mix(in srgb,#8B6FF7 8%,transparent);font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.t1 .tsh-ex b{color:var(--ink)}
+.t1 .tsh-go{margin-top:18px}
+.t1 .tsh-ob{display:block;width:100%;margin-top:8px;padding:12px;border:0;background:none;color:var(--acc);font-weight:800;font-size:14.5px;font-family:inherit;cursor:pointer}
 @media (max-height:700px){.pw-sub-big{display:none}.pw-sub-small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 .pw-sub-q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pw-fh.pw-q{-webkit-line-clamp:4;font-weight:700}
@@ -6249,6 +6277,7 @@ const APP_VERSION='2.5';
 // What's new — newest first. Plain language, a few lines per version.
 const CHANGELOG=[
   {v:'2.5',date:'Dec 2026',items:[
+    'New shape guide in Table Topics. When K spots the shape you used, or one that would suit the question, tap the 🧱 chip under Structure. A guide opens over your notes with the parts, a 30-second example, the common mistake and how your answer fitted. Close it and your notes are still there, or tap Try this shape now to answer the same question again with that shape.',
     'Table Topics coaching now starts with your structure. K names the shape you used (PREP; Past, present, future; Problem, solution, result; or One story, one point), shows how your answer fitted it, and suggests a shape that may suit the question better',
     '“The Thread” is now “Your Main Point”: K tells you what your point was, whether it was clear, and when it came',
     'Plainer coaching notes: shorter sentences, everyday words, and your own words quoted back to you'
@@ -7052,6 +7081,76 @@ const TT_TECHNIQUES=[
   {short:"Cut the warm-up",k:"start with a real sentence immediately — no 'thank you for the question', no 'so, um'"}
 ];
 function _ttTechnique(){const t=_tblTry();if(t)return t;return TT_TECHNIQUES[(_ttDayHash()>>>3)%TT_TECHNIQUES.length];}
+// Shape guide: the core answer shapes K names in Table Topics coaching
+const TT_SHAPES={
+  prep:{n:'PREP',one:'Say your point, back it up, then say it again.',parts:[['Point','Your answer in one sentence.'],['Reason','Why you think so.'],['Example','One real moment or fact that proves it.'],['Point','Your answer again, a little stronger.']],best:'Opinion questions: “Is it better to…?”, “Should we…?”, “Do you agree…?”',ex:'Should everyone learn to cook? <b>Yes, everyone should.</b> It saves money and keeps you healthy. When I moved out, I lived on takeaway and felt tired all the time. After I learned five simple dishes, I felt better and saved ¥800 a month. <b>So yes: learn to cook. Your body and your wallet will thank you.</b>',miss:'Forgetting the last Point. Without it, the answer just stops instead of ending.',ob:'prep'},
+  ppf:{n:'Past, present, future',one:'How it was, how it is now, where it is going.',parts:[['Past','How things used to be.'],['Present','How they are today.'],['Future','What comes next, or what you hope for.']],best:'Questions about change: “How has … changed?”, “What will … look like?”',ex:'How has the way we talk to friends changed? <b>When I was young</b>, we called the house phone and hoped they were home. <b>Today</b>, we send a message and expect a reply in seconds. <b>In the future</b>, I hope we use all this speed to meet in person more, not less.',miss:'Spending most of the time on the past and rushing the future. The future part is usually where your point is.',ob:'psp'},
+  psr:{n:'Problem, solution, result',one:'What was wrong, what was done, what changed.',parts:[['Problem','What was wrong, and why it mattered.'],['Solution','What you or someone did about it.'],['Result','What changed because of it.']],best:'Questions about fixing or improving something: “How would you improve…?”, “What did you do when…?”',ex:'<b>Our team meetings ran an hour over every week</b>, and people stopped listening. <b>So we tried one rule:</b> every meeting starts with the decision we need. <b>Within a month</b>, meetings were half as long, and people actually came prepared.',miss:'Telling the problem in great detail and forgetting the result. The result is the proof.',ob:'psb'},
+  story:{n:'One story, one point',one:'Tell one moment in detail, then say what it taught you.',parts:[['Moment','Where and when. Put us there.'],['What happened','The one thing that happened, step by step.'],['Point','What it taught you, in one sentence.']],best:'“Who…?”, “When…?” and “Tell us about a time…” questions.',ex:'Who taught you something important? <b>My grandmother, one rainy afternoon in her kitchen.</b> I broke her favourite bowl and waited for her to be angry. She just laughed, gave me another bowl and said, “Now we cook.” <b>She taught me that mistakes matter less than what you do next.</b>',miss:'Adding a second or third story. One story told well beats three told quickly.'},
+  star:{n:'STAR',one:'Situation, Task, Action, Result: a clear way to tell what you did.',parts:[['Situation','Where you were and what was going on.'],['Task','What you had to do.'],['Action','What you actually did. Say “I”, not “we”.'],['Result','What happened, ideally with a number.']],best:'Questions about something you did: “Tell us about a challenge…”, and job interviews.',ex:'<b>Last year our club lost half its members.</b> <b>As president, I had to bring people back.</b> <b>I called every member who had left and asked one question: what would make you come back?</b> <b>We changed the meeting time, and six months later we were full again.</b>',miss:'A long Situation and a tiny Action. The listener wants to hear what you did.'},
+  wsn:{n:'What, so what, now what',one:'What happened, why it matters, what we should do.',parts:[['What','The fact or event.'],['So what','Why it matters to us.'],['Now what','What to do about it.']],best:'Questions about news, ideas or events: “What do you think about…?”',ex:'<b>Most people check their phone within ten minutes of waking up.</b> <b>That means the first thing in our head each day is someone else’s idea.</b> <b>So tomorrow, try this: no phone until after breakfast.</b>',miss:'Stopping at “so what”. Without “now what”, the listener has nothing to do with your point.',ob:'wsaw'}
+};
+function _ttShapeId(name){
+  const s=String(name||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+  if(!s)return null;
+  if(/\bprep\b/.test(s))return 'prep';
+  if(/\bstar\b/.test(s))return 'star';
+  if(/past/.test(s))return 'ppf';
+  if(/problem/.test(s))return 'psr';
+  if(/so what|now what/.test(s))return 'wsn';
+  if(/story/.test(s))return 'story';
+  return null;
+}
+// K's hidden shape line → {id,fit,map:[[part,quote|null]]}, and the notes without it
+function _ttParseShape(text){
+  if(typeof text!=='string')return {text,shape:null};
+  let shape=null;
+  const keep=text.split('\n').filter(l=>{
+    const m=l.match(/^\s*[*#_\s]*(?:🧱)?\s*\**\s*SHAPE\s*TAG\s*\**\s*[:：]\s*(.+)$/i);
+    if(!m)return true;
+    const p=m[1].split('|').map(x=>x.replace(/\*+/g,'').trim());
+    const id=_ttShapeId(p[0]),fit=String(p[1]||'').toLowerCase();
+    if(!id)return false;
+    const f=/well|good|strong/.test(fit)?'well':/none|no/.test(fit)?'none':'close';
+    const map=f==='none'?[]:String(p.slice(2).join('|')).split(/\s*;\s*/).map(x=>{
+      const q=x.match(/^\s*([^=]{1,20}?)\s*=\s*(.*)$/);if(!q)return null;
+      const v=q[2].replace(/^["“”'‘’\s]+|["“”'‘’\s]+$/g,'').trim();
+      return [q[1].trim(),!v||/^missing$/i.test(v)?null:v.slice(0,140)];
+    }).filter(Boolean).slice(0,5);
+    shape={id,fit:f,map};
+    return false;
+  });
+  return {text:keep.join('\n').replace(/\n{3,}/g,'\n\n').trim(),shape};
+}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-action="tt-shape"]');if(b)_ttShapeSheet();});
+function _ttShapeTry(){return TTP.shapeTry&&TTP.shapeTryQ===TTP.question&&TT_SHAPES[TTP.shapeTry]||null;}
+function _ttShapeChip(){
+  const sh=TTP.shape,d=sh&&TT_SHAPES[sh.id];if(!d)return '';
+  const L={well:['You used <b>'+escHtml(d.n)+'</b> well','See the guide'],close:['Close to <b>'+escHtml(d.n)+'</b>','Learn this shape'],none:['Try <b>'+escHtml(d.n)+'</b> next time','See how']}[sh.fit];
+  return '<button type="button" class="t1 tsh-chip tsh-'+sh.fit+'" data-action="tt-shape"><span class="tsh-i">🧱</span><span class="tsh-t">'+L[0]+'<small>'+L[1]+' ›</small></span></button>';
+}
+function _ttShapeSheet(){
+  const sh=TTP.shape,d=sh&&TT_SHAPES[sh.id];if(!d)return;
+  const ov=document.createElement('div');ov.className='rw-ov';
+  let h='<div class="rw-sheet t1 rwx-sheet tsh-sheet" data-lt-keep role="dialog" aria-label="'+escHtml(d.n)+'"><div class="rw-handle"></div><button type="button" class="tsh-x" aria-label="Close">✕</button>';
+  h+='<div class="tsh-k">ANSWER SHAPE</div><h2>'+escHtml(d.n)+'</h2><p class="tsh-one">'+escHtml(d.one)+'</p>';
+  h+='<div class="tsh-parts">'+d.parts.map((p,i)=>'<div class="tsh-p"><span>'+(i+1)+'</span><div><b>'+escHtml(p[0])+'</b>'+escHtml(p[1])+'</div></div>').join('')+'</div>';
+  if(sh.map&&sh.map.length){
+    h+='<div class="rw-sl">Your answer</div><div class="tsh-map">'+sh.map.map(m=>'<div class="tsh-m'+(m[1]?'':' tsh-miss')+'"><i>'+(m[1]?'✓':'✗')+'</i><div><b>'+escHtml(m[0])+'</b>'+(m[1]?'“'+escHtml(m[1])+'”':'Missing')+'</div></div>').join('')+'</div>';
+  }
+  h+='<div class="rw-sl">Best for</div><p class="tsh-txt">'+escHtml(d.best)+'</p>';
+  h+='<div class="rw-sl">A 30-second example</div><p class="tsh-ex">'+d.ex+'</p>';
+  h+='<div class="rw-sl">Common mistake</div><p class="tsh-txt">'+escHtml(d.miss)+'</p>';
+  h+='<button type="button" class="rw-done tsh-go" data-s="try">Try this shape now</button>';
+  if(d.ob)h+='<button type="button" class="tsh-ob" data-s="ob">Use it for a full speech ›</button>';
+  h+='</div>';
+  ov.innerHTML=h;document.body.appendChild(ov);
+  const close=()=>ov.remove();
+  ov.addEventListener('click',e=>{if(e.target===ov)close();});
+  ov.querySelector('.tsh-x').addEventListener('click',close);
+  ov.querySelector('[data-s="try"]').addEventListener('click',()=>{close();_rwResetConvo();TTP.shapeTry=sh.id;TTP.shapeTryQ=TTP.question;TTP.phase='question';TTP.elapsed=0;TTP.transcript='';TTP.totalWords=0;TTP.aiResult=null;TTP.shape=null;render();window.scrollTo(0,0);});
+  const ob=ov.querySelector('[data-s="ob"]');if(ob)ob.addEventListener('click',()=>{close();_t1Go('ob-new');});
+}
 function _ttDailyDone(){
   const q=_ttDaily(),today=new Date().toDateString();
   return ((S.sessions&&S.sessions['tt-practice'])||[]).find(s=>s.topic===q&&s.iso&&new Date(s.iso).toDateString()===today)||null;
@@ -11800,7 +11899,7 @@ function _ttpRenderQuestion(app){
     h+='<div class="ttq-card ttq-real"><div class="ttq-k">Your mentee</div><div class="ttq-t mp-scen">'+escHtml(TTP.question)+'</div><div class="ttq-hint">Respond as you would in person · aim for 1–2 min.</div></div>';
   }else{
   const _brf=_real&&_rwBriefOk()?TTP.rwBrief:null;
-  h+='<div class="ttq-card'+(_real?' ttq-real':'')+'">'+(_brf?'<dl class="rw-brief"><dt>Client</dt><dd>'+escHtml(_brf.c)+'</dd><dt>The job</dt><dd>'+escHtml(_brf.job)+'</dd><dt>'+escHtml(RW_POS_LBL[TTP.scenario]||'Your position')+'</dt><dd><b>'+escHtml(_brf.pos)+'</b></dd>'+''+'</dl><div class="ttq-k">They say</div>':'<div class="ttq-k">'+(_real?'Your scenario':'Your topic')+'</div>')+'<div class="ttq-t">'+escHtml(TTP.question)+'</div><div class="ttq-hint">'+(_real&&_real.free?'No clock. Say it the way you would.':'Aim for '+(_real?_ttRealTime(_real):'1–2 minutes')+'.')+'</div>'+(TTP.questionSource==='daily'&&TTP.technique?'<div class="ttq-try"><b>Try today</b>'+escHtml(TTP.technique.short)+'</div>':'')+'</div>';
+  h+='<div class="ttq-card'+(_real?' ttq-real':'')+'">'+(_brf?'<dl class="rw-brief"><dt>Client</dt><dd>'+escHtml(_brf.c)+'</dd><dt>The job</dt><dd>'+escHtml(_brf.job)+'</dd><dt>'+escHtml(RW_POS_LBL[TTP.scenario]||'Your position')+'</dt><dd><b>'+escHtml(_brf.pos)+'</b></dd>'+''+'</dl><div class="ttq-k">They say</div>':'<div class="ttq-k">'+(_real?'Your scenario':'Your topic')+'</div>')+'<div class="ttq-t">'+escHtml(TTP.question)+'</div><div class="ttq-hint">'+(_real&&_real.free?'No clock. Say it the way you would.':'Aim for '+(_real?_ttRealTime(_real):'1–2 minutes')+'.')+'</div>'+(!_real&&_ttShapeTry()?'<div class="ttq-try"><b>Try this shape</b>'+escHtml(_ttShapeTry().parts.map(p=>p[0]).join(' → '))+'</div>':TTP.questionSource==='daily'&&TTP.technique?'<div class="ttq-try"><b>Try today</b>'+escHtml(TTP.technique.short)+'</div>':'')+'</div>';
   }
   if(!_inFu){
   h+='<button class="ttq-start" data-action="ttp-start">'+(_es?'Start my evaluation →':_mt?'Start responding →':_real?'Start answering →':'Start speaking →')+'</button>';
@@ -12084,7 +12183,10 @@ function _ttpRenderAnalysis(text){
   const e=TTP._nbId&&S.nb&&S.nb.entries.find(x=>x.id===TTP._nbId);
   const spot=_ttIsDaily()&&typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)?_tblSpotCard():'';
   const dec=TTP.track==='real'&&typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)?_rwDecisionCard():'';
-  return spot+dec+renderCoachCards(text)+(e?'<button type="button" class="nb-saved" data-action="nb-open-cat" data-cat="'+e.cat+'"><svg viewBox="0 0 24 24">'+NB_IC.book+'</svg><span><b>Saved to K’s notebook.</b> '+(_nbOn()?'K will remember this next time.':'Memory is off, so K won’t bring it up.')+'</span>'+_t1sv('chev')+'</button>':'');
+  let cards=renderCoachCards(text);
+  const chip=typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)?_ttShapeChip():'';
+  if(chip){const si=cards.indexOf('>🏗 Structure<'),ni=si<0?-1:cards.indexOf('<div class="ps-analysis-section ',si);cards=si<0?cards+chip:ni<0?cards+chip:cards.slice(0,ni)+chip+cards.slice(ni);}
+  return spot+dec+cards+(e?'<button type="button" class="nb-saved" data-action="nb-open-cat" data-cat="'+e.cat+'"><svg viewBox="0 0 24 24">'+NB_IC.book+'</svg><span><b>Saved to K’s notebook.</b> '+(_nbOn()?'K will remember this next time.':'Memory is off, so K won’t bring it up.')+'</span>'+_t1sv('chev')+'</button>':'');
 }
 
 const RW_VERDICT_Q={interview:'would you move them to the next round?',pitch:'do you want to hear more?',intro:'will you remember them and want to follow up?',meeting:'are you on board with what they said?',tough:'did they answer your concern?',smalltalk:'would you like to keep talking to them?'};
@@ -12129,7 +12231,7 @@ function _rwDecisionCard(){
   return '<div class="rw-dec rw-dec-'+d.decision+'"><div class="rw-dec-k">THE CLIENT’S DECISION</div><div class="rw-dec-h"><span>'+l[0]+'</span>'+escHtml(l[1])+'</div>'+(d.say?'<div class="rw-dec-say">“'+escHtml(d.say.replace(/^["“]|["”]$/g,''))+'”</div>':'')+(d.secret?'<div class="rw-dec-sec"><b>What they didn’t tell you</b>'+escHtml(d.secret)+'</div>':'')+'</div>';
 }
 async function ttpAnalyze(){
-  TTP.aiLoading=true;TTP._nbId=null;
+  TTP.aiLoading=true;TTP._nbId=null;TTP.shape=null;
   const el=document.getElementById("ttp-analysis");
   if(el)el.innerHTML=kWritingHtml('K is taking notes','Reading what you said, line by line…');
 
@@ -12142,6 +12244,8 @@ THE SHAPES (use these exact names; they are what the speaker is learning):
 - Past, present, future: how it was, how it is, where it is going. Fits questions about change.
 - Problem, solution, result: what was wrong, what was done, what changed. Fits questions about fixing or improving something.
 - One story, one point: one moment told in detail, then what it taught. Fits "who", "when" and "tell us about a time" questions.
+- STAR: Situation, Task, Action, Result. Fits questions about something the speaker did or handled.
+- What, so what, now what: the fact, why it matters, what to do. Fits questions about news, ideas or events.
 These are guides, not rules. Any shape is good if the listener can follow it and the point is clear. Never mark an answer down for choosing a different shape than you would.
 
 WHAT K CHECKS, in this order of importance:
@@ -12166,11 +12270,17 @@ Otherwise, always find something that genuinely worked first. Then coach.
 Reply in EXACTLY these four sections, in this order — use these exact labels, no others:
 
 ✅ WHAT WORKED: One specific thing they did well. Quote it.
-🏗 STRUCTURE: Name the shape they used (PREP, Past, present, future, Problem, solution, result, One story, one point) or say "No clear shape yet". Show how their answer fitted it, using their own words, part by part (for example: Point: "…" · Example: "…" · Reason: missing). If another shape would suit this question better, name it and say why in one short sentence, as a suggestion.
+🏗 STRUCTURE: Name the shape they used (PREP; Past, present, future; Problem, solution, result; One story, one point; STAR; What, so what, now what) or say "No clear shape yet". Show how their answer fitted it, using their own words, part by part (for example: Point: "…" · Example: "…" · Reason: missing). If another shape would suit this question better, name it and say why in one short sentence, as a suggestion.
 🎯 MAIN POINT: What was their one main point, in their own words? Say whether it was clear and when it came (start, middle, end). If there was no clear point, say so kindly and suggest one in a single sentence.
 💡 ONE THING: The one change that would help most next time, ideally about structure. Give a sentence they could actually say, for example a stronger first line.
 
 DO NOT use "The Thread", "Objective Achievement", "What You Did Well", "Where to Improve", or "One Priority". Use only the four labels above.
+
+After the four sections, add ONE last line for the app (the speaker does not see it), in exactly this form:
+SHAPE TAG: <shape name from the list> | <well, close or none> | <Part>="<their exact words, 3 to 12 words>" ; <Part>=missing ; …
+- well: they used the shape clearly. close: they were near a shape but a part was weak or missing. Then list every part of that shape in order, with their exact words or "missing".
+- none: no clear shape. Name the shape that would suit this question best and write nothing after "none".
+Example: SHAPE TAG: Past, present, future | close | Past="when I was a kid we had no phones" ; Present="now everyone is online" ; Future=missing
 
 Under 180 words. Firm and warm.`;
 
@@ -12251,7 +12361,7 @@ Use the ANSWER KEY to judge what they noticed, but never paste it back as a list
 In THE THREAD, say plainly whether they caught the main issue. If they missed it, name it in one sentence and why it mattered most for this project. Credit a different point if it is genuinely as important.
 
 `+MP_SECTIONS;
-  const _tech=!_rw&&TTP.questionSource==='daily'&&TTP.technique?TTP.technique:null;
+  const _tech=_rw||_mpScen()||_mpSample()?null:_ttShapeTry()?{k:_ttShapeTry().n+' ('+_ttShapeTry().parts.map(p=>p[0]).join(', ')+')'}:TTP.questionSource==='daily'&&TTP.technique?TTP.technique:null;
   const msg=(_rw?'Scenario: '+_rw.name+_rwBriefText()+'\nPrompt: "'+TTP.question+'"'+(TTP.context?'\nSpeaker\'s role or situation: '+TTP.context:''):'Question: "'+TTP.question+'"'+(_tech?'\nTechnique the speaker was trying today: '+_tech.k+'. In STRUCTURE, say plainly whether they used it and how well.':''))+'\n\nTranscript:\n'+(TTP.transcript||"(no audio captured)")+
     '\n\nDuration: '+fmtMs(TTP.elapsed*1000)+' ('+TTP.totalWords+' words)';
 
@@ -12276,6 +12386,7 @@ In THE THREAD, say plainly whether they caught the main issue. If they missed it
     if(_daily)sysF=sysF.includes('Under 180 words. Firm and warm.')?sysF.replace('Under 180 words. Firm and warm.',TBL_SPOT_PROMPT.trim()+'\n\nUnder 180 words for the four sections, plus the SPOTLIGHT line. Firm and warm.'):sysF+TBL_SPOT_PROMPT;
     let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:_daily?470:_es?520:_cv?480:400,featureId:'tt-eval',noLang:_daily,grace:!!_rw});
     if(_daily){const sp=_tblParseSpot(text);text=sp.text;_tblSetToday(TTP.question,sp.spot);}
+    {const sh=_ttParseShape(text);text=sh.text;if(!_rw&&!_mt&&!_es)TTP.shape=sh.shape;}
     TTP.aiResult=text;
   }catch(e){TTP.aiResult=renderAIError(e,"ttp-retry-eval");}
   // Save session + check achievements outside try — fires regardless of AI outcome
