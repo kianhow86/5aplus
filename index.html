@@ -6300,7 +6300,7 @@ const APP_VERSION='2.5';
 // What's new — newest first. Plain language, a few lines per version.
 const CHANGELOG=[
   {v:'2.5',date:'Dec 2026',items:[
-    'Make home yours. Tap ✎ Edit above your tools, tick what you do at your club (speeches, Table Topics, meeting roles, evaluating, mentoring, contests), and home shows just those tools. Untick any single tool you don’t need. Every tool is still in All tools at the top.',
+    'Make home yours. Tap ✎ Edit above your tools, tick what you do at your club (speeches, Table Topics, meeting roles, evaluating, mentoring, contests), and home shows just those tools. Untick any single tool you don’t need. To get every tool back, tap ✎ Edit, then Show every tool instead.',
     'Ask K gives real answers now. Ask about a project (like your Ice Breaker) and K knows its timing, objectives and tips. Ask about structure and K can open a guide to that shape. K also stops showing the same button again and again.',
     'Clearer note headings: “One Priority” is now “Try next time”, and Real-world, Mentor and Evaluation practice use “Did it work?” instead of “The Thread”.',
     'New shape guide in Table Topics. When K spots the shape you used, or one that would suit the question, tap the 🧱 chip under Structure. A guide opens over your notes with the parts, a 30-second example, the common mistake and how your answer fitted. Close it and your notes are still there, or tap Try this shape now to answer the same question again with that shape.',
@@ -7641,7 +7641,6 @@ function _akHasMic(){return !!(window.SpeechRecognition||window.webkitSpeechReco
 const _akHeadBtns=()=>'<div class="t1-head-btns">'+
   '<button class="t1-ibtn t1-heart" data-action="open-donate" aria-label="Support TMCompanion">'+_t1sv('heart')+'</button>'+
   '<button class="t1-ibtn t1-nb" data-go="notebook" aria-label="K\'s notebook'+(S.nb&&S.nb.unseen?' — new note':'')+'"><svg viewBox="0 0 24 24">'+NB_IC.book+'</svg>'+(S.nb&&S.nb.unseen?'<span class="nb-dot"></span>':'')+'</button>'+
-  '<button class="t1-ibtn" data-ak-act="all" aria-label="All tools" style="color:var(--ink-2)">'+_akSv('grid')+'</button>'+
   '<button class="t1-ibtn t1-gear" data-go="settings" aria-label="Settings">'+_t1sv('gear')+'</button></div>';
 // Every tool, grouped like the old modes
 const AK_GROUPS=[
