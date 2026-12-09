@@ -3618,6 +3618,17 @@ html[data-theme="dark"] .t1-c-eval{--c:#C4AEFF} html[data-theme="dark"] .t1-c-pa
 .ak-pi{width:25px;height:25px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,transparent)}
 .ak-pi svg{width:14px;height:14px;stroke-width:1.8;color:var(--c)}
 .t1 .ak-lbl{margin:14px 2px 7px}
+/* The top card takes the spare room; tools sit in a 2-column grid per group */
+.ak-home .ak-scroll{display:flex;flex-direction:column}
+.ak-home .ak-hw{flex:1 0 auto;display:flex;flex-direction:column}
+.ak-home .ak-slides{flex:1 0 auto;align-items:stretch}
+.t1 .ak-slide h2{margin-top:auto}
+.t1.ak-tall .ak-slide h2{font-size:30px;line-height:1.14}
+.t1.ak-tall .ak-slide .ak-p{font-size:15px}
+.ak-slides.multi .ak-slide{flex-basis:88%}
+.t1 .ak-streak2{margin-left:auto;flex:none;font-size:13px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:#FFD7A8}
+.ak-home .ak-pills{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ak-home .ak-pill{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .t1 .ak-lbl-row{display:flex;align-items:center;justify-content:space-between}
 .t1 .ak-edit{font-size:12px;font-weight:800;letter-spacing:0;color:#6447D6;padding:2px 0 2px 8px}
 html[data-theme="dark"] .t1 .ak-edit{color:#B9A6FF}
@@ -7720,11 +7731,12 @@ function _akSlides(){
   const row=(a,b)=>'<div class="t1-btn-row">'+a+(b||'')+'</div>';
   const out=[];
   // 1 · Today's topic
-  out.push('<section class="t1-hero t1-h-coach ak-slide ak-s-topic"><div class="ak-hero-top">'+kav+'<span class="t1-kick">K · TODAY’S TOPIC</span></div>'+
-    '<h2>“'+escHtml(_ttDaily())+'”</h2><p class="ak-p">'+(done?'Done today. See what worked for everyone else.':'Try: '+escHtml(_ttTechnique().short)+'.')+'</p>'+
-    row(done?'<button type="button" class="t1-btn-h" data-ak-go="table">'+_t1sv('tt')+'What worked</button>':'<button type="button" class="t1-btn-h" data-ak-go="tt-daily">'+_akSv('mic')+'Answer it</button>',
-      '<button type="button" class="t1-btn-ghost" data-ak-go="tt">Another topic</button>'+
-      (streak>0?'<span class="ak-streak" aria-label="'+streak+' day streak"><i>🔥</i><span><b>'+streak+'</b>'+(streak===1?'day':'days')+'</span></span>':''))+'</section>');
+  const tdy=done&&typeof _tblToday==='function'?_tblToday():null,tsh=tdy&&tdy.shape&&typeof TT_SHAPES!=='undefined'?TT_SHAPES[tdy.shape]:null;
+  out.push('<section class="t1-hero t1-h-coach ak-slide ak-s-topic"><div class="ak-hero-top">'+kav+'<span class="t1-kick">K · TODAY’S TOPIC</span>'+
+    (streak>0?'<span class="ak-streak2" aria-label="'+streak+' day streak">🔥 '+streak+'</span>':'')+'</div>'+
+    '<h2>“'+escHtml(_ttDaily())+'”</h2><p class="ak-p">'+(done?(tsh?'You answered with <b>'+escHtml(tsh.n)+'</b>. See what worked for others.':'Done today. See what worked for everyone else.'):'Try: '+escHtml(_ttTechnique().short)+'.')+'</p>'+
+    row(done?'<button type="button" class="t1-btn-h" data-ak-go="table">'+_t1sv('tt')+'See what worked</button>':'<button type="button" class="t1-btn-h" data-ak-go="tt-daily">'+_akSv('mic')+'Answer it</button>',
+      '<button type="button" class="t1-btn-ghost" data-ak-go="tt">Another topic</button>')+'</section>');
   // 2 · The meeting role they told K about
   const up=_akUpNext();
   if(up){const when=_akWhenLabel(up.date),day=when.split(' · ')[0],rest=when.split(' · ')[1]||'';
@@ -7746,17 +7758,21 @@ function _akSlides(){
   return out;
 }
 // Home: the hero, every tool, and the chat box as a shortcut into chat mode
+function _akHint(){
+  const c=Array.isArray(S.homeCats)&&S.homeCats[0];
+  return ({speech:'Ask K about your speech…',tt:'Ask K about Table Topics…',roles:_akUpNext()?'Ask K about your role…':'Ask K about meeting roles…',eval:'Ask K about evaluating…',mentor:'Ask K about mentoring…',compete:'Ask K about contests…'})[c]||'Ask K anything…';
+}
 function renderHub(app){
   const slides=_akSlides();
   if((V._akSlide||0)>=slides.length)V._akSlide=0;
   let h='<main class="t1 ak-home fade-up" data-lt-keep>';
   h+='<header class="t1-head"><div class="t1-mark">SPEAK · LEAD · GROW</div>'+_akHeadBtns()+'</header>';
-  h+='<div class="ak-scroll"><div class="ak-hw"><div class="ak-slides" id="ak-slides">'+slides.join('')+'</div>'+
+  h+='<div class="ak-scroll"><div class="ak-hw"><div class="ak-slides'+(slides.length>1?' multi':'')+'" id="ak-slides">'+slides.join('')+'</div>'+
     (slides.length>1?'<div class="ak-dots">'+slides.map((_,i)=>'<button type="button" aria-label="Slide '+(i+1)+'" data-ak-dot="'+i+'"'+(i===(V._akSlide||0)?' class="on"':'')+'></button>').join('')+'</div>':'')+'</div>';
   h+=_akHomeGroups().map(([lbl,items],gi)=>(gi?'<div class="ak-lbl">'+lbl+'</div>':'<div class="ak-lbl ak-lbl-row"><span>'+lbl+'</span><button type="button" class="ak-edit" data-ak-act="home-edit">✎ Edit</button></div>')+'<div class="ak-pills'+(items.length===4||items.length===2?' ak-two':'')+'">'+items.map(([id,name])=>{const d=_akDest(id);return '<button type="button" class="ak-pill t1-c-'+d.c+'" data-ak-go="'+escHtml(d.go)+'" data-ak-arg="'+escHtml(d.arg||'')+'"><span class="ak-pi">'+_akSv(d.ic)+'</span>'+escHtml(name)+'</button>';}).join('')+'</div>').join('');
   h+='</div>';
   const n=_akState().msgs.length;
-  h+='<div class="ak-in ak-in-home t1-h-coach"><button type="button" class="ak-box ak-box-btn" data-ak-act="chat" aria-label="Ask K"><span class="ak-av ak-av-in"><img src="'+COACH_AVATAR+'" alt=""></span><span class="ph">'+(n?'Continue your chat with K…':'Ask K anything…')+'</span>'+
+  h+='<div class="ak-in ak-in-home t1-h-coach"><button type="button" class="ak-box ak-box-btn" data-ak-act="chat" aria-label="Ask K"><span class="ak-av ak-av-in"><img src="'+COACH_AVATAR+'" alt=""></span><span class="ph">'+(n?'Continue your chat with K…':_akHint())+'</span>'+
     (_akHasMic()?'<span class="ak-mic" data-ak-act="chat-mic" role="button" aria-label="Speak to K">'+_akSv('mic')+'</span>':'')+
     '<span class="t1-btn-h ak-send">'+_t1sv('arrow')+'</span></button></div>';
   h+='</main>';
@@ -7776,9 +7792,11 @@ function renderHub(app){
 // Shrink the home in steps until everything fits this screen (falls back to scrolling on very small phones)
 function _akFit(app){
   const m=app.querySelector('.ak-home'),sc=app.querySelector('.ak-scroll');if(!m||!sc)return;
-  m.classList.remove('ak-c1','ak-c2');
+  m.classList.remove('ak-c1','ak-c2','ak-tall');
   if(sc.scrollHeight>sc.clientHeight+1)m.classList.add('ak-c1');
   if(sc.scrollHeight>sc.clientHeight+1)m.classList.add('ak-c2');
+  const s1=m.querySelector('.ak-slide');
+  if(!m.classList.contains('ak-c1')&&s1&&s1.offsetHeight>380){m.classList.add('ak-tall');if(sc.scrollHeight>sc.clientHeight+1)m.classList.remove('ak-tall');}
   if(!_akFit._wired){_akFit._wired=true;window.addEventListener('resize',()=>{if(V.view==='hub')_akFit(document.getElementById('app'));});}
 }
 // Chat page: the conversation with K
@@ -12484,6 +12502,7 @@ In DID IT WORK, say plainly whether they caught the main issue. If they missed i
     if(_daily){const sp=_tblParseSpot(text);text=sp.text;_tblSetToday(TTP.question,sp.spot);}
     if(TTP.shapeTryQ==='*')TTP.shapeTryQ=TTP.question;
     {const sh=_ttParseShape(text);text=sh.text;if(!_rw&&!_mt&&!_es)TTP.shape=sh.shape;}
+    if(_daily&&TTP.shape&&TTP.shape.fit!=='none'){const t=_tbl();if(t.today&&t.today.day===_tblDay()){t.today.shape=TTP.shape.id;save();}}
     TTP.aiResult=text;
   }catch(e){TTP.aiResult=renderAIError(e,"ttp-retry-eval");}
   // Save session + check achievements outside try — fires regardless of AI outcome
