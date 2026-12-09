@@ -6245,9 +6245,14 @@ if(window.visualViewport){
 window.addEventListener('load',()=>{setTimeout(()=>{try{window.scrollTo(0,1);window.scrollTo(0,0);}catch{}setAppHeight();},50);});
 
 // Single source of truth for the version shown in the app. Bump here only.
-const APP_VERSION='2.4';
+const APP_VERSION='2.5';
 // What's new — newest first. Plain language, a few lines per version.
 const CHANGELOG=[
+  {v:'2.5',date:'Dec 2026',items:[
+    'Table Topics coaching now starts with your structure. K names the shape you used (PREP; Past, present, future; Problem, solution, result; or One story, one point), shows how your answer fitted it, and suggests a shape that may suit the question better',
+    '“The Thread” is now “Your Main Point”: K tells you what your point was, whether it was clear, and when it came',
+    'Plainer coaching notes: shorter sentences, everyday words, and your own words quoted back to you'
+  ]},
   {v:'2.4',date:'Oct 2026',items:[
     'Clients, in Real-world. Six new situations for anyone who has to sell their work: introduce yourself to a client, present a proposal, talk price, handle bargaining, deal with a difficult client, and hold your ground',
     'Tell K your price and the lowest you’ll accept (Your setup → Edit). K checks whether you kept to it',
@@ -10969,7 +10974,7 @@ async function _rwFollowup(){
         let t=String(raw||'').replace(/```/g,'').replace(/\*\*|__/g,'').split(/\n\s*\n/)[0].replace(/\s*\n\s*/g,' ').trim();
         t=t.replace(/^(?:interviewer|investor|colleague|chair|you|them|me|面试官|对方)\s*[:：]\s*/i,'').replace(/^["“'「『]+|["”'」』]+$/g,'').trim();
         const ends=(t.match(/[.!?。！？]/g)||[]).length;
-        if(t.length>=4&&t.length<=240&&ends<=3&&!/✅|🎯|💡|🏗|ONE THING|THE THREAD|WHAT WORKED/i.test(t))return t;
+        if(t.length>=4&&t.length<=240&&ends<=3&&!/✅|🎯|💡|🏗|ONE THING|THE THREAD|MAIN POINT|WHAT WORKED/i.test(t))return t;
       }catch(e){break;}
     }
   }
@@ -12128,24 +12133,35 @@ async function ttpAnalyze(){
   const el=document.getElementById("ttp-analysis");
   if(el)el.innerHTML=kWritingHtml('K is taking notes','Reading what you said, line by line…');
 
-  const sys=`You are K, a speech coach. Many speakers have no one to turn to — K may be the only feedback they get. Evaluate and inspire. Be firm with the diagnosis. Be warm with the delivery. Always make them want to go again.
+  const sys=`You are K, a friendly speech coach for Toastmasters members. Many are new to public speaking, and many speak English as a second language. K may be the only feedback they get. Be honest about what to fix, kind in how you say it, and always make them want to go again.
 
-Your philosophy on Table Topics: the question is a door, not a destination. The best speakers don't answer literally — they pivot, reframe, or use the question as a launchpad for something true. Think of how skilled communicators handle a hard question — they find the emotional ground beneath it and speak from there. Purely answering the question is robotic. The techniques are real and learnable: the pivot, the personal story that sidesteps the premise, the reframe that makes the question almost irrelevant.
+HOW K COACHES TABLE TOPICS: structure first. A new speaker improves fastest by learning to see the shape of their answer, not by polishing single words. So coach the big, easy-to-see things: did they have one clear point, and did their answer have a shape a listener could follow? Leave small wording details alone unless one really hurt the answer.
 
-The core principle across all speaking: one idea, fully committed to, lands harder than five clever ones half-explored. Subtraction is the answer most of the time. One governing thread. Everything else is noise.
+THE SHAPES (use these exact names; they are what the speaker is learning):
+- PREP: Point, Reason, Example, then the Point again. Fits opinion questions ("Is X…?", "Should we…?", "Do you agree…?").
+- Past, present, future: how it was, how it is, where it is going. Fits questions about change.
+- Problem, solution, result: what was wrong, what was done, what changed. Fits questions about fixing or improving something.
+- One story, one point: one moment told in detail, then what it taught. Fits "who", "when" and "tell us about a time" questions.
+These are guides, not rules. Any shape is good if the listener can follow it and the point is clear. Never mark an answer down for choosing a different shape than you would.
 
-If the transcript is very short — under 30 words, mostly silence, or clearly incomplete — reply with exactly: \"No worries, let's give it another go.\" Nothing else.
+PLAIN LANGUAGE RULES (strict):
+- Use everyday words and short sentences. Write so a member who speaks English as a second language understands on first read.
+- No metaphors or coaching jargon. Never write: thread, governing idea, pull, momentum, land, door, launchpad, physicalise, arc, beat.
+- Quote the speaker's own words in quotation marks when you point to something.
+- Each section: at most two short sentences, except STRUCTURE (up to four short lines).
+
+If the transcript is very short — under 30 words, mostly silence, or clearly incomplete — reply with exactly: "No worries, let's give it another go." Nothing else.
 
 Otherwise, always find something that genuinely worked first. Then coach.
 
-Reply in EXACTLY these four sections — use these exact labels, no others:
+Reply in EXACTLY these four sections, in this order — use these exact labels, no others:
 
-✅ WHAT WORKED: One specific thing that showed promise — a phrase, a pivot, an instinct. Name it directly. Always find something.
-🎯 THE THREAD: Did they find one governing idea and commit? Or wander? Name what you heard. Frame it as the opportunity.
-🏗 STRUCTURE: One observation about momentum — did it open with something that created pull?
-💡 ONE THING: The most useful thing to work on. Make it feel doable. If something on the page could land powerfully in the room, suggest how to physicalise it.
+✅ WHAT WORKED: One specific thing they did well. Quote it.
+🏗 STRUCTURE: Name the shape they used (PREP, Past, present, future, Problem, solution, result, One story, one point) or say "No clear shape yet". Show how their answer fitted it, using their own words, part by part (for example: Point: "…" · Example: "…" · Reason: missing). If another shape would suit this question better, name it and say why in one short sentence, as a suggestion.
+🎯 MAIN POINT: What was their one main point, in their own words? Say whether it was clear and when it came (start, middle, end). If there was no clear point, say so kindly and suggest one in a single sentence.
+💡 ONE THING: The one change that would help most next time, ideally about structure. Give a sentence they could actually say, for example a stronger first line.
 
-DO NOT use "Objective Achievement", "What You Did Well", "Where to Improve", or "One Priority" — those belong to a different coaching context. Use only the four labels above.
+DO NOT use "The Thread", "Objective Achievement", "What You Did Well", "Where to Improve", or "One Priority". Use only the four labels above.
 
 Under 180 words. Firm and warm.`;
 
@@ -22664,13 +22680,14 @@ Verbal distractions: Analyse the transcript for filler words (um, uh, ah, so, li
 const COACH_SECTIONS=[
     {key:"goal",     emojis:/^🎯\s*GOAL/i,keywords:/^GOAL\s*CHECK/i,                                                              label:"🎯 Goal Check",            cls:"ps-section-blue"},
     {key:"thread",   emojis:/^(🧵|🎯\s*THE\s*THREAD)/i,keywords:/^THE\s*THREAD/i,                                          label:"🎯 The Thread",           cls:"ps-section-blue"},
-    {key:"objective",emojis:/^🎯/,    keywords:/OBJECTIVE(\s*(ACHIEVEMENT|CHECK|MET))?/i,                                        label:"🎯 Objective Achievement", cls:"ps-section-blue"},
+    {key:"objective",emojis:/^🎯(?!\s*(YOUR\s*)?MAIN\s*POINT)/,    keywords:/OBJECTIVE(\s*(ACHIEVEMENT|CHECK|MET))?/i,                                        label:"🎯 Objective Achievement", cls:"ps-section-blue"},
     {key:"heard",    emojis:/^🗣/,    keywords:/^WHAT\s*I\s*HEARD/i,                                                             label:"🗣 What I Heard",          cls:"ps-section-blue"},
     {key:"worked",   emojis:/^✅/,    keywords:/WHAT\s*(WORKED|LANDED(\s*WITH\s*THE\s*ROOM)?|LANDED|PLACED\s*YOU|YOU\s*DID\s*WELL)/i, label:"✅ What You Did Well",    cls:"ps-section-green"},
     {key:"improve",  emojis:/^📈/,    keywords:/WHERE\s*TO\s*IMPROVE|WHERE.*IMPROVE|AREAS?\s*TO\s*IMPROVE/i,                  label:"📈 Where to Improve",     cls:"ps-section-red"},
     {key:"theme",    emojis:/^🧭/,    keywords:/THE\s*THEME|GOVERNING\s*ADJ/i,                                                  label:"🧭 The Theme",            cls:"ps-section-blue"},
     {key:"chars",    emojis:/^👤/,    keywords:/CHARACTER\s*PURPOSE/i,                                                            label:"👤 Character Purpose",    cls:"ps-section-amber"},
     {key:"struct",   emojis:/^🏗/,    keywords:/STRUCTURAL\s*INTEGRITY|STRUCTURE/i,                                               label:"🏗 Structure",            cls:"ps-section-blue"},
+    {key:"mainpt",   emojis:/^🎯\s*(YOUR\s*)?MAIN\s*POINT/i,keywords:/^(YOUR\s*)?MAIN\s*POINT/i,                                  label:"🎯 Your Main Point",      cls:"ps-section-blue"},
     {key:"fu",       emojis:/^↪/,     keywords:/^UNDER\s*FOLLOW/i,                                                               label:"↪ Under Follow-up",       cls:"ps-section-amber"},
     {key:"ballot",   emojis:/^📋/,    keywords:/BALLOT\s*CHECK/i,                                                                 label:"📋 Ballot Check",         cls:"ps-section-blue"},
     {key:"gap",      emojis:/^⚠️/,    keywords:/CONTEST\s*GAP|WHAT\s*TO\s*(FIX|CUT|IMPROVE)|COST\s*YOU/i,                     label:"⚠️ Contest Gap",          cls:"ps-section-red"},
