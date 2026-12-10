@@ -3623,8 +3623,7 @@ html[data-theme="dark"] .t1-c-eval{--c:#C4AEFF} html[data-theme="dark"] .t1-c-pa
 .ak-home .ak-hw{flex:1 0 auto;display:flex;flex-direction:column}
 .ak-home .ak-slides{flex:1 0 auto;align-items:stretch}
 .t1 .ak-slide h2{margin-top:auto}
-.t1.ak-tall .ak-slide h2{font-size:30px;line-height:1.14}
-.t1.ak-tall .ak-slide .ak-p{font-size:15px}
+.t1.ak-big .ak-slide .ak-p{font-size:15px}
 .ak-slides.multi .ak-slide{flex-basis:88%}
 .ak-slide .t1-btn-row>.t1-btn-h,.ak-slide .t1-btn-row>.t1-btn-ghost{flex:1 1 auto;text-overflow:clip}
 .t1 .ak-streak2{margin-left:auto;flex:none;font-size:13px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:#FFD7A8}
@@ -7800,12 +7799,29 @@ function renderHub(app){
 // Shrink the home in steps until everything fits this screen (falls back to scrolling on very small phones)
 function _akFit(app){
   const m=app.querySelector('.ak-home'),sc=app.querySelector('.ak-scroll');if(!m||!sc)return;
-  m.classList.remove('ak-c1','ak-c2','ak-tall');
+  m.classList.remove('ak-c1','ak-c2','ak-big');
+  const sl=m.querySelector('.ak-slides');if(sl)sl.querySelectorAll('.ak-slide h2').forEach(h=>{h.style.fontSize='';h.style.lineHeight='';});
   if(sc.scrollHeight>sc.clientHeight+1)m.classList.add('ak-c1');
   if(sc.scrollHeight>sc.clientHeight+1)m.classList.add('ak-c2');
-  const s1=m.querySelector('.ak-slide');
-  if(!m.classList.contains('ak-c1')&&s1&&s1.offsetHeight>380){m.classList.add('ak-tall');if(sc.scrollHeight>sc.clientHeight+1)m.classList.remove('ak-tall');}
+  // The question grows to fill the card's spare room, keeping a little air around it
+  if(sl&&!m.classList.contains('ak-c1'))_akFitText(m,sc,sl);
   if(!_akFit._wired){_akFit._wired=true;window.addEventListener('resize',()=>{if(V.view==='hub')_akFit(document.getElementById('app'));});}
+}
+function _akFitText(m,sc,sl){
+  const free=sd=>{const h=sd.querySelector('h2'),row=sd.querySelector('.t1-btn-row');if(!h||!row)return 999;
+    const prev=row.previousElementSibling,top=h.previousElementSibling;
+    return (h.getBoundingClientRect().top-(top?top.getBoundingClientRect().bottom:sd.getBoundingClientRect().top))+(row.getBoundingClientRect().top-(prev?prev.getBoundingClientRect().bottom:0));};
+  let big=false;
+  sl.querySelectorAll('.ak-slide').forEach(sd=>{
+    const h=sd.querySelector('h2');if(!h)return;
+    const ok=()=>sc.scrollHeight<=sc.clientHeight+1&&free(sd)>=44&&h.scrollWidth<=h.clientWidth+1;
+    const set=px=>h.style.fontSize=px+'px';
+    let lo=24,hi=40;set(lo);
+    if(!ok()){h.style.fontSize='';return;}
+    while(hi-lo>1){const mid=(lo+hi)>>1;set(mid);if(ok())lo=mid;else hi=mid;}
+    set(lo);h.style.lineHeight='1.14';if(lo>=28&&sd.classList.contains('ak-s-topic'))big=true;
+  });
+  if(big)m.classList.add('ak-big');
 }
 // Chat page: the conversation with K
 function renderAskK(app){
