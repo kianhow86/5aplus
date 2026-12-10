@@ -3626,6 +3626,7 @@ html[data-theme="dark"] .t1-c-eval{--c:#C4AEFF} html[data-theme="dark"] .t1-c-pa
 .t1.ak-tall .ak-slide h2{font-size:30px;line-height:1.14}
 .t1.ak-tall .ak-slide .ak-p{font-size:15px}
 .ak-slides.multi .ak-slide{flex-basis:88%}
+.ak-slide .t1-btn-row>.t1-btn-h,.ak-slide .t1-btn-row>.t1-btn-ghost{flex:1 1 auto;text-overflow:clip}
 .t1 .ak-streak2{margin-left:auto;flex:none;font-size:13px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:#FFD7A8}
 .ak-home .ak-pills{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .ak-home .ak-pill{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -7742,7 +7743,7 @@ function _akSlides(){
   out.push('<section class="t1-hero t1-h-coach ak-slide ak-s-topic"><div class="ak-hero-top">'+kav+'<span class="t1-kick">K · TODAY’S TOPIC</span>'+
     (streak>0?'<span class="ak-streak2" aria-label="'+streak+' day streak">🔥 '+streak+'</span>':'')+'</div>'+
     '<h2>“'+escHtml(_ttDaily())+'”</h2><p class="ak-p">'+(done?(tsh?'You answered with <b>'+escHtml(tsh.n)+'</b>. See what worked for others.':'Done today. See what worked for everyone else.'):'Try: '+escHtml(_ttTechnique().short)+'.')+'</p>'+
-    row(done?'<button type="button" class="t1-btn-h" data-ak-go="table">'+_t1sv('tt')+'See what worked</button>':'<button type="button" class="t1-btn-h" data-ak-go="tt-daily">'+_akSv('mic')+'Answer it</button>',
+    row(done?'<button type="button" class="t1-btn-h" data-ak-go="table">See what worked</button>':'<button type="button" class="t1-btn-h" data-ak-go="tt-daily">'+_akSv('mic')+'Answer it</button>',
       '<button type="button" class="t1-btn-ghost" data-ak-go="tt">Another topic</button>')+'</section>');
   // 2 · The meeting role they told K about
   const up=_akUpNext();
