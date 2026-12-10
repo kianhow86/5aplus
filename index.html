@@ -3625,14 +3625,16 @@ html[data-theme="dark"] .t1-c-eval{--c:#C4AEFF} html[data-theme="dark"] .t1-c-pa
 .t1 .ak-slide h2{margin-top:auto}
 .t1.ak-big .ak-slide .ak-p{font-size:15px}
 .ak-slides.multi .ak-slide{flex-basis:88%}
+.t1 .ak-s-topic .t1-kick{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){.t1 .ak-s-topic .t1-kick{letter-spacing:.06em}}
 .ak-slide .t1-btn-row>.t1-btn-h,.ak-slide .t1-btn-row>.t1-btn-ghost{flex:1 1 auto;text-overflow:clip}
 .t1 .ak-streak2{margin-left:auto;flex:none;font-size:13px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:#FFD7A8}
 .ak-home .ak-pills{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .ak-home .ak-pill{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.t1.ak-home .ak-pill{padding:8px 12px 8px 8px;font-size:15px;gap:10px;border-radius:18px}
+.t1.ak-home .ak-pill{padding:7px 12px 7px 7px;font-size:14.5px;gap:9px;border-radius:17px}
 .t1.ak-home .ak-pills{gap:8px}
-.t1.ak-home .ak-pi{width:30px;height:30px}.t1.ak-home .ak-pi svg{width:16px;height:16px}
-.t1.ak-c1 .ak-pill{padding:6px 12px 6px 6px}
+.t1.ak-home .ak-pi{width:28px;height:28px}.t1.ak-home .ak-pi svg{width:15px;height:15px}
+.t1.ak-c1 .ak-pill{padding:6px 11px 6px 6px;font-size:14px}
 .t1.ak-c2 .ak-pill{padding:4px 10px 4px 4px;font-size:14px;border-radius:16px}
 .t1.ak-c2 .ak-pi{width:28px;height:28px}.t1.ak-c2 .ak-pi svg{width:15px;height:15px}
 .t1.ak-c2 .ak-pills{gap:7px}
@@ -7739,7 +7741,7 @@ function _akSlides(){
   const out=[];
   // 1 · Today's topic
   const tdy=done&&typeof _tblToday==='function'?_tblToday():null,tsh=tdy&&tdy.shape&&typeof TT_SHAPES!=='undefined'?TT_SHAPES[tdy.shape]:null;
-  out.push('<section class="t1-hero t1-h-coach ak-slide ak-s-topic"><div class="ak-hero-top">'+kav+'<span class="t1-kick">K · TODAY’S TOPIC</span>'+
+  out.push('<section class="t1-hero t1-h-coach ak-slide ak-s-topic"><div class="ak-hero-top">'+kav+'<span class="t1-kick">TABLE TOPICS OF THE DAY</span>'+
     (streak>0?'<span class="ak-streak2" aria-label="'+streak+' day streak">🔥 '+streak+'</span>':'')+'</div>'+
     '<h2>“'+escHtml(_ttDaily())+'”</h2><p class="ak-p">'+(done?(tsh?'You answered with <b>'+escHtml(tsh.n)+'</b>. See what worked for others.':'Done today. See what worked for everyone else.'):'Try: '+escHtml(_ttTechnique().short)+'.')+'</p>'+
     row(done?'<button type="button" class="t1-btn-h" data-ak-go="table">See what worked</button>':'<button type="button" class="t1-btn-h" data-ak-go="tt-daily">'+_akSv('mic')+'Answer it</button>',
@@ -7814,12 +7816,12 @@ function _akFitText(m,sc,sl){
   let big=false;
   sl.querySelectorAll('.ak-slide').forEach(sd=>{
     const h=sd.querySelector('h2');if(!h)return;
-    const ok=()=>sc.scrollHeight<=sc.clientHeight+1&&free(sd)>=44&&h.scrollWidth<=h.clientWidth+1;
+    const ok=()=>sc.scrollHeight<=sc.clientHeight+1&&free(sd)>=88&&h.scrollWidth<=h.clientWidth+1;
     const set=px=>h.style.fontSize=px+'px';
-    let lo=24,hi=40;set(lo);
+    let lo=22,hi=34;set(lo);
     if(!ok()){h.style.fontSize='';return;}
     while(hi-lo>1){const mid=(lo+hi)>>1;set(mid);if(ok())lo=mid;else hi=mid;}
-    set(lo);h.style.lineHeight='1.14';if(lo>=28&&sd.classList.contains('ak-s-topic'))big=true;
+    set(lo);h.style.lineHeight='1.2';if(lo>=27&&sd.classList.contains('ak-s-topic'))big=true;
   });
   if(big)m.classList.add('ak-big');
 }
@@ -22352,7 +22354,7 @@ function renderTable(app){
   const td=_tblToday(),ans=_tblAnswered(),c=_tblCount(),f=V._tblFilter||'';
   let h='<div class="t1 stx tbx">';
   h+='<div class="st-top"><button type="button" class="nb-back" data-action="tb-back" aria-label="Back">'+_stSv('back')+'</button><h1>Highlights</h1></div>';
-  h+='<div class="tb-k">'+_tblDayLabel()+' · TODAY’S TOPIC</div><div class="tb-q">“'+escHtml(_ttDaily())+'”</div>';
+  h+='<div class="tb-k">'+_tblDayLabel()+' · TABLE TOPICS OF THE DAY</div><div class="tb-q">“'+escHtml(_ttDaily())+'”</div>';
   const n=c?c.cards.length:0;
   h+='<div class="tb-n">'+(c?(c.answered||0)+' answered · '+(n?n+' shared':'nobody has shared yet'):(V._tblBusy?'Loading…':V._tblErr||''))+'</div>';
   if(!ans){
