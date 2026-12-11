@@ -10,48 +10,50 @@
 //   - Limits are per-feature per day + global per month.
 //   - VPN-proof: IP is not used for tracking. Token follows the device.
 //
-// Daily limits per feature (generous for real users, stops abuse):
-//   tt-eval    : 15/day  (TT Practice evaluation)
-//   tt-question: 30/day  (TT question generation — quick + cheap)
-//   ps-eval    : 10/day  (AI Studio evaluation)
-//   ob-suggest : 30/day  (Outline Builder — Suggest ideas, one section at a time)
-//   ob-review  : 10/day  (Outline Builder — K's review of a finished outline)
-//   eh-draft   : 8/day   (Eval Helper CRC draft)
-//   tmd-script : 10/day  (TMD Script Generator)
-//   tg-topics  : 10/day  (AI Topics Generator)
-//   wod        : 10/day  (Word of the Day)
-//   nb-note    : 6/day   (K's notebook progress note — about one per 5 sessions)
-//   rw-turn    : 60/day  (Real-world: scene brief, the other person's replies, the client's decision)
-//   default    : 20/day  (any other feature)
+// Daily limits per feature (tight: the AI budget is small, so a day covers
+// normal use — one or two Table Topics, a few questions to K — and no more):
+//   tt-eval    : 3/day   (K's notes: Table Topics, Real-world, Mentor and Evaluation practice)
+//   tt-question: 5/day   (TT question generation)
+//   ps-eval    : 2/day   (Speech Coach notes)
+//   ob-suggest : 8/day   (Outline Builder — Suggest ideas, one section at a time)
+//   ob-review  : 2/day   (Outline Builder — K's review of a finished outline)
+//   eh-draft   : 2/day   (Eval Helper CRC draft)
+//   tmd-script : 2/day   (TMD Script Generator)
+//   tg-topics  : 3/day   (AI Topics Generator)
+//   wod        : 2/day   (Word of the Day)
+//   nb-note    : 2/day   (K's notebook progress note)
+//   rw-turn    : 12/day  (Real-world: scene brief, replies, decision — about one session)
+//   ask-k      : 10/day  (Ask K chat)
+//   default    : 5/day   (any other feature)
 //
 // Each feature now has its own daily counter, so cheap calls (topics, follow-ups)
 // no longer use up the budget of K's notes. A conversation already under way sends
 // X-Grace: 1 and may go up to GRACE calls past the limit, so it can finish before
 // the limit is announced. The owner (X-Owner-Key = OWNER_KEY) has no limits.
 //
-// Monthly global limit: 150 AI calls per token.
+// Monthly global limit: 60 AI calls per token.
 // ═══════════════════════════════════════════════════════════════════════════
 
 const { getStore, connectLambda } = require("@netlify/blobs");
 
 const DAILY_LIMITS = {
-  "tt-eval":     15,
-  "tt-question": 30,
-  "ps-eval":     10,
-  "ob-suggest":  30,
-  "ob-review":   10,
-  "eh-draft":    8,
-  "tmd-script":  10,
-  "tg-topics":   10,
-  "wod":         10,
-  "nb-note":     6,
-  "rw-turn":     60,
-  "ask-k":       30,
-  "default":     20
+  "tt-eval":     3,
+  "tt-question": 5,
+  "ps-eval":     2,
+  "ob-suggest":  8,
+  "ob-review":   2,
+  "eh-draft":    2,
+  "tmd-script":  2,
+  "tg-topics":   3,
+  "wod":         2,
+  "nb-note":     2,
+  "rw-turn":     12,
+  "ask-k":       10,
+  "default":     5
 };
-const GRACE = 8;
+const GRACE = 3;
 
-const MONTHLY_LIMIT = 150;
+const MONTHLY_LIMIT = 60;
 
 // Generate a random token (called server-side for new clients)
 function generateToken() {
@@ -118,7 +120,7 @@ exports.handler = async (event) => {
     "Access-Control-Allow-Origin": corsOrigin,
     "Access-Control-Allow-Headers": "Content-Type, X-Client-Token, X-Feature-Id, X-Owner-Key, X-Grace",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Expose-Headers": "X-Client-Token, X-Usage-Day, X-Usage-Month"
+    "Access-Control-Expose-Headers": "X-Client-Token, X-Usage-Day, X-Usage-Month, X-AI-Provider"
   };
 
   if (event.httpMethod === "OPTIONS") {
@@ -291,8 +293,10 @@ exports.handler = async (event) => {
   }
 
   // ── Geo-routing: China users → DeepSeek ──
-  const country = (event.headers["x-nf-geo-country"] || "").toUpperCase();
+  // Netlify's proxy adds the visitor's country code as x-country
+  const country = (event.headers["x-country"] || event.headers["x-nf-geo-country"] || "").toUpperCase();
   const dsKey = process.env.DEEPSEEK_API_KEY;
+  if (country === "CN") console.log(`[route] country=CN deepseekKey=${dsKey ? "set" : "missing"} feature=${featureId}`);
 
   if (country === "CN" && dsKey) {
     // Build DeepSeek messages — system goes as first message in array
@@ -359,8 +363,10 @@ exports.handler = async (event) => {
       };
     }
 
-    // DeepSeek failed — fall through to Anthropic silently
-    console.error("DeepSeek response not ok, falling back to Anthropic");
+    // DeepSeek failed — fall through to Anthropic, and log why
+    let why = dsResp ? `status ${dsResp.status}` : "no response";
+    try { if (dsResp) why += " " + (await dsResp.text()).slice(0, 300); } catch {}
+    console.error("DeepSeek failed, falling back to Anthropic:", why);
   }
 
   // ── Call Anthropic ──
