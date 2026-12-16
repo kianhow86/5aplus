@@ -55,6 +55,28 @@ const GRACE = 3;
 
 const MONTHLY_LIMIT = 60;
 
+// ── Guards against runaway cost ──
+// Largest reply any feature may ask for (Chinese replies get 2.2x room in the app).
+const MAX_OUT_TOKENS = 4600;
+// Largest prompt (system + messages), in characters. A pasted 10-minute speech
+// plus K's instructions is well under this.
+const MAX_IN_CHARS = 40000;
+// New devices one network may register per day (stops scripts rotating tokens).
+const NEW_DEVICES_PER_NETWORK = 50;
+// Site-wide AI budget per month in US dollars; set MONTHLY_BUDGET_USD in Netlify
+// to change it (0 turns the cap off). Prices are per token, for Claude Sonnet.
+const MONTHLY_BUDGET_USD = parseFloat(process.env.MONTHLY_BUDGET_USD || "15");
+const IN_RATE  = parseFloat(process.env.PRICE_IN_PER_M  || "3")  / 1e6;
+const OUT_RATE = parseFloat(process.env.PRICE_OUT_PER_M || "15") / 1e6;
+function utcDate() { return new Date().toISOString().slice(0, 10); }
+function limitReply(corsHeaders, token, status, error, message, extra) {
+  return {
+    statusCode: status,
+    headers: { ...corsHeaders, "content-type": "application/json", "X-Client-Token": token },
+    body: JSON.stringify({ error, message, ...(extra || {}) })
+  };
+}
+
 // Generate a random token (called server-side for new clients)
 function generateToken() {
   const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
@@ -144,7 +166,6 @@ exports.handler = async (event) => {
         } catch { return { in: 0, out: 0, calls: 0 }; }
       };
       // Sonnet 4.6 pricing, USD per token
-      const IN_RATE = 3 / 1e6, OUT_RATE = 15 / 1e6;
       const costOf = (a) => +(a.in * IN_RATE + a.out * OUT_RATE).toFixed(4);
 
       const total = await readAcc(tokKeyGlobal());
@@ -250,9 +271,45 @@ exports.handler = async (event) => {
         })
       };
     }
+
+    if (!_isOwner) {
+      // A device the server has not seen before counts against its network's daily allowance
+      const tk = `_tok:${token}`;
+      const known = await store.get(tk);
+      if (!known) {
+        if (monthUsage === 0) {
+          const ip = (event.headers["x-nf-client-connection-ip"] || (event.headers["x-forwarded-for"] || "").split(",")[0] || "unknown").trim();
+          const nk = `_newdev:${ip}:${utcDate()}`;
+          const n = parseInt((await store.get(nk)) || "0", 10) || 0;
+          if (n >= NEW_DEVICES_PER_NETWORK) {
+            console.warn(`[guard] new-device limit for network ${ip}`);
+            return limitReply(corsHeaders, token, 429, "new_device_limit",
+              "Too many new devices on this network today. AI features will work on this device tomorrow.");
+          }
+          await store.set(nk, String(n + 1));
+        }
+        await store.set(tk, "1");
+      }
+
+      // Site-wide monthly budget
+      if (MONTHLY_BUDGET_USD > 0) {
+        let g = {};
+        try { g = JSON.parse((await store.get(tokKeyGlobal())) || "{}"); } catch {}
+        const spent = (g.in || 0) * IN_RATE + (g.out || 0) * OUT_RATE;
+        if (spent >= MONTHLY_BUDGET_USD) {
+          console.warn(`[guard] monthly budget reached: $${spent.toFixed(2)} of $${MONTHLY_BUDGET_USD}`);
+          return limitReply(corsHeaders, token, 429, "budget_reached",
+            "K has used up this month's coaching budget. AI features return on the 1st.");
+        }
+      }
+    }
   } catch (blobErr) {
-    // If Blobs is unavailable, log and continue — don't block the user
+    // Without the usage store the limits can't be checked, so AI waits until it is back
     console.error("Blob store unavailable:", blobErr.message);
+    if (!_isOwner) {
+      return limitReply(corsHeaders, token, 503, "usage_unavailable",
+        "K can't reach my notes right now. Try again in a minute.");
+    }
   }
 
   // ── Parse request body ──
@@ -283,6 +340,14 @@ exports.handler = async (event) => {
   const model = (isOwner && _clientModel && /^claude-opus/.test(_clientModel))
     ? _clientModel
     : DEFAULT_MODEL;
+
+  // ── Size caps ──
+  const inChars = JSON.stringify(system || "").length + JSON.stringify(messages || []).length;
+  if (!isOwner && inChars > MAX_IN_CHARS) {
+    console.warn(`[guard] prompt too long: ${inChars} chars, feature=${featureId}`);
+    return limitReply(corsHeaders, token, 413, "too_long", "That's too long for K. Try a shorter piece.");
+  }
+  const maxOut = Math.max(1, Math.min(parseInt(max_tokens, 10) || 1024, isOwner ? 16000 : MAX_OUT_TOKENS));
 
   if (!messages || !Array.isArray(messages) || messages.length === 0) {
     return {
@@ -323,7 +388,7 @@ exports.handler = async (event) => {
     },
     body: JSON.stringify({
       model:      model,
-      max_tokens: max_tokens || 1024,
+      max_tokens: maxOut,
       system:     system     || "",
       messages,
       // Sonnet/Opus/Haiku 5.5 think before answering by default, which uses

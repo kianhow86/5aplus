@@ -6667,10 +6667,15 @@ function renderAIError(err,onRetryAction){
   const isOffline=!navigator.onLine||msg.includes("fetch")||msg.includes("network")||msg.includes("Failed to reach");
   const isNoKey=msg.includes("API key missing")||msg.includes("Endpoint URL missing");
   let icon="⚠️",title="AI unavailable",body="",actionHtml="";
-  if(isLimit){
-    icon="⏱";title="Daily limit reached";
+  if(msg.startsWith("K budget reached")){
+    icon="♥";title="K is resting until the 1st";
+    body="I've used up this month's coaching budget. TM Companion is free for everyone and runs on a small district grant. If K has helped you, you can help keep me going. Everything without AI still works.";
+    actionHtml='<button class="ai-error-retry" data-action="open-donate">Keep K going ♥</button>';
+  }else if(isLimit){
+    icon="⏱";title=msg.startsWith("Device limit")?"Too many new devices":"Daily limit reached";
     body=msg.replace("Daily AI limit reached for this feature","You've used today's allowance for this feature")
-            .replace("Monthly AI limit reached","You've used this month's AI allowance");
+            .replace("Monthly AI limit reached","You've used this month's AI allowance")
+            .replace(/^Device limit reached: too/,"Too");
   }else if(isOffline){
     icon="📶";title="No connection";
     body="AI features need an internet connection. Offline tools — timers, role guides, practice bank — still work.";
@@ -7445,6 +7450,7 @@ function _akDest(id){
     'mentees':()=>({go:'mentees',c:'mprac',ic:'roles',t:'My mentees',s:'Track and nudge your mentees'}),
     'projects':()=>({go:'all-projects',c:'proj',ic:'proj',t:'All Projects',s:'Browse every Pathways project'}),
     'notebook':()=>({go:'notebook',c:'coach',ic:'nb',t:'K’s notebook',s:'Every session, with what to work on'}),
+    'support':()=>({go:'donate',c:'coach',ic:'heart',t:'Keep K going',s:'Help cover K’s coaching costs'}),
     'project':()=>PD[a]?{go:'path-next',arg:a,c:'path',ic:'path',t:PD[a].t,s:PD[a].dur+' · objectives and tips'}:null,
     'shape':()=>typeof TT_SHAPES!=='undefined'&&TT_SHAPES[a]?{go:'shape',arg:a,c:'tt',ic:'outline',t:TT_SHAPES[a].n,s:'How this shape works, with an example'}:null
   };
@@ -7453,6 +7459,7 @@ function _akDest(id){
 function _akGo(go,arg){
   if(go==='eval'){V._fromHub=true;V.view='eval-helper';render();return;}
   if(go==='shape'){_ttShapeSheet({id:arg,fit:'info',map:[]});return;}
+  if(go==='donate'){renderDonateModal();return;}
   if(_t1Go(go,arg))render();
 }
 // ── Chat state: one conversation per day ──
@@ -7567,6 +7574,7 @@ async function _akSend(text){
   }catch(e){
     const msg=String((e&&e.message)||e||'');
     const lim=/limit reached/i.test(msg);
+    if(/^K budget reached/.test(msg)){_akPush({who:'k',text:'I’ve used up this month’s coaching budget, so I’m resting until the 1st. TM Companion is free for everyone and runs on a small district grant. If I’ve helped you, you can help keep me going. Everything without AI still works.',dest:'support'});V._akBusy=false;render();return;}
     _akPush({who:'k',text:(lim?'I’ve hit today’s chat limit, so I can’t write a full answer. ':'I couldn’t reach my notes just now. ')+(g.dest?'This should help, though:':'Try one of the tools above.'),dest:g.dest||''});
   }
   V._akBusy=false;render();
@@ -15205,11 +15213,14 @@ async function callCoach(systemPrompt,userMessage,opts){
     if(limitData.error==="monthly_limit_reached"){
       throw new Error("Monthly AI limit reached ("+limitData.used+"/"+limitData.limit+"). Resets on the 1st of next month.");
     }
+    if(limitData.error==="budget_reached")throw new Error("K budget reached: K has used up this month's coaching budget. AI features return on the 1st.");
+    if(limitData.error==="new_device_limit")throw new Error("Device limit reached: too many new devices on this network today. AI features will work on this device tomorrow.");
     throw new Error("Rate limit reached. Try again later.");
   }
 
   if(!resp.ok){
     const errBody=await resp.text().catch(()=>"");
+    if(resp.status===413||resp.status===503){let m="";try{m=JSON.parse(errBody).message||"";}catch{}if(m)throw new Error(m);}
     let msg=errBody;try{const j=JSON.parse(errBody);msg=(j.error&&(j.error.message||j.error))||j.message||errBody;}catch{}
     throw new Error("Backend "+resp.status+(msg?": "+String(msg).slice(0,400):""));
   }
