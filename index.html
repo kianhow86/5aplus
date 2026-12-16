@@ -3625,6 +3625,13 @@ html[data-theme="dark"] .t1-c-eval{--c:#C4AEFF} html[data-theme="dark"] .t1-c-pa
 .t1 .ak-slide h2{margin-top:auto}
 .t1.ak-big .ak-slide .ak-p{font-size:15px}
 .ak-slides.multi .ak-slide{flex-basis:100%}
+/* Today's topic is a bright poster card; tips and other cards stay dark with their own colour */
+.t1 .ak-slide.ak-s-topic{--glow:#6B4500;--h:#1B1405;--h-ink:#FFE27A;--hero-ink:#1B1405;--hero-line:rgba(0,0,0,.12);background:linear-gradient(160deg,#FFE27A 0%,#FFC93D 100%);color:#1B1405;border-color:transparent;box-shadow:0 16px 36px -18px rgba(255,201,61,.55)}
+.t1 .ak-s-topic .ak-p{color:#3D2A00;opacity:1}
+.t1 .ak-s-topic .t1-btn-ghost{background:rgba(0,0,0,.08);border-color:transparent;color:#1B1405}
+.t1 .ak-s-topic .ak-streak2{background:rgba(0,0,0,.08);color:#5B3B00}
+.t1 .ak-slide:not(.ak-s-topic){border:1px solid color-mix(in srgb,var(--glow,#8B6CF0) 40%,transparent);background-image:radial-gradient(90% 75% at 100% 0%,color-mix(in srgb,var(--glow,#8B6CF0) 32%,transparent),transparent 65%)}
+.t1 .ak-slide:not(.ak-s-topic) .t1-kick{color:var(--glow)}
 .t1 .ak-s-topic .t1-kick{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:380px){.t1 .ak-s-topic .t1-kick{letter-spacing:.06em}}
 .ak-slide .t1-btn-row>.t1-btn-h,.ak-slide .t1-btn-row>.t1-btn-ghost{flex:1 1 auto;text-overflow:clip}
