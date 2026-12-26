@@ -28,7 +28,7 @@ await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.home
 const clickSel=s=>f.evaluate(s=>document.querySelector(s).click(),s);
 const clickText=(s,t)=>f.evaluate(([s,t])=>[...document.querySelectorAll(s)].find(x=>(x.innerText||'').includes(t)).click(),[s,t]);
 const tagText=(s,t,id)=>f.evaluate(([s,t,id])=>{const e=[...document.querySelectorAll(s)].find(x=>(x.innerText||'').includes(t));if(e)e.id=id;return !!e;},[s,t,id]);
-await p.evaluate(()=>setCover('TUTORIAL 03','Your next<br>speech,<br><i>ready.</i>','Plan it. Rehearse it. Get notes.','assets/cover-outline.png'));await W(400);
+await p.evaluate(()=>setCover('TUTORIAL 03','Your next<br>speech,<br><i>ready.</i>','Plan, rehearse, get notes.','assets/cover-outline.png'));await W(400);
 const START=(Date.now()-T0)/1000;
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 // plan
