@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0B10;font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#F5F5F7}
+.aura{position:absolute;border-radius:50%;filter:blur(0)}
+.a1{left:-300px;top:200px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(139,92,255,.55),rgba(139,92,255,0) 60%)}
+.a2{left:350px;top:700px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(255,92,154,.35),rgba(255,92,154,0) 60%)}
+.a3{left:100px;top:1250px;width:900px;height:900px;background:radial-gradient(circle,rgba(255,159,67,.22),rgba(255,159,67,0) 60%)}
+.cap{position:absolute;left:80px;right:80px;top:110px;height:250px;display:flex;flex-direction:column;justify-content:flex-end}
+.cap .k{font-size:28px;font-weight:700;letter-spacing:.18em;color:#C4AEFF;text-transform:uppercase;margin-bottom:16px;opacity:0;transform:translateY(16px);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.cap .t{font-family:"Bricolage Grotesque",Georgia,serif;font-size:78px;line-height:1.02;font-weight:800;letter-spacing:-.03em;opacity:0;transform:translateY(24px);transition:all .55s cubic-bezier(.2,.8,.2,1) .05s}
+.cap.on .k,.cap.on .t{opacity:1;transform:none}
+.phone{position:absolute;left:50%;top:420px;transform:translateX(-50%);width:668px;height:1390px;border-radius:96px;background:#111216;border:4px solid #2c2d34;padding:20px;box-shadow:0 60px 120px -40px rgba(0,0,0,.9)}
+.screen{position:relative;width:100%;height:100%;border-radius:76px;overflow:hidden;background:#0B0C10}
+.sb{position:absolute;top:0;left:0;right:0;height:80px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 50px 0 62px;font-weight:700;font-size:27px;background:#0B0C10}
+.isl{position:absolute;left:50%;top:20px;transform:translateX(-50%);width:170px;height:48px;border-radius:26px;background:#000}
+iframe{position:absolute;left:0;top:80px;width:388px;height:788px;border:0;transform-origin:0 0;transform:scale(1.6)}
+.home{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:200px;height:8px;border-radius:5px;background:rgba(255,255,255,.85);z-index:4}
+.tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:5px solid rgba(255,255,255,.95);background:rgba(196,174,255,.35);z-index:10;pointer-events:none;animation:tap .7s ease-out forwards}
+@keyframes tap{0%{transform:scale(.4);opacity:0}25%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+.brand{transition:opacity .4s;position:absolute;left:0;right:0;bottom:50px;display:flex;justify-content:center;align-items:center;gap:16px;font-size:28px;font-weight:700;color:rgba(245,245,247,.8)}
+.brand img{width:44px;height:44px;border-radius:50%}
+.end{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;background:radial-gradient(70% 50% at 20% 20%,#8B5CFF,transparent 60%),radial-gradient(60% 50% at 90% 30%,#FF5C9A,transparent 60%),radial-gradient(70% 50% at 50% 100%,#FF9F43,transparent 60%),#3B1F8F;opacity:0;transition:opacity .7s}
+.end.on{opacity:1}
+.end img{width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.end h1{font-family:"Bricolage Grotesque",Georgia,serif;font-size:96px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.end p{font-size:38px;color:rgba(255,255,255,.88)}
+.end .url{font-size:44px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);padding:18px 34px;border-radius:99px;margin-top:10px}
+.end .dis{position:absolute;bottom:70px;left:80px;right:80px;font-size:24px;color:rgba(255,255,255,.75)}
+
+.cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transition:transform .75s cubic-bezier(.65,0,.35,1)}
+.spot{position:absolute;border-radius:28px;border:5px solid #C4AEFF;box-shadow:0 0 0 3000px rgba(6,6,12,.66),0 0 40px rgba(196,174,255,.55);opacity:0;transition:opacity .18s;pointer-events:none;z-index:8}
+.spot.on{opacity:1}
+.call{position:absolute;left:90px;right:90px;z-index:30;background:#FBFBF8;color:#141420;border-radius:36px;padding:34px 40px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);opacity:0;transform:translateY(18px) scale(.98);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.call.on{opacity:1;transform:none}
+.call .ck{font-size:26px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6A45E8;margin-bottom:10px}
+.call .ct{font-family:"Bricolage Grotesque",Georgia,serif;font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.call .ct small{display:block;font-family:Inter,Arial,sans-serif;font-size:32px;font-weight:500;letter-spacing:0;color:#55556A;margin-top:12px;line-height:1.35}
+.cap .t{font-size:64px}
+
+.cover{position:absolute;inset:0;z-index:40;background:#F4F1EA;color:#16121F;transition:opacity .5s;overflow:hidden}
+.cover.off{opacity:0}
+.cover .clip{position:absolute;left:0;right:0;top:0;height:1740px;overflow:hidden}
+.cover .fade{position:absolute;left:0;right:0;top:1500px;height:240px;background:linear-gradient(rgba(244,241,234,0),#F4F1EA 85%)}
+.cover .blob{position:absolute;right:-260px;top:600px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(139,92,255,.75),transparent 58%),radial-gradient(circle at 65% 60%,rgba(255,92,154,.6),transparent 55%),radial-gradient(circle at 50% 85%,rgba(255,159,67,.55),transparent 55%)}
+.cover .ph{position:absolute;left:380px;top:880px;width:560px;transform:rotate(6deg);filter:drop-shadow(0 50px 70px rgba(30,10,60,.35))}
+.cover .head{position:absolute;left:80px;right:80px;top:250px}
+.cover .mast{position:absolute;left:80px;right:80px;top:96px;display:flex;align-items:center;gap:18px}
+.cover .mast img{width:64px;height:64px;border-radius:50%}
+.cover .mast b{font-family:'Bricolage Grotesque',Georgia,serif;font-weight:800;font-size:40px;letter-spacing:-.02em}
+.cover .mast span{margin-left:auto;font-size:22px;font-weight:800;letter-spacing:.2em;color:#6A45E8}
+.cover .rule{position:absolute;left:80px;right:80px;top:190px;height:2px;background:#16121F;opacity:.15}
+.cover .tag{display:inline-block;background:#16121F;color:#F4F1EA;font-weight:800;font-size:30px;letter-spacing:.12em;padding:14px 26px;border-radius:99px}
+.cover h1{font-family:"Bricolage Grotesque",Georgia,serif;font-size:156px;line-height:.95;font-weight:800;letter-spacing:-.04em;margin-top:40px}
+.cover h1 i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.cover .sub{position:absolute;left:80px;top:1480px;width:300px;font-size:36px;font-weight:600;line-height:1.3}
+.cover .dis{position:absolute;left:80px;right:80px;bottom:64px;font-size:24px;color:#5A5566}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700..800&family=Inter:wght@400;600;700&display=swap"></head><body>
+<div class="aura a1"></div><div class="aura a2"></div><div class="aura a3"></div>
+<div class="cap" id="cap"><div class="k" id="capk"></div><div class="t" id="capt"></div></div>
+<div class="cam" id="cam"><div class="phone"><div class="screen" id="screen"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><iframe id="app" src="../../index.html"></iframe><div class="home"></div></div></div><div class="spot" id="spot"></div></div><div class="call" id="call"><div class="ck" id="callk"></div><div class="ct" id="callt"></div></div>
+<div class="brand"><img src="../../icons/icon-192.png">TM Companion</div>
+<div class="cover" id="cover"><div class="clip"><div class="blob"></div><img class="ph" id="cvi" src=""><div class="fade"></div></div><div class="mast"><img src="../../icons/icon-192.png"><b>TM Companion</b><span>SPEAK · LEAD · GROW</span></div><div class="rule"></div><div class="head"><span class="tag" id="cvn">TUTORIAL 01</span><h1 id="cvt">Title</h1></div><div class="sub" id="cvs">Sub</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
+<div class="end" id="end"><img src="../../icons/icon-192.png"><h1>TM Companion</h1><p>Practice between meetings, every day.</p><div class="url">tmcompanion.netlify.app</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
+<script>
+function cap(k,t){const c=document.getElementById('cap');c.classList.remove('on');setTimeout(()=>{document.getElementById('capk').textContent=k;document.getElementById('capt').innerHTML=t;c.classList.add('on');},260);}
+function tap(x,y){const s=document.getElementById('screen');const d=document.createElement('div');d.className='tap';d.style.left=(x*1.6)+'px';d.style.top=(80+y*1.6)+'px';s.appendChild(d);setTimeout(()=>d.remove(),900);}
+
+const SX=230,SY=524,K=1.6;
+let camOn=false;
+let trackSel=null,trackPad=10;
+function appDoc(){return document.getElementById('app').contentDocument;}
+function elRect(sel){const e=appDoc().querySelector(sel);if(!e)return null;const b=e.getBoundingClientRect();return {x:b.left,y:b.top,w:b.width,h:b.height};}
+function placeSpot(r,pad){const sp=document.getElementById('spot');sp.style.left=(SX+(r.x-pad)*K)+'px';sp.style.top=(SY+(r.y-pad)*K)+'px';sp.style.width=((r.w+pad*2)*K)+'px';sp.style.height=((r.h+pad*2)*K)+'px';}
+let trackOn=false;
+(function loop(){const sc=document.getElementById('screen');if(sc.scrollTop||sc.scrollLeft){sc.scrollTop=0;sc.scrollLeft=0;}const ph=document.querySelector('.phone');if(ph.scrollTop)ph.scrollTop=0;if(document.scrollingElement.scrollTop)document.scrollingElement.scrollTop=0;if(false){const r=elRect(trackSel);if(r){const sp=document.getElementById('spot');const L=SX+(r.x-trackPad)*K,T=SY+(r.y-trackPad)*K;const cl=parseFloat(sp.style.left)||L,ct=parseFloat(sp.style.top)||T;if(Math.abs(cl-L)>0.5||Math.abs(ct-T)>0.5){sp.style.left=(cl+(L-cl)*.25)+'px';sp.style.top=(ct+(T-ct)*.25)+'px';}}}requestAnimationFrame(loop);})();
+function focusEl(sel,kick,title,sub,opts){opts=opts||{};
+ const r=elRect(sel);if(!r)return false;const pad=opts.pad||10;trackSel=sel;trackPad=pad;
+ const x=SX+(r.x-pad)*K,y=SY+(r.y-pad)*K,w=(r.w+pad*2)*K,h=(r.h+pad*2)*K;
+ trackOn=false;const sp0=document.getElementById('spot');sp0.classList.remove('on');placeSpot(r,pad);
+ setTimeout(()=>{const r2=elRect(sel);if(r2)placeSpot(r2,pad);sp0.classList.add('on');},opts.fast?150:640);
+ let s=Math.min(opts.max||2.2,Math.max(1,880/w));if(h*s>760)s=Math.max(1,760/h);
+ const cx=x+w/2,cy=y+h/2,ty=opts.ty||760;
+ document.getElementById('cam').style.transform='translate('+(540-s*cx)+'px,'+(ty-s*cy)+'px) scale('+s+')';
+ document.getElementById('cap').classList.remove('on');document.querySelector('.brand').style.opacity=0;
+ const c=document.getElementById('call');c.classList.remove('on');
+ setTimeout(()=>{document.getElementById('callk').textContent=kick;document.getElementById('callt').innerHTML=title+(sub?'<small>'+sub+'</small>':'');
+  let top=ty+s*h/2+50;if(top+320>1880)top=ty-s*h/2-360;if(top<60)top=60;c.style.top=top+'px';c.classList.add('on');},opts.fast?260:760);
+ return true;
+}
+function hideSpot(){trackOn=false;trackSel=null;document.getElementById('spot').classList.remove('on');document.getElementById('call').classList.remove('on');}
+function pullBack(){hideSpot();setTimeout(()=>{document.getElementById('cam').style.transform='none';},230);document.querySelector('.brand').style.opacity=1;}
+function unfocus(){trackOn=false;trackSel=null;document.getElementById('spot').classList.remove('on');document.getElementById('call').classList.remove('on');setTimeout(()=>{document.querySelector('.brand').style.opacity=1;document.getElementById('cam').style.transform='none';},230);}
+
+function setCover(n,t,sub,img){document.getElementById('cvn').textContent=n;document.getElementById('cvt').innerHTML=t;document.getElementById('cvs').innerHTML=sub;document.getElementById('cvi').src=img;}
+function coverOff(){document.getElementById('cover').classList.add('off');}
+function endcard(){document.getElementById('end').classList.add('on');}
+</script></body></html>

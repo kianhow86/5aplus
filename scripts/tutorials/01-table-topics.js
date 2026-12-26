@@ -1,0 +1,55 @@
+// Tutorial 01: Table Topics, every day.
+// Records the real app inside stage.html (cover, zoom highlights, end card) and writes out/01-table-topics.mp4.
+// Run from the repo root: node scripts/tutorials/01-table-topics.js   (needs Playwright + Chromium and ffmpeg)
+// The coaching text and Highlights cards below are sample data, so the video never depends on the live AI.
+const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');
+const OUT=__dirname+'/out';fs.mkdirSync(OUT,{recursive:true});
+(async()=>{
+const b=await chromium.launch({args:['--disable-web-security','--allow-file-access-from-files']});const ctx=await b.newContext({viewport:{width:1080,height:1920},recordVideo:{dir:OUT+'/raw',size:{width:1080,height:1920}}});
+const T0=Date.now();const p=await ctx.newPage();await p.goto('file://'+__dirname+'/stage.html');await p.waitForTimeout(800);
+let f=p.frames().find(x=>x.url().includes('index.html'));
+await f.evaluate(()=>{S.agreedToTerms=true;S.persona=S.persona||'practice';save();});await f.goto(f.url());await p.waitForTimeout(1200);f=p.frames().find(x=>x.url().includes('index.html'));
+const W=ms=>p.waitForTimeout(ms);
+const cap=(k,t)=>p.evaluate(([k,t])=>cap(k,t),[k,t]);
+const rect=async(sel,scroll)=>{if(scroll)await f.evaluate(([s,sc])=>{const e=document.querySelector(s);if(!e)return;const box=e.closest('.tsh-sheet');const b=e.getBoundingClientRect();if(box){const bb=box.getBoundingClientRect();box.scrollTo({top:box.scrollTop+b.top-bb.top-(box.clientHeight-b.height)/2,behavior:'smooth'});}else{window.scrollTo({top:scrollY+b.top-(innerHeight-b.height)/2,behavior:'smooth'});}},[sel,scroll]);
+ await p.waitForTimeout(250);let prev=null,stable=0;for(let i=0;i<60;i++){const r=await f.evaluate(s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return {x:b.left,y:b.top,w:b.width,h:b.height,sy:scrollY};},sel);
+  if(r&&prev&&Math.abs(r.y-prev.y)<0.5&&Math.abs(r.x-prev.x)<0.5&&Math.abs(r.h-prev.h)<0.5){if(++stable>=5)return r;}else stable=0;prev=r;await p.waitForTimeout(90);}return prev;};
+const focus=async(sel,k,t,sub,o,scroll)=>{await p.evaluate(()=>hideSpot());await W(240);if(scroll){await p.evaluate(()=>pullBack());await W(420);}const r=await rect(sel,scroll);if(scroll)await W(150);if(!r)throw new Error('no '+sel);const ok=await p.evaluate(([s,k,t,sub,o])=>focusEl(s,k,t,sub,o),[sel,k,t,sub||'',o||{}]);if(!ok)throw new Error('focus failed '+sel);};
+const unf=()=>p.evaluate(()=>unfocus());
+const tap=async sel=>{await p.evaluate(()=>hideSpot());await W(220);const r=await rect(sel);await p.evaluate(([x,y])=>tap(x,y),[r.x+r.w/2,r.y+r.h/2]);await W(320);await f.evaluate(s=>document.querySelector(s).click(),sel);};
+await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;S.aiConfig={enabled:true};save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttStreak=()=>4;
+ callCoach=async()=>{await new Promise(r=>setTimeout(r,1300));return `✅ WHAT WORKED: You put us right there: "the smell of rain on my grandmother's balcony".
+🏗 STRUCTURE: Close to One story, one point. Moment: "my grandmother's balcony" · What happened: "she taught me to fold paper boats" · Point: missing.
+🎯 MAIN POINT: Your point came through at the end: "small moments stay with you". Say it out loud next time.
+💡 ONE THING: End with one clear line: "That's when I learned small moments last longest."
+🌟 SPOTLIGHT: Vivid opening | "the smell of rain on my grandmother's balcony" | You put us in one moment before saying anything else.
+SHAPE TAG: One story, one point | close | Moment="the smell of rain on my grandmother's balcony" ; What happened="she taught me to fold paper boats" ; Point=missing`;};
+ V.view='hub';render();});
+await f.evaluate(()=>{_tblFetch=async(m,qs,body)=>{if(m==='GET')return {status:200,j:{answered:14,cards:[
+ {id:'c1',name:'Mei',tag:'Vivid opening',quote:'It was 2 a.m. in a hostel in Hanoi when I finally understood',why:'Dropped us into one moment before saying anything else.',claps:7},
+ {id:'c2',name:'Arjun',tag:'Strong close',quote:'So now I save first and spend second. Thanks, Grandma.',why:'Ended on one short line everyone will remember.',claps:5},
+ {id:'c3',name:'Sofia',tag:'Humour',quote:'My mum said never cut your own fringe. I have photos.',why:'One light moment that made the point land.',claps:4}]}};return {status:200,j:{}};};});
+await p.evaluate(()=>setCover('TUTORIAL 01','Table<br>Topics,<br><i>every day.</i>','Practice in 2 minutes. Get coached in seconds.','assets/cover-home.png'));await W(400);
+await W(300);const START=(Date.now()-T0)/1000;
+await W(2200);await p.evaluate(()=>coverOff());await W(450);
+await focus('.ak-s-topic','Every day','A new topic','Answer it out loud, whenever you have 2 minutes.');await W(1900);
+await tap('.ak-s-topic .t1-btn-h');await p.evaluate(()=>unfocus());await W(450);
+await cap('Then','Speak for<br>1–2 minutes');await W(1300);
+await f.evaluate(()=>{TTP.transcript='word '.repeat(150);TTP.totalWords=150;TTP.elapsed=84;TTP.phase='done';render();window.scrollTo(0,0);ttpAnalyze().then(()=>render());});
+await cap('Instantly','K coaches you');await W(1700);
+await focus('.tb-spot','Your highlight','K names your strength','Share it with everyone who answered today.',{max:1.7},'center');await W(2100);
+await focus('.ps-analysis-section.ps-section-amber','Feedback','One thing to improve','With a line you can use next time.',{max:1.7},'center');await W(2200);
+await focus('.ps-section-blue','Your structure','See how you built it','The shape of your answer, part by part.',{max:1.6},'center');await W(1800);
+await tap('.tsh-chip');await p.evaluate(()=>unfocus());await W(800);
+await focus('.tsh-map','What to fix','Spot the missing piece','✗ shows the part to add next time.',{max:1.6},'center');await W(2000);
+await tap('.tsh-x');await p.evaluate(()=>unfocus());await W(300);
+await f.evaluate(()=>window.scrollTo({top:0,behavior:'smooth'}));await W(600);
+await tap('.tb-see');await W(900);
+await focus('.tb-card','Highlights','Learn from each other','See what worked for others. Try it tomorrow.',{max:1.5});await W(2600);
+await p.evaluate(()=>hideSpot());await W(250);
+await p.evaluate(()=>endcard());await W(2500);
+const vid=p.video();await p.close();await ctx.close();await b.close();
+const raw=await vid.path();
+execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/01-table-topics.mp4']);
+execFileSync('ffmpeg',['-y','-loglevel','error','-ss','1','-i',OUT+'/01-table-topics.mp4','-frames:v','1',OUT+'/01-table-topics-cover.png']);
+fs.rmSync(OUT+'/raw',{recursive:true,force:true});console.log('Saved '+OUT+'/01-table-topics.mp4');})();
