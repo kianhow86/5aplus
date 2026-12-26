@@ -30,9 +30,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .glow.on{opacity:.4}
 /* scenes + 3D turn */
 .world{position:absolute;inset:0;perspective:2400px;z-index:5}
-.scene{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 55%;opacity:0;transform:translateX(420px) rotateY(72deg);transition:transform 1.15s var(--io),opacity .35s var(--soft)}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 55%;opacity:0;transform:translateX(560px) rotateY(80deg);transition:transform .95s var(--io),opacity .3s var(--soft)}
 .scene.on{opacity:1;transform:none}
-.scene.gone{opacity:0;transform:translateX(-420px) rotateY(-72deg);transition:transform .85s cubic-bezier(.5,0,.7,.2),opacity .4s ease .45s}
+.scene.gone{opacity:0;transform:translateX(-560px) rotateY(-80deg);transition:transform .6s cubic-bezier(.55,0,.8,.3),opacity .28s ease .3s}
+.scene.fall{opacity:0;transform:scale(.95);transition:transform .8s var(--io),opacity .5s var(--soft)}
 .scene.flat{transform:none;transition:none}
 /* device */
 .dev{position:absolute;left:228px;top:520px;width:624px;height:1350px;opacity:0;transform:translateY(140px);transition:opacity 1s var(--soft),transform 1.4s var(--io)}
@@ -56,7 +57,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .tcard.lift{transform:translate(-184px,-40px) scale(1.692);box-shadow:0 40px 90px -20px rgba(139,92,255,.55)}
 .tcard.up{transform:translate(-184px,-325px) scale(1.692)}
 /* shared glass panels */
-.panel{position:absolute;left:90px;width:900px;border-radius:44px;background:rgba(28,28,30,.86);border:1.5px solid rgba(255,255,255,.08);padding:38px 44px;opacity:0;transform:translateY(60px) scale(.97);transition:opacity .6s var(--soft),transform .9s var(--io);backdrop-filter:blur(20px)}
+.panel{position:absolute;left:90px;width:900px;border-radius:44px;background:rgba(28,28,30,.86);border:1.5px solid rgba(255,255,255,.08);padding:38px 44px;opacity:0;transform:translateY(60px) scale(.97);transition:opacity .6s var(--soft),transform .9s var(--io)}
 .panel.on{opacity:1;transform:none}
 .lbl{font-size:24px;font-weight:650;letter-spacing:.14em;text-transform:uppercase}
 .ptxt{margin-top:14px;font-size:38px;line-height:1.32;font-weight:500;letter-spacing:-.015em;color:#E5E5EA}
@@ -107,16 +108,28 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .obj .ptxt{font-size:44px;font-weight:620;color:#F5F5F7;letter-spacing:-.025em}
 .prio{border-color:rgba(183,155,255,.45);background:rgba(44,32,78,.7)}
 .pbtn{margin-top:26px;height:92px;border-radius:26px;background:#8B5CFF;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:620}
-/* Timer */
-.timer{position:absolute;left:140px;width:800px;top:470px;height:1000px;border-radius:64px;background:#1C1C1E;border:2px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .7s var(--soft),border-color .7s,box-shadow .7s}
-.timer.green{background:linear-gradient(160deg,#1F8A47,#15653A);border-color:#4ADE80;box-shadow:0 0 140px rgba(48,209,88,.35)}
-.timer .tl{font-size:36px;color:rgba(255,255,255,.7);font-weight:500}
-.timer .tn{font-size:250px;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1;margin-top:16px}
-.timer .tp{font-size:64px;font-weight:660;letter-spacing:-.03em;margin-top:18px;transition:opacity .2s}
-.timer .ts{font-size:32px;color:rgba(255,255,255,.65);margin-top:16px}
-.lights{display:flex;gap:30px;margin-top:60px}
-.lights i{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .4s,box-shadow .4s}
-.timer.green .lights i:first-child{background:#4ADE80;box-shadow:0 0 30px #4ADE80}
+/* Roles */
+.rhead{position:absolute;left:90px;width:900px;top:410px;display:flex;align-items:center;gap:30px;padding:34px 44px;border-radius:44px;background:#1C1C1E;border:1.5px solid rgba(255,255,255,.08);opacity:0;transform:translateY(40px) scale(.97);transition:opacity .4s,transform .9s var(--io)}
+.rhead.on{opacity:1;transform:none}
+.rhead .ri{width:84px;height:84px;border-radius:26px;background:rgba(183,155,255,.14);display:flex;align-items:center;justify-content:center}
+.rhead small{display:block;font-size:24px;font-weight:700;letter-spacing:.14em;color:#B79BFF}
+.rhead b{display:block;margin-top:6px;font-size:50px;font-weight:660;letter-spacing:-.035em}
+.note .ptxt{font-style:italic;color:#F5F5F7;min-height:100px}
+.seg{position:absolute;left:90px;width:900px;top:925px;height:96px;border-radius:30px;background:#1C1C1E;border:1.5px solid rgba(255,255,255,.08);display:flex;padding:8px;opacity:0;transform:translateY(30px);transition:opacity .4s,transform .8s var(--io)}
+.seg.on{opacity:1;transform:none}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;font-size:32px;font-weight:620;color:#8E8E93;border-radius:24px}
+.seg span.sel{background:#6CC4BC;color:#0B2A28}
+.chk{top:1055px}
+.chk .row{display:flex;gap:22px;align-items:flex-start;padding:20px 0;border-top:1.5px solid rgba(255,255,255,.07);font-size:34px;line-height:1.3;color:#AEAEB2;opacity:.25;transition:opacity .4s}
+.chk .row:first-of-type{border-top:0}
+.chk .row b{color:#F5F5F7;font-weight:620}
+.chk .row.on{opacity:1}
+.chk .tick{flex:none;width:46px;height:46px;border-radius:50%;border:2.5px solid #48484A;display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.chk .tick svg{opacity:0;transition:opacity .2s}
+.chk .row.on .tick{background:#6CC4BC;border-color:#6CC4BC;transform:scale(1.08)}
+.chk .row.on .tick svg{opacity:1}
+.gen{position:absolute;left:190px;width:700px;top:1640px;height:104px;border-radius:52px;background:#E8603C;display:flex;align-items:center;justify-content:center;gap:16px;font-size:34px;font-weight:640;opacity:0;transform:scale(.7);transition:opacity .25s,transform .6s cubic-bezier(.34,1.56,.64,1);box-shadow:0 20px 60px -10px rgba(232,96,60,.5)}
+.gen.on{opacity:1;transform:none}
 /* end */
 .brand{position:absolute;left:0;right:0;top:690px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(28px);transition:opacity 1s var(--soft),transform 1.2s var(--io);z-index:20}
 .brand.on{opacity:1;transform:none}
@@ -157,9 +170,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
   <div class="panel obj" id="obj" style="top:680px"><span class="lbl" style="color:#8E8E93">Objective</span><span class="yes" id="yes">YES</span><div class="ptxt">You introduced yourself through one clear story.</div></div>
   <div class="panel prio" id="prio" style="top:1030px"><span class="lbl v">Next rehearsal · One priority</span><div class="ptxt">Pause for two seconds before your last line.</div><div class="pbtn">Rehearse with this focus</div></div>
  </div>
- <!-- 4 · Timer -->
+ <!-- 4 · Roles -->
  <div class="scene" id="s4">
-  <div class="timer" id="timer"><div class="tl">Ice Breaker</div><div class="tn" id="tn">3:48</div><div class="tp" id="tp">Warming up</div><div class="ts" id="ts">Green at 4:00</div><div class="lights"><i></i><i></i><i></i></div></div>
+  <div class="rhead" id="rhead"><span class="ri"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#B79BFF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3.2"/><circle cx="12" cy="4" r="1.6" fill="#B79BFF"/><circle cx="20" cy="12" r="1.6" fill="#B79BFF"/><circle cx="12" cy="20" r="1.6" fill="#B79BFF"/><circle cx="4" cy="12" r="1.6" fill="#B79BFF"/></svg></span><span><small>TMD</small><b>Toastmaster of the Day</b></span></div>
+  <div class="panel note" id="note" style="top:610px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl" style="color:#6CC4BC">Coaching notes</span></div><div class="ptxt" id="notet"></div></div>
+  <div class="seg" id="seg"><span class="sel">🎯 Practical</span><span>📋 Official SOP</span></div>
+  <div class="panel chk" id="chk"><span class="lbl" style="color:#6CC4BC">The no-nonsense version</span>
+   <div class="row" id="c1"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2A28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Speaker’s name goes last.</b> The name is the prize.</span></div>
+   <div class="row" id="c2"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2A28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Use P.O.E.T.S.</b> Project, Objective, Evaluator, Timing, Title.</span></div>
+   <div class="row" id="c3"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2A28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Transitions under 30 seconds.</b> You’re the bridge.</span></div>
+  </div>
+  <div class="gen" id="gen">🎩 Open TMD Script Generator</div>
  </div>
 </div>
 
@@ -175,40 +196,44 @@ function caption(k,t,first){const c=$('cap');if(!first)c.classList.add('swap');a
 function type(el,text,ms,done){let i=0;const n=text.length,dt=ms/n;const iv=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=n){clearInterval(iv);done&&done();}},dt);}
 function count(el,from,to,ms,fmt,each,lin){const t0=performance.now();const f=()=>{const p=Math.min(1,(performance.now()-t0)/ms),e=lin?p:1-Math.pow(1-p,3),v=from+(to-from)*e;el.textContent=fmt(v);each&&each(v);if(p<1)requestAnimationFrame(f);};f();}
 const mmss=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
-function turn(a,b,pre){$(a).classList.remove('on','flat');$(a).style.opacity='';$(a).classList.add('gone');(pre||[]).forEach(id=>{const e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});at(300,()=>$(b).classList.add('on'));}
+function turn(a,b,pre){$(a).classList.remove('on','flat');$(a).style.opacity='';$(a).classList.add('gone');(pre||[]).forEach(id=>{const e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});at(400,()=>$(b).classList.add('on'));}
 function start(){
- at(300,()=>on('l1'));at(2550,()=>off('l1'));
- at(3150,()=>on('l2'));at(5400,()=>off('l2'));
- // 1 · Table Topics: the card cuts out of the home screen
- at(6000,()=>{on('dev');on('glow');caption('Monday','Answer a Table Topic.',true);});
- at(7050,()=>{$('tcard').classList.add('show');});
- at(7150,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');});
- at(8250,()=>{$('tcard').classList.add('up');on('ans');});
- at(8500,()=>{
+ // 1 · faster opening
+ at(250,()=>on('l1'));at(1850,()=>off('l1'));
+ at(2250,()=>on('l2'));at(3850,()=>off('l2'));
+ // Monday · Table Topics: the card cuts out of the home screen
+ at(4250,()=>{on('dev');on('glow');caption('Monday','Answer a Table Topic.',true);});
+ at(5350,()=>{$('tcard').classList.add('show');});
+ at(5450,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');});
+ at(6600,()=>{$('tcard').classList.add('up');on('ans');});
+ at(6850,()=>{
   count($('tm'),0,72,2100,mmss);
   const bars=[...$('wave').children];const wv=setInterval(()=>bars.forEach(b=>b.style.height=(18+Math.random()*82)+'%'),110);
   type($('typed'),'I signed up for a half marathon on a dare. I’d never run more than 5k. At the start line my legs were shaking…',2000,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});
  });
- at(10550,()=>{on('k1');$('glow').style.setProperty('--g','#2FBF71');});
- at(10950,()=>on('k2'));
- // 2 · Ask K
- at(12300,()=>{turn('s1','s2',['inbar']);caption('Wednesday','Ask K anything.');$('glow').style.setProperty('--g','#A98BFF');});
-  at(13150,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',900);});
- at(14150,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='';$('inq').classList.add('ph');on('ub');});
- at(14550,()=>on('kdots'));
- at(15150,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(250+i*160,()=>s.classList.add('on')));});
- at(15900,()=>on('chip'));
- // 3 · Speech Coach
- at(16900,()=>{turn('s2','s3',['st1','st2','st3']);caption('Saturday','Rehearse. Get notes.');$('glow').style.setProperty('--g','#7C5CFF');});
- at(17250,()=>{count($('n1'),0,292,1100,mmss);count($('n2'),0,132,1100,v=>String(Math.round(v)));count($('n3'),0,640,1100,v=>'~'+Math.round(v));});
- at(17750,()=>on('obj'));
- at(18250,()=>on('yes'));
- at(18750,()=>on('prio'));
- // 4 · Timer turns green
- at(20450,()=>{turn('s3','s4');caption('Sunday','Ready for your role.');$('glow').style.setProperty('--g','#3a3a3c');});
- at(20900,()=>count($('tn'),228,248,1700,mmss,v=>{if(v>=240&&!$('timer').classList.contains('green')){$('timer').classList.add('green');$('tp').textContent='Green';$('ts').textContent='Yellow at 5:00';$('glow').style.setProperty('--g','#22C55E');}},true));
+ at(8950,()=>{on('k1');$('glow').style.setProperty('--g','#2FBF71');});
+ at(9350,()=>on('k2'));
+ // Wednesday · Ask K
+ at(10900,()=>{turn('s1','s2',['inbar']);caption('Wednesday','Ask K anything.');$('glow').style.setProperty('--g','#A98BFF');});
+ at(11550,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',900);});
+ at(12550,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');});
+ at(12950,()=>on('kdots'));
+ at(13500,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(250+i*160,()=>s.classList.add('on')));});
+ at(14250,()=>on('chip'));
+ // Saturday · Speech Coach
+ at(15300,()=>{turn('s2','s3',['st1','st2','st3']);caption('Saturday','Rehearse. Get notes.');$('glow').style.setProperty('--g','#7C5CFF');});
+ at(15700,()=>{count($('n1'),0,292,1100,mmss);count($('n2'),0,132,1100,v=>String(Math.round(v)));count($('n3'),0,640,1100,v=>'~'+Math.round(v));});
+ at(16200,()=>on('obj'));
+ at(16700,()=>on('yes'));
+ at(17200,()=>on('prio'));
+ // Sunday · Roles: the guide, then prep
+ at(18700,()=>{turn('s3','s4',['rhead']);caption('Sunday','Ready for your role.');$('glow').style.setProperty('--g','#4FB3AA');});
+ at(19150,()=>{on('note');at(250,()=>type($('notet'),'You set the energy ceiling. Know your speakers. Introduce them like you mean it.',900));});
+ at(20250,()=>{on('seg');on('chk');});
+ at(20650,()=>on('c1'));at(21000,()=>on('c2'));at(21350,()=>on('c3'));
+ at(21900,()=>{on('gen');$('glow').style.setProperty('--g','#E8603C');});
  // payoff
- at(23000,()=>{$('s4').classList.remove('on');$('s4').classList.add('gone');$('cap').classList.remove('on');$('glow').classList.remove('on');});
+ at(23000,()=>{$('s4').classList.remove('on');$('s4').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');});
  at(23800,()=>on('l3'));at(26800,()=>off('l3'));
  at(27400,()=>on('brand'));at(27800,()=>on('dis'));
 }
