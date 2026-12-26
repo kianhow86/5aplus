@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5F7;font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.light{background:#F5F5F7;color:#1D1D1F}
+.ease{transition:opacity .9s cubic-bezier(.25,.1,.25,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
+.line{position:absolute;left:0;right:0;text-align:center;font-weight:600;letter-spacing:-.035em;line-height:1.04;opacity:0;transform:translateY(36px)}
+.line.on{opacity:1;transform:none}
+.line.off{opacity:0;transform:translateY(-24px);transition-duration:.5s}
+.grey{color:#86868B}
+.grad{background:linear-gradient(90deg,#B79BFF 0%,#FF6FA8 55%,#FFB36B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:112px}
+.huge{font-size:132px}
+/* day caption */
+.cap{position:absolute;left:0;right:0;top:210px;text-align:center;opacity:0;transition:opacity .7s}
+.cap.on{opacity:1}
+.cap .k{font-size:32px;font-weight:600;color:#86868B;letter-spacing:-.01em;transition:opacity .25s}
+.cap .t{margin-top:12px;font-size:76px;font-weight:600;letter-spacing:-.035em;transition:opacity .25s,transform .6s cubic-bezier(.16,1,.3,1)}
+.cap.swap .k,.cap.swap .t{opacity:0}
+.cap.swap .t{transform:translateY(14px)}
+.dots{display:flex;justify-content:center;gap:20px;margin-top:34px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#3A3A3C;transition:background .4s,transform .4s}
+.dots i.club{background:#8B5CFF}
+.dots i.past{background:#8E8E93}
+.dots i.now{background:#F5F5F7;transform:scale(1.35)}
+/* phone */
+.phone{position:absolute;left:50%;top:520px;width:620px;height:1342px;margin-left:-310px;border-radius:92px;background:#1C1C1E;padding:16px;box-shadow:inset 0 0 0 2px #3A3A3C,0 0 0 1px #0d0d0f;opacity:0;transform:translateY(120px)}
+.phone.on{opacity:1;transform:none}
+.phone.out{opacity:0;transform:scale(.94)}
+.scr{position:relative;width:100%;height:100%;border-radius:77px;overflow:hidden;background:#000}
+.scr img{position:absolute;left:0;top:0;width:100%;opacity:0;transform:scale(1.03);transition:opacity .45s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.scr img.on{opacity:1;transform:none}
+/* end */
+.brand{position:absolute;left:0;right:0;top:700px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(30px)}
+.brand.on{opacity:1;transform:none}
+.brand img{width:168px;height:168px;border-radius:50%}
+.brand b{margin-top:40px;font-size:84px;font-weight:600;letter-spacing:-.035em}
+.brand .tg{margin-top:14px;font-size:40px;font-weight:500;color:#86868B;letter-spacing:-.01em}
+.brand .url{margin-top:56px;font-size:36px;font-weight:500;color:#F5F5F7;letter-spacing:-.01em}
+.light .brand .url{color:#1D1D1F}
+.dis{position:absolute;left:90px;right:90px;bottom:76px;text-align:center;font-size:22px;color:#6E6E73;opacity:0;transition:opacity .8s}
+.dis.on{opacity:1}
+</style></head><body>
+<div class="line big ease" id="l1" style="top:760px">Everyone has<br>something to say.</div>
+<div class="line big ease" id="l2" style="top:760px">Not everyone<br><span class="grey">gets heard.</span></div>
+<div class="cap" id="cap"><div class="k" id="capk"></div><div class="t" id="capt"></div><div class="dots" id="dots"></div></div>
+<div class="phone ease" id="phone"><div class="scr" id="scr"></div></div>
+<div class="line huge ease" id="l3" style="top:700px">Be the one<br><span class="grad">people listen to.</span></div>
+<div class="brand ease" id="brand"><img src="../../../icons/icon-192.png"><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="url">tmcompanion.netlify.app</div></div>
+<div class="dis" id="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div>
+<script>
+const CLUB=3;
+const PLAN=[ // day index, day, line, screenshot
+ [0,'Monday','Answer a Table Topic.','home'],
+ [1,'Tuesday','See what worked.','notes-top'],
+ [2,'Wednesday','Ask K anything.','askk'],
+ [4,'Friday','Plan your next speech.','outline'],
+ [5,'Saturday','Rehearse. Get notes.','speech'],
+ [6,'Sunday','Ready for your role.','timer']];
+const $=id=>document.getElementById(id);
+for(let i=0;i<7;i++){const d=document.createElement('i');if(i===CLUB)d.className='club';$('dots').appendChild(d);}
+const dot=i=>$('dots').children[i];
+PLAN.forEach(p=>{const im=document.createElement('img');im.src='shots/'+p[3]+'.jpg';im.id='im'+p[3];$('scr').appendChild(im);});
+const at=(ms,fn)=>setTimeout(fn,ms);
+const on=id=>$(id).classList.add('on'),off=id=>{$(id).classList.add('off');$(id).classList.remove('on');};
+function start(){
+ at(200,()=>on('l1'));
+ at(2700,()=>off('l1'));
+ at(3200,()=>on('l2'));
+ at(5600,()=>off('l2'));
+ at(6000,()=>{on('phone');on('cap');});
+ const T0=6100,STEP=2800;let prev=null;
+ PLAN.forEach((p,j)=>at(T0+j*STEP,()=>{
+  const cap=$('cap');if(j)cap.classList.add('swap');
+  at(j?260:0,()=>{$('capk').textContent=p[1];$('capt').textContent=p[2];cap.classList.remove('swap');});
+  if(j)dot(PLAN[j-1][0]).classList.replace('now','past');dot(p[0]).classList.add('now');
+  const im=$('im'+p[3]);if(prev)prev.classList.remove('on');im.classList.add('on');prev=im;
+ }));
+ const TE=T0+PLAN.length*STEP;
+ at(TE,()=>{$('phone').classList.add('out');$('cap').classList.remove('on');});
+ at(TE+600,()=>on('l3'));
+ at(TE+3700,()=>off('l3'));
+ at(TE+4200,()=>on('brand'));
+ at(TE+4600,()=>on('dis'));
+}
+window.start=start;
+// Cover stills: #coverDark or #coverLight
+function cover(mode){
+ if(mode==='Light')document.body.classList.add('light');
+ const l3=$('l3');l3.style.transition='none';l3.classList.add('on');l3.style.top='250px';l3.style.fontSize='118px';
+ const ph=$('phone');ph.style.transition='none';ph.classList.add('on');ph.style.top='760px';
+ if(mode==='Light')ph.style.boxShadow='0 60px 120px -40px rgba(0,0,0,.35),inset 0 0 0 2px #3A3A3C';
+ const im=$('imhome');im.style.transition='none';im.classList.add('on');
+ const fade=document.createElement('div');fade.style.cssText='position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(180deg,rgba(0,0,0,0),'+(mode==='Light'?'#F5F5F7':'#000')+' 72%)';document.body.appendChild(fade);
+ const lg=document.createElement('div');lg.style.cssText='position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;align-items:center;gap:18px;font-size:40px;font-weight:600;letter-spacing:-.02em';lg.innerHTML='<img src="../../../icons/icon-192.png" style="width:64px;height:64px;border-radius:50%">TM Companion';document.body.appendChild(lg);
+ $('dis').style.transition='none';on('dis');$('dis').style.zIndex=5;
+}
+if(location.hash==='#coverDark')cover('Dark');if(location.hash==='#coverLight')cover('Light');
+</script></body></html>
