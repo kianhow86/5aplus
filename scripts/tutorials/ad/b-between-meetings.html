@@ -18,8 +18,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#09090D;color:#F
 .kin .w.i{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em}
 .kin.on .w{opacity:1;transform:none;filter:none}
 .kin.off .w{opacity:0;transform:translateY(-40px);filter:blur(10px);transition-duration:.3s}
-#h1{top:560px;font-size:146px}
-#endh{top:470px;font-size:120px}
+#h1{top:540px;font-size:128px}
+#endh{top:500px;font-size:150px}
 /* week strip */
 .week{position:absolute;left:60px;right:60px;top:1150px;display:flex;justify-content:space-between;transition:top .9s cubic-bezier(.16,1,.3,1);z-index:5}
 .week.top{top:110px}
@@ -110,10 +110,10 @@ const at=(ms,fn)=>setTimeout(fn,ms);
 function start(){
  document.body.classList.add('go');
  const h=$('h1');
- at(100,()=>kin(h,['One meeting','_a _week.']));
+ at(100,()=>kin(h,['Everyone has','something','_to _say.']));
  week.querySelectorAll('.d').forEach((e,i)=>at(700+i*80,()=>e.classList.add('in')));
  at(3200,()=>kinOff(h));
- at(3550,()=>{kin(h,['Six days of','_nothing.'],130);week.classList.add('empty');});
+ at(3550,()=>{kin(h,['Not everyone','_gets _heard.'],130);week.classList.add('empty');});
  at(6250,()=>kinOff(h));
  at(6550,()=>{week.classList.add('top');$('phone').classList.add('on');});
  const T0=7000,STEP=2830;let prev=null;
@@ -129,7 +129,7 @@ function start(){
  const TE=T0+PLAN.length*STEP;
  at(TE,()=>{$('cap').classList.remove('on');$('ghost').classList.add('swap');$('phone').classList.add('out');week.classList.remove('empty');});
  at(TE+350,()=>$('sweep').classList.add('on'));
- at(TE+600,()=>kin($('endh'),['Your','communication','coach','_between _meetings.'],120));
+ at(TE+600,()=>kin($('endh'),['Be the one','_people','_listen _to.'],150));
  at(TE+1700,()=>$('brand').classList.add('on'));
  at(TE+2000,()=>$('dis').classList.add('on'));
 }
@@ -144,16 +144,16 @@ function cover(which){
  const sub=document.createElement('div');sub.className='cvsub';document.body.appendChild(sub);
  const h=$('h1');
  if(which==='A'){
-  h.style.top='300px';h.style.fontSize='190px';kin(h,['The other','_six _days.']);
-  week.style.top='770px';
-  sub.style.top='1010px';sub.innerHTML='Your communication coach<br>between meetings.';
-  const ph=$('phone');ph.style.transition='none';ph.classList.add('on');ph.style.top='1230px';ph.style.transform='rotate(-7deg)';
+  h.style.top='290px';h.style.fontSize='164px';kin(h,['Be the one','_people','_listen _to.']);
+  week.style.top='880px';
+  sub.style.top='1110px';sub.innerHTML='Your communication coach,<br>every day.';
+  const ph=$('phone');ph.style.transition='none';ph.classList.add('on');ph.style.top='1320px';ph.style.transform='rotate(-7deg)';
   $('imhome').classList.add('on');
  }else{
-  const g=$('ghost');g.textContent='6';g.classList.remove('swap');g.style.fontSize='1500px';g.style.top='180px';g.style.webkitTextStroke='5px rgba(255,255,255,.09)';
-  h.style.top='600px';h.style.fontSize='128px';kin(h,['One meeting','a week.','_Six _days','_to _grow.']);
+  const g=$('ghost');g.textContent='“';g.classList.remove('swap');g.style.fontSize='1700px';g.style.top='-120px';g.style.webkitTextStroke='5px rgba(255,255,255,.09)';
+  h.style.top='620px';h.style.fontSize='170px';kin(h,['Be the one','_people','_listen _to.']);
   week.style.top='1380px';
-  sub.style.top='1640px';sub.style.textAlign='left';sub.innerHTML='Your communication coach between meetings.';
+  sub.style.top='1640px';sub.style.textAlign='left';sub.innerHTML='Your communication coach, every day.';
  }
  const fd=document.createElement('div');fd.className='cvfade';document.body.appendChild(fd);
  $('dis').classList.add('on');
