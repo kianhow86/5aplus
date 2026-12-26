@@ -15,6 +15,7 @@ Needs Playwright with Chromium, and ffmpeg. The video and its cover still are wr
 - `01-table-topics.js`: Tutorial 01, Table Topics, every day.
 - `02-ask-k.js`: Tutorial 02, Ask K, any time.
 - `03-next-speech.js`: Tutorial 03, Your next speech, ready.
+- `04-meeting-roles.js`: Tutorial 04, Meeting roles, made easy.
 - `assets/`: images used on covers.
 
 Coaching text, Highlights cards and names in the videos are sample data, so the videos
