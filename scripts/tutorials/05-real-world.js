@@ -1,4 +1,4 @@
-// Tutorial 05: Real life, rehearsed.
+// Tutorial 05: Interview next week? Practice here.
 // Records the real app inside stage.html (cover, zoom highlights, end card) and writes out/05-real-world.mp4.
 // Run from the repo root: node scripts/tutorials/05-real-world.js   (needs Playwright + Chromium and ffmpeg)
 // The scenario, the client's replies and K's notes below are sample data, and the spoken answers are simulated, so the video never depends on the live AI.
@@ -22,7 +22,7 @@ const Q='So what would you charge to redesign our menu and signs?';
 const A0="For the full menu and both signs, it's eight thousand. That includes three rounds of changes and print-ready files.";
 const FU='Honestly, someone else quoted me five. Can you do better?';
 const A1="I understand. I can't drop the price, but I could start with the menu only, for five thousand, and do the signs next month.";
-await p.evaluate(()=>setCover('TUTORIAL 05','Real life,<br><i>rehearsed.</i>','Interviews, clients, hard talks.','assets/cover-real.png'));await W(400);
+await p.evaluate(()=>setCover('TUTORIAL 05 · REAL-WORLD','Interview<br>next week?<br><i>Practice here.</i>','Clients, bosses, hard talks too.','assets/cover-real.png'));await W(400);
 const START=(Date.now()-T0)/1000;
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 await f.evaluate(()=>{const b=[...document.querySelectorAll('.ak-pill')].find(x=>x.innerText.includes('Real-world'));b.id='realpill';});
