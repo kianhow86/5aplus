@@ -19,7 +19,7 @@ const unf=()=>p.evaluate(()=>unfocus());
 const tap=async sel=>{await p.evaluate(()=>hideSpot());await W(220);const r=await rect(sel);await p.evaluate(([x,y])=>tap(x,y),[r.x+r.w/2,r.y+r.h/2]);await W(320);await f.evaluate(s=>document.querySelector(s).click(),sel);};
 await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttStreak=()=>4;V.view='hub';render();});
 const jump=s=>f.evaluate(s=>{T._pausedAt=s;T._startedAt=Date.now();T.elapsed=s;},s);
-await p.evaluate(()=>setCover('TUTORIAL 04','Meeting<br>roles,<br><i>made easy.</i>','Know what to do, then do it.','assets/cover-roles.png'));await W(400);
+await p.evaluate(()=>setCover('TUTORIAL 04 · MEETING ROLES','Every role,<br><i>made easy.</i>','Know what<br>to do, then<br>do it.','assets/cover-roles.png'));await W(400);
 const START=(Date.now()-T0)/1000;
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-pill[data-ak-go="roles"]','Got a role this week?','Every role, explained','In plain words.',{max:2});await W(1600);

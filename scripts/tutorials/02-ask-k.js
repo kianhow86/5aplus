@@ -22,7 +22,7 @@ await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.home
  V.view='hub';render();});
 const markLast=()=>f.evaluate(()=>{document.querySelectorAll('#lk').forEach(e=>e.removeAttribute('id'));const ks=[...document.querySelectorAll('.ak-feed .ak-k')];const k=ks[ks.length-1];if(k)k.id='lk';const fd=document.getElementById('ak-feed');if(fd)fd.scrollTop=fd.scrollHeight;});
 const ask=async(q,k,t)=>{await focus('#ak-form',k,t,null,{max:1.7,ty:1050});await W(700);await f.type('#ak-input',q,{delay:30});await W(300);await p.evaluate(()=>hideSpot());await f.evaluate(()=>document.getElementById('ak-form').requestSubmit());};
-await p.evaluate(()=>setCover('TUTORIAL 02','Ask K,<br><i>any time.</i>','Just ask, like a chat.','assets/cover-askk.png'));await W(400);
+await p.evaluate(()=>setCover('TUTORIAL 02 · ASK K','Not sure<br><i>where to start?</i>','Ask K, like a chat.','assets/cover-askk.png'));await W(400);
 const START=(Date.now()-T0)/1000;
 await W(2300);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-box-btn','On your home screen','Ask K anything','Type or speak, like a chat.',{max:1.6});await W(1800);
