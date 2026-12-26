@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700..800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0B10;color:#F5F5F7;font-family:Inter,Arial,sans-serif}
+.aura{position:absolute;width:1300px;height:1300px;border-radius:50%;filter:blur(10px);transition:transform 6s ease,opacity 1.2s}
+.a1{left:-380px;top:-420px;background:radial-gradient(circle at 45% 45%,rgba(139,92,255,.55),rgba(139,92,255,0) 60%)}
+.a2{right:-520px;bottom:-460px;background:radial-gradient(circle at 50% 50%,rgba(255,92,154,.38),rgba(255,92,154,0) 60%),radial-gradient(circle at 40% 70%,rgba(255,159,67,.22),rgba(255,159,67,0) 55%)}
+.go .a1{transform:translate(160px,220px)}.go .a2{transform:translate(-120px,-180px)}
+.f{opacity:0;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.f.on{opacity:1}
+h1{position:absolute;left:90px;right:90px;top:560px;font-family:'Bricolage Grotesque',Georgia,serif;font-weight:800;font-size:150px;line-height:.98;letter-spacing:-.04em;transform:translateY(30px)}
+h1.on{transform:none}
+h1 i{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em}
+/* week strip */
+.week{position:absolute;left:60px;right:60px;top:1130px;display:flex;justify-content:space-between;transition:top .9s cubic-bezier(.2,.8,.2,1)}
+.week.top{top:120px}
+.d{width:122px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.c{width:122px;height:122px;border-radius:50%;border:3px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',Georgia,serif;font-weight:800;font-size:46px;color:#F5F5F7;transition:all .45s cubic-bezier(.2,.8,.2,1);opacity:0;transform:scale(.6)}
+.d.in .c{opacity:1;transform:none}
+.d small{font-size:22px;font-weight:700;letter-spacing:.14em;color:#6E6E7A;height:26px}
+.d.club .c{background:#8B5CFF;border-color:#8B5CFF;box-shadow:0 0 60px rgba(139,92,255,.7)}
+.d.club small{color:#C4AEFF}
+.empty .d:not(.club) .c{border-style:dashed;border-color:rgba(255,255,255,.14);color:#4a4a55}
+.d.lit .c{background:var(--col);border:3px solid var(--col);color:#111;box-shadow:0 0 50px color-mix(in srgb,var(--col) 60%,transparent);transform:scale(1.08)}
+.d.lit small{color:var(--col)}
+.d.done .c{transform:none;box-shadow:none}
+/* day caption */
+.cap{position:absolute;left:90px;right:90px;top:330px;text-align:center}
+.cap .k{font-size:28px;font-weight:700;letter-spacing:.2em;color:var(--col,#C4AEFF)}
+.cap .t{margin-top:14px;font-family:'Bricolage Grotesque',Georgia,serif;font-weight:800;font-size:76px;letter-spacing:-.03em;line-height:1}
+.cap .t,.cap .k{transition:opacity .25s,transform .35s}
+.cap.swap .t,.cap.swap .k{opacity:0;transform:translateY(16px)}
+/* phone */
+.phone{position:absolute;left:50%;top:540px;width:600px;height:1300px;margin-left:-300px;border-radius:86px;background:#111216;border:4px solid #2c2d34;padding:18px;box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04);transform:translateY(500px) rotate(4deg);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.phone.on{transform:none;opacity:1}
+.phone.out{transform:translateY(700px) rotate(-3deg);opacity:0}
+.scr{position:relative;width:100%;height:100%;border-radius:68px;overflow:hidden;background:#0B0B10}
+.scr img{position:absolute;left:0;top:0;width:100%;opacity:0;transition:opacity .35s;transform-origin:50% 20%}
+.scr img.on{opacity:1;animation:drift 3s ease-out forwards}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.045)}}
+.notch{position:absolute;left:50%;top:14px;width:170px;height:48px;margin-left:-85px;border-radius:30px;background:#000;z-index:3}
+/* end */
+.end{position:absolute;left:90px;right:90px;top:480px;font-size:116px}
+.brand{position:absolute;left:0;right:0;top:1180px;display:flex;flex-direction:column;align-items:center;gap:26px;transform:translateY(30px)}
+.brand.on{transform:none}
+.brand .row{display:flex;align-items:center;gap:22px}
+.brand img{width:96px;height:96px;border-radius:50%}
+.brand b{font-family:'Bricolage Grotesque',Georgia,serif;font-weight:800;font-size:64px;letter-spacing:-.03em}
+.brand .tg{font-size:26px;font-weight:700;letter-spacing:.24em;color:#C4AEFF}
+.brand .url{margin-top:10px;font-size:40px;font-weight:700;padding:22px 44px;border-radius:99px;background:#F5F5F7;color:#111}
+.brand .fr{font-size:28px;color:#A3A3AE}
+.dis{position:absolute;left:90px;right:90px;bottom:80px;text-align:center;font-size:24px;color:#6E6E7A}
+</style></head><body>
+<div class="aura a1"></div><div class="aura a2"></div>
+<h1 class="f" id="h1"></h1>
+<div class="week" id="week"></div>
+<div class="cap f" id="cap"><div class="k" id="capk"></div><div class="t" id="capt"></div></div>
+<div class="phone" id="phone"><div class="scr" id="scr"></div></div>
+<h1 class="f end" id="endh">Your communication coach <i>between meetings.</i></h1>
+<div class="brand f" id="brand"><div class="row"><img src="../../../icons/icon-192.png"><b>TM Companion</b></div><div class="tg">SPEAK · LEAD · GROW</div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free · no account</div></div>
+<div class="dis f" id="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div>
+<script>
+const DAYS=['M','T','W','T','F','S','S'],CLUB=3;
+const PLAN=[ // day index, kicker, title, screenshot, colour
+ [0,'MONDAY','Answer a Table Topic','home','#C4AEFF'],
+ [1,'TUESDAY','See what worked','notes-top','#6EE7A8'],
+ [2,'WEDNESDAY','Ask K anything','askk','#FF9BC4'],
+ [4,'FRIDAY','Plan your next speech','outline','#7FB8FF'],
+ [5,'SATURDAY','Rehearse it, get notes','speech','#FFB86B'],
+ [6,'SUNDAY','Get ready for your role','timer','#F2C94C']];
+const $=id=>document.getElementById(id);
+const week=$('week');
+DAYS.forEach((d,i)=>{const e=document.createElement('div');e.className='d'+(i===CLUB?' club':'');e.innerHTML='<div class="c">'+d+'</div><small>'+(i===CLUB?'CLUB':'')+'</small>';week.appendChild(e);});
+const scr=$('scr');
+PLAN.forEach(p=>{const im=document.createElement('img');im.src='shots/'+p[3]+'.jpg';im.id='im'+p[3];scr.appendChild(im);});
+const at=(ms,fn)=>setTimeout(fn,ms);
+function start(){
+ document.body.classList.add('go');
+ const h=$('h1');
+ h.innerHTML='One meeting<br><i>a week.</i>';at(150,()=>h.classList.add('on'));
+ [...week.children].forEach((e,i)=>at(500+i*70,()=>e.classList.add('in')));
+ at(3200,()=>h.classList.remove('on'));
+ at(3650,()=>{h.innerHTML='Six days of<br><i>nothing.</i>';h.classList.add('on');week.classList.add('empty');});
+ at(6300,()=>h.classList.remove('on'));
+ at(6600,()=>{week.classList.add('top');$('phone').classList.add('on');});
+ const T0=7000,STEP=2830;
+ PLAN.forEach((p,j)=>{
+  at(T0+j*STEP,()=>{
+   const cap=$('cap');cap.classList.add('swap');
+   if(j>0){const prev=week.children[PLAN[j-1][0]];prev.classList.add('done');}
+   at(220,()=>{$('capk').textContent=p[1];$('capt').textContent=p[2];cap.style.setProperty('--col',p[4]);cap.classList.add('on');cap.classList.remove('swap');});
+   const d=week.children[p[0]];d.style.setProperty('--col',p[4]);d.classList.add('lit');
+   scr.querySelectorAll('img').forEach(im=>im.classList.remove('on'));$('im'+p[3]).classList.add('on');
+  });
+ });
+ const TE=T0+PLAN.length*STEP;
+ at(TE,()=>{week.children[PLAN[PLAN.length-1][0]].classList.add('done');$('cap').classList.remove('on');$('phone').classList.add('out');week.classList.remove('empty');});
+ at(TE+500,()=>$('endh').classList.add('on'));
+ at(TE+1300,()=>$('brand').classList.add('on'));
+ at(TE+1700,()=>$('dis').classList.add('on'));
+}
+window.start=start;
+</script></body></html>
