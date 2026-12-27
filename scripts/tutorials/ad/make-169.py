@@ -18,7 +18,7 @@ for a,b in [("$('capt').textContent=t;","$('capt').innerHTML=t;"),
  ("'Answer a Table Topic.'","'Answer a<br>Table Topic.'"),("'K finds your highlight.'","'K finds your<br>highlight.'"),
  ("'Ask K anything.'","'Ask K<br>anything.'"),("'Rehearse. Get notes.'","'Rehearse.<br>Get notes.'"),("'Ready for your role.'","'Ready for<br>your role.'"),
  ("'Learn from each other.'","'Learn from<br>each other.'"),("'Plan your next speech.'","'Plan your<br>next speech.'"),
- ("'Practice the real thing.'","'Practice the<br>real thing.'"),("'Make it yours.'","'Make it<br>yours.'")]:
+ ("'Practice the real thing.'","'Practice the<br>real thing.'"),("'Make it yours.'","'Make it<br>yours.'"),("'Help someone else grow.'","'Help someone<br>else grow.'")]:
   if a.startswith("$(") : assert a in s,a
   s=s.replace(a,b)
 css='''/* ── Landscape 16:9 ── */

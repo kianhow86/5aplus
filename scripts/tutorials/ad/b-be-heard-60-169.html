@@ -163,6 +163,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .kin.on .r2>span{transition-delay:.25s}.kin.on .r3>span{transition-delay:.5s}
 .kin.off{opacity:0;transform:translateY(-40px);transition:opacity .45s var(--soft),transform .6s var(--in)}
 /* ── 60 s extra scenes ── */
+.mchip{position:absolute;left:90px;width:900px;top:410px;display:flex;flex-direction:column;gap:6px;padding:28px 40px;border-radius:36px;background:#1C1C1E;border:1.5px solid rgba(255,255,255,.08);opacity:0;transform:translateY(30px);transition:opacity .4s,transform .8s var(--io)}
+.mchip.on{opacity:1;transform:none}
+.mchip span{font-size:26px;font-weight:650;color:#FF9BC4;letter-spacing:.02em}
+.mchip b{font-size:42px;font-weight:650;letter-spacing:-.03em}
+.mb{top:600px;max-width:820px}
 .bhead{position:absolute;left:90px;width:900px;top:420px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600;color:#8E8E93;opacity:0;transform:translateY(30px);transition:opacity .4s,transform .8s var(--io)}
 .bhead.on{opacity:1;transform:none}
 .bhead b{color:#F5F5F7;font-weight:620}
@@ -309,19 +314,13 @@ html,body{width:1920px;height:1080px}
   <div class="panel dec" id="dec"><span class="lbl g">The client’s decision</span><div class="ptxt">🤝 Deal · 5,000 now, signs next month</div></div>
   <div class="panel sec" id="sec"><span class="lbl o">What they didn’t tell you</span><div class="ptxt">The cheaper quote was a bluff.</div></div>
  </div>
- <!-- Make it yours -->
- <div class="scene" id="sY">
-  <div class="picks" id="picks">
-   <div class="pk"><span class="e">🎤</span>I give speeches<span class="bx"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
-   <div class="pk"><span class="e">💬</span>I answer Table Topics<span class="bx"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
-   <div class="pk"><span class="e">⏱️</span>I take meeting roles<span class="bx"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
-   <div class="pk"><span class="e">📝</span>I evaluate<span class="bx"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
-   <div class="pk"><span class="e">🤝</span>I mentor<span class="bx"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
-  </div>
-  <div class="panel myhome" id="myhome"><span class="lbl v">Your home</span>
-   <div class="mg">FOR YOUR SPEECHES</div><div class="mp"><span>Speech Coach</span><span>Outline</span><span>My path</span></div>
-   <div class="mg">FOR TABLE TOPICS</div><div class="mp"><span>Table Topics</span><span>Real-world</span></div>
-  </div>
+ <!-- Mentor practice -->
+ <div class="scene" id="sM">
+  <div class="mchip" id="mchip"><span>🤝 Mentor practice</span><b>Confidence · After a tough moment</b></div>
+  <div class="cb mb" id="mb" style="top:600px"><small>YOUR MENTEE</small>“I completely froze halfway. Everyone saw. I don’t think Toastmasters is for me.”</div>
+  <div class="panel" id="mrec" style="top:900px"><div class="rec"><i></i>You, out loud<span class="tm" id="mtm">0:00</span></div><div class="typed" id="mtyped" style="min-height:150px;margin-top:16px"></div></div>
+  <div class="panel" id="mk1" style="top:1250px;padding:30px 44px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl g">Did it work?</span></div><div class="ptxt">Yes. They’d feel heard, and leave with one clear step.</div></div>
+  <div class="panel" id="mk2" style="top:1490px;padding:30px 44px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl v">Try next time</span></div><div class="ptxt">Ask before you advise: “What would help most right now?”</div></div>
  </div>
  <!-- 4 · Roles -->
  <div class="scene" id="s4">
@@ -405,13 +404,14 @@ function start(){
   [2900,()=>{const sp=$('seg').children;sp[0].classList.remove('sel');sp[1].classList.add('sel');$('chk').classList.remove('on');$('chk').classList.add('away');}],
   [3150,()=>{on('sop');[...$('sop').querySelectorAll('.it')].forEach((e,i)=>at(i*110,()=>e.classList.add('on')));}],
   [4300,()=>{on('gen');glow('#E8603C');}]]);
- // Sun · Make it yours
- seg(44850,[[0,()=>{const ps=[...document.querySelectorAll('.pk')];ps.forEach(p=>{p.style.transition='none';p.classList.add('in');void p.offsetWidth;p.style.transition='';});turn('s4','sY');caption('Sunday','Make it<br>yours.');glow('#8B5CFF');}],
-  [800,()=>document.querySelectorAll('.pk')[0].classList.add('on')],
-  [1250,()=>document.querySelectorAll('.pk')[1].classList.add('on')],
-  [1850,()=>{on('myhome');[...document.querySelectorAll('.mp span')].forEach((e,i)=>at(250+i*130,()=>e.classList.add('on')));}]]);
+ // Sun · Mentor practice
+ seg(44850,[[0,()=>{turn('s4','sM',['mchip']);caption('Sunday','Help someone<br>else grow.');glow('#FF6FA8');}],
+  [450,()=>on('mb')],
+  [1250,()=>{on('mrec');count($('mtm'),0,58,1500,mmss);type($('mtyped'),'That sounds really hard. What part do you remember most? Freezing once doesn’t decide anything. Let’s pick one small step for this week.',1500,()=>$('mtyped').classList.add('done'));}],
+  [3000,()=>{on('mk1');glow('#2FBF71');}],
+  [3500,()=>on('mk2')]]);
  // payoff + end card
- seg(49850,[[0,()=>{$('sY').classList.remove('on');$('sY').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');}],
+ seg(49850,[[0,()=>{$('sM').classList.remove('on');$('sM').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');}],
   [700,()=>on('l3')],[4700,()=>off('l3')],[5250,()=>on('brand')],[5550,()=>on('dis')]]);
 }
 window.start=start;
