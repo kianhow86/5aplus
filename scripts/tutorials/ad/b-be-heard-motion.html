@@ -11,9 +11,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .m{display:block;overflow:hidden;padding:0 0 .08em}
 .m>span{display:inline-block;transform:translateY(112%);transition:transform 1.05s var(--io)}
 .head.on .m>span{transform:none}
-.head.off .m>span{transform:translateY(-112%);transition:transform .6s var(--in)}
+.head.off .m>span{transform:translateY(-112%);transition:transform .42s var(--in)}
 .head .m:nth-child(2)>span{transition-delay:.12s}
-.head.off .m:nth-child(2)>span{transition-delay:.05s}
+.head.off .m:nth-child(2)>span{transition-delay:0s}
 .grey{color:#86868B}
 .grad{background:linear-gradient(100deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 58%) no-repeat,linear-gradient(90deg,#B79BFF 0%,#FF6FA8 55%,#FFB36B 100%);background-size:250% 100%,100% 100%;background-position:160% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .head.on .grad{animation:sweep 3s cubic-bezier(.45,0,.55,1) .9s forwards}
@@ -210,7 +210,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 </div>
 
 <div class="head huge" id="l3" style="top:700px"><span class="m"><span>Be the one</span></span><span class="m"><span class="grad">people listen to.</span></span></div>
-<div class="brand" id="brand"><img src="../../../icons/icon-192.png"><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free · no account</div></div>
+<div class="brand" id="brand"><img src="../../../icons/icon-192.png"><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free to use.</div></div>
 <div class="dis" id="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div>
 <script>
 const $=id=>document.getElementById(id);
@@ -224,10 +224,10 @@ const mmss=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart
 function turn(a,b,pre){$(a).classList.remove('on','flat');$(a).style.opacity='';$(a).classList.add('gone');(pre||[]).forEach(id=>{const e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});at(400,()=>$(b).classList.add('on'));}
 function start(){
  // faster opening
- at(200,()=>on('l1'));at(1350,()=>off('l1'));
- at(1650,()=>on('l2'));at(2800,()=>off('l2'));
+ at(200,()=>on('l1'));at(1300,()=>off('l1'));
+ at(1800,()=>on('l2'));at(2850,()=>off('l2'));
  // Monday · Table Topics: record…
- at(3100,()=>{on('dev');on('glow');caption('Monday','Answer a Table Topic.',true);});
+ at(3330,()=>{on('dev');on('glow');caption('Monday','Answer a Table Topic.',true);});
  at(4150,()=>{$('tcard').classList.add('show');});
  at(4250,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');});
  at(5350,()=>{$('tcard').classList.add('up');on('ans');});
