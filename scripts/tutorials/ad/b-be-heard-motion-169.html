@@ -166,9 +166,9 @@ html,body{width:1920px;height:1080px}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:translate(938px,-176px) scale(.70)}
 #l1,#l2{top:380px!important}
 #l3{top:360px!important}
-.cap{left:150px;right:auto;width:720px;top:400px;text-align:left}
-.cap .k{font-size:36px}
-.cap .t{font-size:96px;line-height:1.04;margin-top:16px}
+.cap{left:160px;right:auto;width:760px;top:540px;text-align:left;transform:translateY(-50%)}
+.cap .k{font-size:34px;font-weight:560;letter-spacing:-.005em;padding-left:4px}
+.cap .t{font-size:104px;line-height:1.02;letter-spacing:-.048em;margin-top:18px;white-space:nowrap}
 .brand{top:130px}
 .brand>img{width:128px;height:128px}
 .brand b{margin-top:32px;font-size:78px}
@@ -232,7 +232,7 @@ const $=id=>document.getElementById(id);
 const at=(ms,fn)=>setTimeout(fn,ms);
 const on=id=>{$(id).classList.remove('off');$(id).classList.add('on');},off=id=>{$(id).classList.add('off');$(id).classList.remove('on');};
 for(let i=0;i<34;i++)$('wave').appendChild(document.createElement('b'));
-function caption(k,t,first){const c=$('cap');if(!first)c.classList.add('swap');at(first?0:300,()=>{$('capk').textContent=k;$('capt').textContent=t;c.classList.remove('swap');c.classList.add('on');});}
+function caption(k,t,first){const c=$('cap');if(!first)c.classList.add('swap');at(first?0:300,()=>{$('capk').textContent=k;$('capt').innerHTML=t;c.classList.remove('swap');c.classList.add('on');});}
 function type(el,text,ms,done){let i=0;const n=text.length,dt=ms/n;const iv=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=n){clearInterval(iv);done&&done();}},dt);}
 function count(el,from,to,ms,fmt,each,lin){const t0=performance.now();const f=()=>{const p=Math.min(1,(performance.now()-t0)/ms),e=lin?p:1-Math.pow(1-p,3),v=from+(to-from)*e;el.textContent=fmt(v);each&&each(v);if(p<1)requestAnimationFrame(f);};f();}
 const mmss=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
@@ -242,7 +242,7 @@ function start(){
  at(200,()=>on('l1'));at(1300,()=>off('l1'));
  at(1800,()=>on('l2'));at(2850,()=>off('l2'));
  // Monday · Table Topics: record…
- at(3330,()=>{on('dev');on('glow');caption('Monday','Answer a Table Topic.',true);});
+ at(3330,()=>{on('dev');on('glow');caption('Monday','Answer a<br>Table Topic.',true);});
  at(4150,()=>{$('tcard').classList.add('show');});
  at(4250,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');});
  at(5350,()=>{$('tcard').classList.add('up');on('ans');});
@@ -252,26 +252,26 @@ function start(){
   type($('typed'),'I signed up for a half marathon on a dare. I’d never run more than 5k. At the start line my legs were shaking…',1750,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});
  });
  // …then the feedback, on its own
- at(7650,()=>{$('tcard').classList.add('away');$('ans').classList.remove('on');$('ans').classList.add('away');caption('Monday','K finds your highlight.');});
+ at(7650,()=>{$('tcard').classList.add('away');$('ans').classList.remove('on');$('ans').classList.add('away');caption('Monday','K finds your<br>highlight.');});
  at(8150,()=>{on('hl');$('glow').style.setProperty('--g','#C9A227');});
  at(8650,()=>on('mk'));
  at(9200,()=>{on('k1');$('glow').style.setProperty('--g','#2FBF71');});
  at(9550,()=>on('k2'));
  // Wednesday · Ask K
- at(10900,()=>{turn('s1','s2',['inbar']);caption('Wednesday','Ask K anything.');$('glow').style.setProperty('--g','#A98BFF');});
+ at(10900,()=>{turn('s1','s2',['inbar']);caption('Wednesday','Ask K<br>anything.');$('glow').style.setProperty('--g','#A98BFF');});
  at(11500,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',850);});
  at(12450,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');});
  at(12850,()=>on('kdots'));
  at(13350,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(250+i*160,()=>s.classList.add('on')));});
  at(14100,()=>on('chip'));
  // Saturday · Speech Coach
- at(15100,()=>{turn('s2','s3',['st1','st2','st3']);caption('Saturday','Rehearse. Get notes.');$('glow').style.setProperty('--g','#7C5CFF');});
+ at(15100,()=>{turn('s2','s3',['st1','st2','st3']);caption('Saturday','Rehearse.<br>Get notes.');$('glow').style.setProperty('--g','#7C5CFF');});
  at(15500,()=>{count($('n1'),0,292,1100,mmss);count($('n2'),0,132,1100,v=>String(Math.round(v)));count($('n3'),0,640,1100,v=>'~'+Math.round(v));});
  at(16000,()=>on('obj'));
  at(16500,()=>on('yes'));
  at(17000,()=>on('prio'));
  // Sunday · Roles: the guide, the practical prep, the official SOP
- at(18300,()=>{turn('s3','s4',['rhead']);caption('Sunday','Ready for your role.');$('glow').style.setProperty('--g','#4FB3AA');});
+ at(18300,()=>{turn('s3','s4',['rhead']);caption('Sunday','Ready for<br>your role.');$('glow').style.setProperty('--g','#4FB3AA');});
  at(18700,()=>{on('note');at(220,()=>type($('notet'),'You set the energy ceiling. Know your speakers. Introduce them like you mean it.',800));});
  at(19650,()=>{on('seg');on('chk');});
  at(19950,()=>on('c1'));at(20250,()=>on('c2'));at(20550,()=>on('c3'));
