@@ -1,6 +1,9 @@
 # Builds the landscape 16:9 ad page (b-be-heard-motion-169.html) from the vertical one.
-# Run from this folder: python3 make-169.py
-s=open('b-be-heard-motion.html').read()
+# Run from this folder: python3 make-169.py [source.html] [output.html]
+import sys
+SRC=sys.argv[1] if len(sys.argv)>1 else 'b-be-heard-motion.html'
+DST=sys.argv[2] if len(sys.argv)>2 else 'b-be-heard-motion-169.html'
+s=open(SRC).read()
 lines=s.split('\n')
 gi=next(i for i,l in enumerate(lines) if l.startswith('<div class="glow"'))
 glow=lines.pop(gi)
@@ -13,8 +16,11 @@ lines.insert(end+1,'</div>')
 s='\n'.join(lines)
 for a,b in [("$('capt').textContent=t;","$('capt').innerHTML=t;"),
  ("'Answer a Table Topic.'","'Answer a<br>Table Topic.'"),("'K finds your highlight.'","'K finds your<br>highlight.'"),
- ("'Ask K anything.'","'Ask K<br>anything.'"),("'Rehearse. Get notes.'","'Rehearse.<br>Get notes.'"),("'Ready for your role.'","'Ready for<br>your role.'")]:
-  assert a in s,a;s=s.replace(a,b)
+ ("'Ask K anything.'","'Ask K<br>anything.'"),("'Rehearse. Get notes.'","'Rehearse.<br>Get notes.'"),("'Ready for your role.'","'Ready for<br>your role.'"),
+ ("'Learn from each other.'","'Learn from<br>each other.'"),("'Plan your next speech.'","'Plan your<br>next speech.'"),
+ ("'Practice the real thing.'","'Practice the<br>real thing.'"),("'Make it yours.'","'Make it<br>yours.'")]:
+  if a.startswith("$(") : assert a in s,a
+  s=s.replace(a,b)
 css='''/* ── Landscape 16:9 ── */
 html,body{width:1920px;height:1080px}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:translate(938px,-176px) scale(.70)}
@@ -36,5 +42,5 @@ html,body{width:1920px;height:1080px}
 '''
 s=s.replace('</style>',css+'</style>',1)
 assert s.count('<div id="stage">')==1
-open('b-be-heard-motion-169.html','w').write(s)
+open(DST,'w').write(s)
 print('ok')
