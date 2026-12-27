@@ -130,15 +130,35 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .chk .row.on .tick svg{opacity:1}
 .gen{position:absolute;left:190px;width:700px;top:1640px;height:104px;border-radius:52px;background:#E8603C;display:flex;align-items:center;justify-content:center;gap:16px;font-size:34px;font-weight:640;opacity:0;transform:scale(.7);transition:opacity .25s,transform .6s cubic-bezier(.34,1.56,.64,1);box-shadow:0 20px 60px -10px rgba(232,96,60,.5)}
 .gen.on{opacity:1;transform:none}
+.tcard.away{transform:translate(-184px,-760px) scale(1.692);opacity:0;transition:transform .7s var(--in),opacity .5s var(--soft) .15s}
+.panel.away{opacity:0;transform:translateY(-140px) scale(.98);transition:transform .65s var(--in),opacity .45s var(--soft) .1s}
+/* your highlight */
+.hl{border-color:rgba(255,214,10,.35);background:linear-gradient(160deg,rgba(255,214,10,.12),rgba(28,28,30,.9) 55%)}
+.hl .q{margin-top:18px;font-size:58px;font-weight:650;letter-spacing:-.035em;line-height:1.18}
+.mk{background:linear-gradient(transparent 58%,rgba(255,214,10,.55) 58%,rgba(255,214,10,.55) 92%,transparent 92%) no-repeat;background-size:0% 100%;transition:background-size .9s cubic-bezier(.65,0,.35,1)}
+.mk.on{background-size:100% 100%}
+.star{color:#FFD60A}
+/* official SOP */
+.seg span{transition:background .35s var(--soft),color .35s}
+.sopl{top:1055px}
+.sopl h4{margin-top:22px;font-size:24px;font-weight:700;letter-spacing:.14em;color:#8E8E93}
+.sopl h4:first-of-type{margin-top:14px}
+.sopl .it{display:flex;gap:18px;align-items:baseline;margin-top:12px;font-size:33px;line-height:1.3;color:#E5E5EA;opacity:0;transform:translateX(-18px);transition:opacity .35s,transform .6s var(--io)}
+.sopl .it.on{opacity:1;transform:none}
+.sopl .it i{flex:none;width:12px;height:12px;border-radius:50%;background:#6CC4BC;transform:translateY(-4px)}
+/* QR on the end card */
+.brand .qr{margin-top:50px;width:300px;height:300px;border-radius:40px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(183,155,255,.45)}
+.brand .qr img{width:100%;height:100%;border-radius:0;animation:none!important}
+.brand .fr{margin-top:14px;font-size:30px;color:#86868B}
 /* end */
-.brand{position:absolute;left:0;right:0;top:690px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(28px);transition:opacity 1s var(--soft),transform 1.2s var(--io);z-index:20}
+.brand{position:absolute;left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(28px);transition:opacity 1s var(--soft),transform 1.2s var(--io);z-index:20}
 .brand.on{opacity:1;transform:none}
-.brand img{width:172px;height:172px;border-radius:50%}
-.brand.on img{animation:bloom 2.2s var(--soft) forwards}
+.brand>img{width:150px;height:150px;border-radius:50%}
+.brand.on>img{animation:bloom 2.2s var(--soft) forwards}
 @keyframes bloom{0%{box-shadow:0 0 0 rgba(183,155,255,0)}45%{box-shadow:0 0 140px 30px rgba(183,155,255,.55)}100%{box-shadow:0 0 90px 6px rgba(183,155,255,.22)}}
 .brand b{margin-top:44px;font-size:86px;font-weight:640;letter-spacing:-.042em}
 .brand .tg{margin-top:12px;font-size:40px;font-weight:500;color:#86868B;letter-spacing:-.015em}
-.brand .url{margin-top:58px;font-size:36px;font-weight:540;letter-spacing:-.012em}
+.brand .url{margin-top:30px;font-size:36px;font-weight:540;letter-spacing:-.012em}
 .dis{position:absolute;left:90px;right:90px;bottom:76px;text-align:center;font-size:22px;color:#6E6E73;opacity:0;transition:opacity .8s;z-index:20}
 .dis.on{opacity:1}
 </style></head><body>
@@ -153,8 +173,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
   <div class="dev" id="dev"><div class="edge"><div class="bezel"><div class="scr"><div class="sb"><span>9:41</span><span class="ic"><svg width="34" height="20" viewBox="0 0 34 20"><rect x="0" y="13" width="6" height="7" rx="1.5" fill="#fff"/><rect x="9" y="9" width="6" height="11" rx="1.5" fill="#fff"/><rect x="18" y="5" width="6" height="15" rx="1.5" fill="#fff"/><rect x="27" y="0" width="6" height="20" rx="1.5" fill="#fff"/></svg><span class="bat"><b></b></span></span></div><div class="island"></div><img class="homeimg" id="homeimg" src="shots/home.jpg"></div></div></div><i class="btn l1"></i><i class="btn l2"></i><i class="btn r1"></i></div>
   <div class="tcard" id="tcard"><img src="shots/topic-card.png"></div>
   <div class="panel" id="ans" style="top:1000px"><div class="rec"><i></i>Recording<span class="tm" id="tm">0:00</span></div><div class="wave" id="wave"></div><div class="typed" id="typed"></div></div>
-  <div class="panel" id="k1" style="top:1345px;padding:30px 44px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl g">What worked</span></div><div class="ptxt">You put us right at the start line: “my legs were shaking.”</div></div>
-  <div class="panel" id="k2" style="top:1600px;padding:30px 44px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl v">Try next time</span></div><div class="ptxt">End on what it taught you, in one line.</div></div>
+  <div class="panel hl" id="hl" style="top:420px"><span class="lbl star">★ Your highlight</span><div class="q">“At the start line <span class="mk" id="mk">my legs were shaking.</span>”</div></div>
+  <div class="panel" id="k1" style="top:830px;padding:30px 44px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl g">What worked</span></div><div class="ptxt">You put us right at the start line: “my legs were shaking.”</div></div>
+  <div class="panel" id="k2" style="top:1090px;padding:30px 44px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl v">Try next time</span></div><div class="ptxt">End on what it taught you, in one line.</div></div>
  </div>
  <!-- 2 · Ask K -->
  <div class="scene" id="s2">
@@ -180,12 +201,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
    <div class="row" id="c2"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2A28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Use P.O.E.T.S.</b> Project, Objective, Evaluator, Timing, Title.</span></div>
    <div class="row" id="c3"><span class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2A28" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Transitions under 30 seconds.</b> You’re the bridge.</span></div>
   </div>
+  <div class="panel sopl" id="sop"><span class="lbl" style="color:#6CC4BC">Official SOP</span>
+   <h4>PRIOR TO THE MEETING</h4><div class="it"><i></i>Contact role-takers for speaker information</div><div class="it"><i></i>Confirm meeting theme and program changes</div><div class="it"><i></i>Prepare bridging remarks between sections</div>
+   <h4>DURING THE MEETING</h4><div class="it"><i></i>Begin and end on time</div><div class="it"><i></i>Introduce speakers using P.O.E.T.S.</div>
+  </div>
   <div class="gen" id="gen">🎩 Open TMD Script Generator</div>
  </div>
 </div>
 
 <div class="head huge" id="l3" style="top:700px"><span class="m"><span>Be the one</span></span><span class="m"><span class="grad">people listen to.</span></span></div>
-<div class="brand" id="brand"><img src="../../../icons/icon-192.png"><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="url">tmcompanion.netlify.app</div></div>
+<div class="brand" id="brand"><img src="../../../icons/icon-192.png"><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free · no account</div></div>
 <div class="dis" id="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div>
 <script>
 const $=id=>document.getElementById(id);
@@ -198,44 +223,50 @@ function count(el,from,to,ms,fmt,each,lin){const t0=performance.now();const f=()
 const mmss=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
 function turn(a,b,pre){$(a).classList.remove('on','flat');$(a).style.opacity='';$(a).classList.add('gone');(pre||[]).forEach(id=>{const e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});at(400,()=>$(b).classList.add('on'));}
 function start(){
- // 1 · faster opening
- at(250,()=>on('l1'));at(1850,()=>off('l1'));
- at(2250,()=>on('l2'));at(3850,()=>off('l2'));
- // Monday · Table Topics: the card cuts out of the home screen
- at(4250,()=>{on('dev');on('glow');caption('Monday','Answer a Table Topic.',true);});
- at(5350,()=>{$('tcard').classList.add('show');});
- at(5450,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');});
- at(6600,()=>{$('tcard').classList.add('up');on('ans');});
- at(6850,()=>{
-  count($('tm'),0,72,2100,mmss);
+ // faster opening
+ at(200,()=>on('l1'));at(1350,()=>off('l1'));
+ at(1650,()=>on('l2'));at(2800,()=>off('l2'));
+ // Monday · Table Topics: record…
+ at(3100,()=>{on('dev');on('glow');caption('Monday','Answer a Table Topic.',true);});
+ at(4150,()=>{$('tcard').classList.add('show');});
+ at(4250,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');});
+ at(5350,()=>{$('tcard').classList.add('up');on('ans');});
+ at(5600,()=>{
+  count($('tm'),0,72,1800,mmss);
   const bars=[...$('wave').children];const wv=setInterval(()=>bars.forEach(b=>b.style.height=(18+Math.random()*82)+'%'),110);
-  type($('typed'),'I signed up for a half marathon on a dare. I’d never run more than 5k. At the start line my legs were shaking…',2000,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});
+  type($('typed'),'I signed up for a half marathon on a dare. I’d never run more than 5k. At the start line my legs were shaking…',1750,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});
  });
- at(8950,()=>{on('k1');$('glow').style.setProperty('--g','#2FBF71');});
- at(9350,()=>on('k2'));
+ // …then the feedback, on its own
+ at(7650,()=>{$('tcard').classList.add('away');$('ans').classList.remove('on');$('ans').classList.add('away');caption('Monday','K finds your highlight.');});
+ at(8150,()=>{on('hl');$('glow').style.setProperty('--g','#C9A227');});
+ at(8650,()=>on('mk'));
+ at(9200,()=>{on('k1');$('glow').style.setProperty('--g','#2FBF71');});
+ at(9550,()=>on('k2'));
  // Wednesday · Ask K
  at(10900,()=>{turn('s1','s2',['inbar']);caption('Wednesday','Ask K anything.');$('glow').style.setProperty('--g','#A98BFF');});
- at(11550,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',900);});
- at(12550,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');});
- at(12950,()=>on('kdots'));
- at(13500,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(250+i*160,()=>s.classList.add('on')));});
- at(14250,()=>on('chip'));
+ at(11500,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',850);});
+ at(12450,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');});
+ at(12850,()=>on('kdots'));
+ at(13350,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(250+i*160,()=>s.classList.add('on')));});
+ at(14100,()=>on('chip'));
  // Saturday · Speech Coach
- at(15300,()=>{turn('s2','s3',['st1','st2','st3']);caption('Saturday','Rehearse. Get notes.');$('glow').style.setProperty('--g','#7C5CFF');});
- at(15700,()=>{count($('n1'),0,292,1100,mmss);count($('n2'),0,132,1100,v=>String(Math.round(v)));count($('n3'),0,640,1100,v=>'~'+Math.round(v));});
- at(16200,()=>on('obj'));
- at(16700,()=>on('yes'));
- at(17200,()=>on('prio'));
- // Sunday · Roles: the guide, then prep
- at(18700,()=>{turn('s3','s4',['rhead']);caption('Sunday','Ready for your role.');$('glow').style.setProperty('--g','#4FB3AA');});
- at(19150,()=>{on('note');at(250,()=>type($('notet'),'You set the energy ceiling. Know your speakers. Introduce them like you mean it.',900));});
- at(20250,()=>{on('seg');on('chk');});
- at(20650,()=>on('c1'));at(21000,()=>on('c2'));at(21350,()=>on('c3'));
- at(21900,()=>{on('gen');$('glow').style.setProperty('--g','#E8603C');});
+ at(15100,()=>{turn('s2','s3',['st1','st2','st3']);caption('Saturday','Rehearse. Get notes.');$('glow').style.setProperty('--g','#7C5CFF');});
+ at(15500,()=>{count($('n1'),0,292,1100,mmss);count($('n2'),0,132,1100,v=>String(Math.round(v)));count($('n3'),0,640,1100,v=>'~'+Math.round(v));});
+ at(16000,()=>on('obj'));
+ at(16500,()=>on('yes'));
+ at(17000,()=>on('prio'));
+ // Sunday · Roles: the guide, the practical prep, the official SOP
+ at(18300,()=>{turn('s3','s4',['rhead']);caption('Sunday','Ready for your role.');$('glow').style.setProperty('--g','#4FB3AA');});
+ at(18700,()=>{on('note');at(220,()=>type($('notet'),'You set the energy ceiling. Know your speakers. Introduce them like you mean it.',800));});
+ at(19650,()=>{on('seg');on('chk');});
+ at(19950,()=>on('c1'));at(20250,()=>on('c2'));at(20550,()=>on('c3'));
+ at(21050,()=>{const sp=$('seg').children;sp[0].classList.remove('sel');sp[1].classList.add('sel');$('chk').classList.remove('on');$('chk').classList.add('away');});
+ at(21300,()=>{on('sop');[...$('sop').querySelectorAll('.it')].forEach((e,i)=>at(i*120,()=>e.classList.add('on')));});
+ at(22200,()=>{on('gen');$('glow').style.setProperty('--g','#E8603C');});
  // payoff
- at(23000,()=>{$('s4').classList.remove('on');$('s4').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');});
- at(23800,()=>on('l3'));at(26800,()=>off('l3'));
- at(27400,()=>on('brand'));at(27800,()=>on('dis'));
+ at(23200,()=>{$('s4').classList.remove('on');$('s4').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');});
+ at(23900,()=>on('l3'));at(26400,()=>off('l3'));
+ at(26900,()=>on('brand'));at(27300,()=>on('dis'));
 }
 window.start=start;
 </script></body></html>
