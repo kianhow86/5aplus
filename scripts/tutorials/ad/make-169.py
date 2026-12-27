@@ -1,0 +1,40 @@
+# Builds the landscape 16:9 ad page (b-be-heard-motion-169.html) from the vertical one.
+# Run from this folder: python3 make-169.py
+s=open('b-be-heard-motion.html').read()
+lines=s.split('\n')
+gi=next(i for i,l in enumerate(lines) if l.startswith('<div class="glow"'))
+glow=lines.pop(gi)
+wi=next(i for i,l in enumerate(lines) if l.startswith('<div class="world">'))
+lines.insert(wi,'<div id="stage">'+glow)
+ki=next(i for i,l in enumerate(lines) if l.startswith('<div class="kin"'))
+end=ki-1
+while lines[end].strip()=='':end-=1
+lines.insert(end+1,'</div>')
+s='\n'.join(lines)
+for a,b in [("$('capt').textContent=t;","$('capt').innerHTML=t;"),
+ ("'Answer a Table Topic.'","'Answer a<br>Table Topic.'"),("'K finds your highlight.'","'K finds your<br>highlight.'"),
+ ("'Ask K anything.'","'Ask K<br>anything.'"),("'Rehearse. Get notes.'","'Rehearse.<br>Get notes.'"),("'Ready for your role.'","'Ready for<br>your role.'")]:
+  assert a in s,a;s=s.replace(a,b)
+css='''/* ── Landscape 16:9 ── */
+html,body{width:1920px;height:1080px}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:translate(938px,-176px) scale(.70)}
+#l1,#l2{top:380px!important}
+#l3{top:360px!important}
+.cap{left:160px;right:auto;width:760px;top:540px;text-align:left;transform:translateY(-50%)}
+.cap .k{font-size:34px;font-weight:560;letter-spacing:-.005em;padding-left:4px}
+.cap .t{font-size:104px;line-height:1.02;letter-spacing:-.048em;margin-top:18px;white-space:nowrap}
+.kin img{width:190px;height:190px}
+.kin .r1{margin-top:40px;font-size:112px}
+.kin .r2{font-size:58px}
+.kin .r3{margin-top:24px;font-size:34px;max-width:none}
+.brand{top:130px}
+.brand>img{width:128px;height:128px}
+.brand b{margin-top:32px;font-size:78px}
+.brand .qr{margin-top:40px;width:270px;height:270px}
+.brand .url{margin-top:26px}
+.dis{bottom:44px}
+'''
+s=s.replace('</style>',css+'</style>',1)
+assert s.count('<div id="stage">')==1
+open('b-be-heard-motion-169.html','w').write(s)
+print('ok')

@@ -150,6 +150,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .brand .qr{margin-top:50px;width:300px;height:300px;border-radius:40px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(183,155,255,.45)}
 .brand .qr img{width:100%;height:100%;border-radius:0;animation:none!important}
 .brand .fr{margin-top:14px;font-size:30px;color:#86868B}
+/* Meet K */
+.kin{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:18;pointer-events:none}
+.kin img{width:240px;height:240px;border-radius:50%;opacity:0;transform:scale(.8);transition:opacity .6s var(--soft),transform 1s var(--io)}
+.kin.on img{opacity:1;transform:none;animation:bloom 2.2s var(--soft) forwards}
+.kin .r{overflow:hidden}
+.kin .r>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--io)}
+.kin.on .r>span{transform:none}
+.kin .r1{margin-top:56px;font-size:124px;font-weight:660;letter-spacing:-.046em;line-height:1.06}
+.kin .r2{margin-top:6px;font-size:64px;font-weight:600;letter-spacing:-.035em;color:#F5F5F7}
+.kin .r3{margin-top:30px;font-size:36px;font-weight:500;letter-spacing:-.012em;color:#86868B;line-height:1.35;max-width:820px}
+.kin.on .r2>span{transition-delay:.25s}.kin.on .r3>span{transition-delay:.5s}
+.kin.off{opacity:0;transform:translateY(-40px);transition:opacity .45s var(--soft),transform .6s var(--in)}
 /* end */
 .brand{position:absolute;left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(28px);transition:opacity 1s var(--soft),transform 1.2s var(--io);z-index:20}
 .brand.on{opacity:1;transform:none}
@@ -169,6 +181,10 @@ html,body{width:1920px;height:1080px}
 .cap{left:160px;right:auto;width:760px;top:540px;text-align:left;transform:translateY(-50%)}
 .cap .k{font-size:34px;font-weight:560;letter-spacing:-.005em;padding-left:4px}
 .cap .t{font-size:104px;line-height:1.02;letter-spacing:-.048em;margin-top:18px;white-space:nowrap}
+.kin img{width:190px;height:190px}
+.kin .r1{margin-top:40px;font-size:112px}
+.kin .r2{font-size:58px}
+.kin .r3{margin-top:24px;font-size:34px;max-width:none}
 .brand{top:130px}
 .brand>img{width:128px;height:128px}
 .brand b{margin-top:32px;font-size:78px}
@@ -224,6 +240,7 @@ html,body{width:1920px;height:1080px}
 </div>
 </div>
 
+<div class="kin" id="kin"><img src="../../../icons/icon-192.png" alt="K"><div class="r r1"><span>Meet K.</span></div><div class="r r2"><span>Your AI coach.</span></div><div class="r r3"><span>Built on the coaching of Kian How, DTM,<br>who made this app.</span></div></div>
 <div class="head huge" id="l3" style="top:700px"><span class="m"><span>Be the one</span></span><span class="m"><span class="grad">people listen to.</span></span></div>
 <div class="brand" id="brand"><img src="../../../icons/icon-192.png"><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free to use.</div></div>
 <div class="dis" id="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div>
@@ -238,7 +255,6 @@ function count(el,from,to,ms,fmt,each,lin){const t0=performance.now();const f=()
 const mmss=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
 function turn(a,b,pre){$(a).classList.remove('on','flat');$(a).style.opacity='';$(a).classList.add('gone');(pre||[]).forEach(id=>{const e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});at(400,()=>$(b).classList.add('on'));}
 function start(){
- // faster opening
  at(200,()=>on('l1'));at(1300,()=>off('l1'));
  at(1800,()=>on('l2'));at(2850,()=>off('l2'));
  // Monday · Table Topics: record…
@@ -257,31 +273,35 @@ function start(){
  at(8650,()=>on('mk'));
  at(9200,()=>{on('k1');$('glow').style.setProperty('--g','#2FBF71');});
  at(9550,()=>on('k2'));
+ // Meet K
+ at(10500,()=>{$('s1').classList.remove('on','flat');$('s1').style.opacity='';$('s1').classList.add('fall');$('cap').classList.remove('on');$('glow').style.setProperty('--g','#8B5CFF');});
+ at(11050,()=>on('kin'));
+ at(12900,()=>{$('kin').classList.add('off');});
  // Wednesday · Ask K
- at(10900,()=>{turn('s1','s2',['inbar']);caption('Wednesday','Ask K<br>anything.');$('glow').style.setProperty('--g','#A98BFF');});
- at(11500,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',850);});
- at(12450,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');});
- at(12850,()=>on('kdots'));
- at(13350,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(250+i*160,()=>s.classList.add('on')));});
- at(14100,()=>on('chip'));
+ at(13300,()=>{const e=$('inbar');e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';$('s2').classList.add('on');caption('Wednesday','Ask K<br>anything.',true);$('glow').style.setProperty('--g','#A98BFF');});
+ at(13750,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',800);});
+ at(14650,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');});
+ at(15000,()=>on('kdots'));
+ at(15450,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(220+i*140,()=>s.classList.add('on')));});
+ at(16100,()=>on('chip'));
  // Saturday · Speech Coach
- at(15100,()=>{turn('s2','s3',['st1','st2','st3']);caption('Saturday','Rehearse.<br>Get notes.');$('glow').style.setProperty('--g','#7C5CFF');});
- at(15500,()=>{count($('n1'),0,292,1100,mmss);count($('n2'),0,132,1100,v=>String(Math.round(v)));count($('n3'),0,640,1100,v=>'~'+Math.round(v));});
- at(16000,()=>on('obj'));
- at(16500,()=>on('yes'));
- at(17000,()=>on('prio'));
- // Sunday · Roles: the guide, the practical prep, the official SOP
- at(18300,()=>{turn('s3','s4',['rhead']);caption('Sunday','Ready for<br>your role.');$('glow').style.setProperty('--g','#4FB3AA');});
- at(18700,()=>{on('note');at(220,()=>type($('notet'),'You set the energy ceiling. Know your speakers. Introduce them like you mean it.',800));});
- at(19650,()=>{on('seg');on('chk');});
- at(19950,()=>on('c1'));at(20250,()=>on('c2'));at(20550,()=>on('c3'));
- at(21050,()=>{const sp=$('seg').children;sp[0].classList.remove('sel');sp[1].classList.add('sel');$('chk').classList.remove('on');$('chk').classList.add('away');});
- at(21300,()=>{on('sop');[...$('sop').querySelectorAll('.it')].forEach((e,i)=>at(i*120,()=>e.classList.add('on')));});
- at(22200,()=>{on('gen');$('glow').style.setProperty('--g','#E8603C');});
+ at(16800,()=>{turn('s2','s3',['st1','st2','st3']);caption('Saturday','Rehearse.<br>Get notes.');$('glow').style.setProperty('--g','#7C5CFF');});
+ at(17200,()=>{count($('n1'),0,292,1000,mmss);count($('n2'),0,132,1000,v=>String(Math.round(v)));count($('n3'),0,640,1000,v=>'~'+Math.round(v));});
+ at(17650,()=>on('obj'));
+ at(18050,()=>on('yes'));
+ at(18450,()=>on('prio'));
+ // Sunday · Roles
+ at(19600,()=>{turn('s3','s4',['rhead']);caption('Sunday','Ready for<br>your role.');$('glow').style.setProperty('--g','#4FB3AA');});
+ at(19950,()=>{on('note');at(200,()=>type($('notet'),'You set the energy ceiling. Know your speakers. Introduce them like you mean it.',750));});
+ at(20850,()=>{on('seg');on('chk');});
+ at(21100,()=>on('c1'));at(21350,()=>on('c2'));at(21600,()=>on('c3'));
+ at(22000,()=>{const sp=$('seg').children;sp[0].classList.remove('sel');sp[1].classList.add('sel');$('chk').classList.remove('on');$('chk').classList.add('away');});
+ at(22200,()=>{on('sop');[...$('sop').querySelectorAll('.it')].forEach((e,i)=>at(i*100,()=>e.classList.add('on')));});
+ at(22950,()=>{on('gen');$('glow').style.setProperty('--g','#E8603C');});
  // payoff
- at(23200,()=>{$('s4').classList.remove('on');$('s4').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');});
- at(23900,()=>on('l3'));at(26400,()=>off('l3'));
- at(26900,()=>on('brand'));at(27300,()=>on('dis'));
+ at(23800,()=>{$('s4').classList.remove('on');$('s4').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');});
+ at(24400,()=>on('l3'));at(26700,()=>off('l3'));
+ at(27100,()=>on('brand'));at(27400,()=>on('dis'));
 }
 window.start=start;
 </script></body></html>
