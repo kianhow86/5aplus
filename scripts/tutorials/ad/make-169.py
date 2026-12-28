@@ -38,7 +38,7 @@ html,body{width:1920px;height:1080px}
 .kin .r2{font-size:58px}
 .kin .r3{margin-top:24px;font-size:34px;max-width:none}
 .brand{top:130px}
-.brand>img{width:128px;height:128px}
+.brand .hw>img{width:128px;height:128px}
 .brand b{margin-top:32px;font-size:78px}
 .brand .qr{margin-top:40px;width:270px;height:270px}
 .brand .url{margin-top:26px}

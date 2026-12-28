@@ -9,9 +9,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .big{font-size:112px;letter-spacing:-.042em}
 .huge{font-size:134px;letter-spacing:-.046em;font-weight:660}
 .m{display:block;overflow:hidden;padding:0 0 .22em;margin-bottom:-.14em}
-.m>span{display:inline-block;transform:translateY(112%);transition:transform 1.05s var(--io)}
+.m>span{display:inline-block;transform:translateY(135%);transition:transform 1.05s var(--io)}
+.head{visibility:hidden}.head.on,.head.off{visibility:visible}
 .head.on .m>span{transform:none}
-.head.off .m>span{transform:translateY(-112%);transition:transform .42s var(--in)}
+.head.off .m>span{transform:translateY(-135%);transition:transform .42s var(--in)}
 .head .m:nth-child(2)>span{transition-delay:.12s}
 .head.off .m:nth-child(2)>span{transition-delay:0s}
 .grey{color:#86868B}
@@ -26,7 +27,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .cap .k,.cap .t{transition:opacity .3s var(--soft),transform .7s var(--io),filter .4s}
 .cap.swap .k,.cap.swap .t{opacity:0;transform:translateY(18px);filter:blur(6px)}
 /* glow */
-.glow{position:absolute;left:50%;top:1100px;width:1150px;height:1350px;margin:-675px 0 0 -575px;border-radius:50%;background:radial-gradient(closest-side,var(--g,#8B5CFF),transparent);opacity:0;filter:blur(40px);transition:opacity 1.2s var(--soft),background 1.2s;z-index:0}
+.glow{position:absolute;left:50%;top:1100px;width:1150px;height:1350px;margin:-675px 0 0 -575px;border-radius:50%;background:radial-gradient(closest-side,var(--g,#8B5CFF),transparent);opacity:0;transition:opacity 1.2s var(--soft),background 1.2s;z-index:0}
 .glow.on{opacity:.4}
 /* scenes + 3D turn */
 .world{position:absolute;inset:0;perspective:2400px;z-index:5}
@@ -152,10 +153,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .brand .fr{margin-top:14px;font-size:30px;color:#86868B}
 /* Meet K */
 .kin{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:18;pointer-events:none}
-.kin img{width:240px;height:240px;border-radius:50%;opacity:0;transform:scale(.8);transition:opacity .6s var(--soft),transform 1s var(--io)}
-.kin.on img{opacity:1;transform:none;animation:bloom 2.2s var(--soft) forwards}
+.kin img{position:relative;z-index:1;width:240px;height:240px;border-radius:50%;opacity:0;transform:scale(.8);transition:opacity .6s var(--soft),transform 1s var(--io)}
+.halo{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(closest-side,rgba(183,155,255,.55),rgba(183,155,255,.18) 45%,rgba(183,155,255,0) 100%);opacity:0;transform:scale(.6);pointer-events:none}
+.on .hw>.halo{animation:halo 2.2s var(--soft) forwards}
+@keyframes halo{0%{opacity:0;transform:scale(.6)}45%{opacity:1;transform:scale(1.05)}100%{opacity:.55;transform:scale(.9)}}
+.hw{position:relative;display:inline-block;line-height:0}
+.kin.on img{opacity:1;transform:none}
 .kin .r{overflow:hidden;padding-bottom:.22em;margin-bottom:-.14em}
-.kin .r>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--io)}
+.kin .r>span{display:inline-block;transform:translateY(135%);transition:transform 1s var(--io)}
+.kin{visibility:hidden}.kin.on,.kin.off{visibility:visible}
 .kin.on .r>span{transform:none}
 .kin .r1{margin-top:56px;font-size:124px;font-weight:660;letter-spacing:-.046em;line-height:1.06}
 .kin .r2{margin-top:6px;font-size:64px;font-weight:600;letter-spacing:-.035em;color:#F5F5F7}
@@ -167,7 +173,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .chap .cn{font-size:150px;font-weight:680;letter-spacing:-.05em}
 .chap .cl{margin-top:10px;font-size:62px;font-weight:600;letter-spacing:-.035em}
 .chap .m:nth-child(2){margin-top:14px}
-.head.reset .m>span{transition:none!important;transform:translateY(112%)!important}
+.head.reset .m>span{transition:none!important;transform:translateY(135%)!important}
 /* focus pull: one thing to read at a time */
 .cap .k b{color:#F5F5F7;font-weight:620}
 .dim{opacity:.32!important;filter:saturate(.5);transition:opacity .6s var(--soft),filter .6s!important}
@@ -240,8 +246,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 /* end */
 .brand{position:absolute;left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(28px);transition:opacity 1s var(--soft),transform 1.2s var(--io);z-index:20}
 .brand.on{opacity:1;transform:none}
-.brand>img{width:150px;height:150px;border-radius:50%}
-.brand.on>img{animation:bloom 2.2s var(--soft) forwards}
+.brand .hw>img{width:150px;height:150px;border-radius:50%;position:relative;z-index:1}
+.brand .halo{width:460px;height:460px;margin:-230px 0 0 -230px}
+
 @keyframes bloom{0%{box-shadow:0 0 0 rgba(183,155,255,0)}45%{box-shadow:0 0 140px 30px rgba(183,155,255,.55)}100%{box-shadow:0 0 90px 6px rgba(183,155,255,.22)}}
 .brand b{margin-top:44px;font-size:86px;font-weight:640;letter-spacing:-.042em}
 .brand .tg{margin-top:12px;font-size:40px;font-weight:500;color:#86868B;letter-spacing:-.015em}
@@ -261,7 +268,7 @@ html,body{width:1920px;height:1080px}
 .kin .r2{font-size:58px}
 .kin .r3{margin-top:24px;font-size:34px;max-width:none}
 .brand{top:130px}
-.brand>img{width:128px;height:128px}
+.brand .hw>img{width:128px;height:128px}
 .brand b{margin-top:32px;font-size:78px}
 .brand .qr{margin-top:40px;width:270px;height:270px}
 .brand .url{margin-top:26px}
@@ -352,14 +359,14 @@ html,body{width:1920px;height:1080px}
 
 <div class="head chap" id="chap"><span class="m"><span class="cn" id="chn"></span></span><span class="m"><span class="cl grey" id="chl"></span></span></div>
 </div>
-<div class="kin" id="kin"><img src="../../../icons/icon-512.png" alt="K"><div class="r r1"><span>Meet K.</span></div><div class="r r2"><span>Your AI coach.</span></div><div class="r r3"><span>Built on the coaching of Kian How, DTM,<br>who made this app.</span></div></div>
+<div class="kin" id="kin"><span class="hw"><span class="halo"></span><img src="../../../icons/icon-512.png" alt="K"></span><div class="r r1"><span>Meet K.</span></div><div class="r r2"><span>Your AI coach.</span></div><div class="r r3"><span>Built on the coaching of Kian How, DTM,<br>who made this app.</span></div></div>
 <div class="head huge" id="l3" style="top:700px"><span class="m"><span>Be the one</span></span><span class="m"><span class="grad">people listen to.</span></span></div>
-<div class="brand" id="brand"><img src="../../../icons/icon-512.png"><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free to use.</div></div>
+<div class="brand" id="brand"><span class="hw"><span class="halo"></span><img src="../../../icons/icon-512.png" alt=""></span><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free to use.</div></div>
 <div class="dis" id="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div>
 <script>
 const $=id=>document.getElementById(id);
 const at=(ms,fn)=>setTimeout(fn,ms);
-const on=id=>{$(id).classList.remove('off');$(id).classList.add('on');},off=id=>{$(id).classList.add('off');$(id).classList.remove('on');};
+const on=id=>{$(id).classList.remove('off');$(id).classList.add('on');},off=id=>{const e=$(id);e.classList.add('off');e.classList.remove('on');if(e.classList.contains('head'))setTimeout(()=>{if(!e.classList.contains('on'))e.classList.remove('off');},800);};
 for(let i=0;i<34;i++)$('wave').appendChild(document.createElement('b'));
 function caption(k,t,first){const c=$('cap');if(!first)c.classList.add('swap');at(first?0:300,()=>{$('capk').innerHTML=k;$('capt').innerHTML=t;c.classList.remove('swap');c.classList.add('on');});}
 function type(el,text,ms,done){let i=0;const n=text.length,dt=ms/n;const iv=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=n){clearInterval(iv);done&&done();}},dt);}
