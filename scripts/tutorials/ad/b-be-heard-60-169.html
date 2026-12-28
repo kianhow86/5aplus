@@ -162,6 +162,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .kin .r3{margin-top:30px;font-size:36px;font-weight:500;letter-spacing:-.012em;color:#86868B;line-height:1.35;max-width:820px}
 .kin.on .r2>span{transition-delay:.25s}.kin.on .r3>span{transition-delay:.5s}
 .kin.off{opacity:0;transform:translateY(-40px);transition:opacity .45s var(--soft),transform .6s var(--in)}
+/* focus pull: one thing to read at a time */
+.cap .k b{color:#F5F5F7;font-weight:620}
+.dim{opacity:.32!important;filter:saturate(.5);transition:opacity .6s var(--soft),filter .6s!important}
+.fx{transform:scale(1.04)!important;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 40px 90px -30px rgba(0,0,0,.9);transition:transform .9s var(--io),box-shadow .6s!important;z-index:3}
 /* ── 60 s extra scenes ── */
 .mchip{position:absolute;left:90px;width:900px;top:410px;display:flex;flex-direction:column;gap:6px;padding:28px 40px;border-radius:36px;background:#1C1C1E;border:1.5px solid rgba(255,255,255,.08);opacity:0;transform:translateY(30px);transition:opacity .4s,transform .8s var(--io)}
 .mchip.on{opacity:1;transform:none}
@@ -309,7 +313,7 @@ html,body{width:1920px;height:1080px}
  <!-- Real-world -->
  <div class="scene" id="sR">
   <dl class="brief" id="brief"><div><dt>CLIENT</dt><dd>A family café</dd></div><div><dt>THE JOB</dt><dd>Redesign the menu and signs</dd></div><div><dt>YOUR PRICE</dt><dd><b>8,000</b></dd></div></dl>
-  <div class="cb" id="cb"><small>THE CLIENT</small>Honestly, someone else quoted me five. Can you do better?</div>
+  <div class="cb" id="cb"><small>K PLAYS THE CLIENT</small>Honestly, someone else quoted me five. Can you do better?</div>
   <div class="yb" id="yb"><span id="ybt"></span></div>
   <div class="panel dec" id="dec"><span class="lbl g">The client’s decision</span><div class="ptxt">🤝 Deal · 5,000 now, signs next month</div></div>
   <div class="panel sec" id="sec"><span class="lbl o">What they didn’t tell you</span><div class="ptxt">The cheaper quote was a bluff.</div></div>
@@ -317,7 +321,7 @@ html,body{width:1920px;height:1080px}
  <!-- Mentor practice -->
  <div class="scene" id="sM">
   <div class="mchip" id="mchip"><span>🤝 Mentor practice</span><b>Confidence · After a tough moment</b></div>
-  <div class="cb mb" id="mb" style="top:600px"><small>YOUR MENTEE</small>“I completely froze halfway. Everyone saw. I don’t think Toastmasters is for me.”</div>
+  <div class="cb mb" id="mb" style="top:600px"><small>K PLAYS YOUR MENTEE</small>“I completely froze halfway. Everyone saw. I don’t think Toastmasters is for me.”</div>
   <div class="panel" id="mrec" style="top:900px"><div class="rec"><i></i>You, out loud<span class="tm" id="mtm">0:00</span></div><div class="typed" id="mtyped" style="min-height:150px;margin-top:16px"></div></div>
   <div class="panel" id="mk1" style="top:1250px;padding:30px 44px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl g">Did it work?</span></div><div class="ptxt">Yes. They’d feel heard, and leave with one clear step.</div></div>
   <div class="panel" id="mk2" style="top:1490px;padding:30px 44px"><div class="kav"><img src="../../../icons/icon-192.png"><span class="lbl v">Try next time</span></div><div class="ptxt">Ask before you advise: “What would help most right now?”</div></div>
@@ -350,11 +354,12 @@ const $=id=>document.getElementById(id);
 const at=(ms,fn)=>setTimeout(fn,ms);
 const on=id=>{$(id).classList.remove('off');$(id).classList.add('on');},off=id=>{$(id).classList.add('off');$(id).classList.remove('on');};
 for(let i=0;i<34;i++)$('wave').appendChild(document.createElement('b'));
-function caption(k,t,first){const c=$('cap');if(!first)c.classList.add('swap');at(first?0:300,()=>{$('capk').textContent=k;$('capt').innerHTML=t;c.classList.remove('swap');c.classList.add('on');});}
+function caption(k,t,first){const c=$('cap');if(!first)c.classList.add('swap');at(first?0:300,()=>{$('capk').innerHTML=k;$('capt').innerHTML=t;c.classList.remove('swap');c.classList.add('on');});}
 function type(el,text,ms,done){let i=0;const n=text.length,dt=ms/n;const iv=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=n){clearInterval(iv);done&&done();}},dt);}
 function count(el,from,to,ms,fmt,each,lin){const t0=performance.now();const f=()=>{const p=Math.min(1,(performance.now()-t0)/ms),e=lin?p:1-Math.pow(1-p,3),v=from+(to-from)*e;el.textContent=fmt(v);each&&each(v);if(p<1)requestAnimationFrame(f);};f();}
 const mmss=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
 function turn(a,b,pre){$(a).classList.remove('on','flat');$(a).style.opacity='';$(a).classList.add('gone');(pre||[]).forEach(id=>{const e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});at(400,()=>$(b).classList.add('on'));}
+function focusOn(scene,id){const sc=$(scene);[...sc.children].forEach(e=>{if(e.id===id){e.classList.remove('dim');e.classList.add('fx');}else{e.classList.remove('fx');if(parseFloat(getComputedStyle(e).opacity)>.5)e.classList.add('dim');}});}
 function start(){
  const seg=(t0,list)=>list.forEach(([d,fn])=>at(t0+d,fn));
  const glow=c=>$('glow').style.setProperty('--g',c);
@@ -362,54 +367,54 @@ function start(){
  at(200,()=>on('l1'));at(1300,()=>off('l1'));
  at(1800,()=>on('l2'));at(2850,()=>off('l2'));
  // Mon · Table Topics: record
- seg(3330,[[0,()=>{on('dev');on('glow');caption('Monday','Answer a<br>Table Topic.',true);}],
+ seg(3330,[[0,()=>{on('dev');on('glow');caption('Monday · <b>Table Topics</b>','Answer a<br>Table Topic.',true);}],
   [820,()=>$('tcard').classList.add('show')],
   [920,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');}],
   [2020,()=>{$('tcard').classList.add('up');on('ans');}],
   [2270,()=>{count($('tm'),0,72,1800,mmss);const bars=[...$('wave').children];const wv=setInterval(()=>bars.forEach(b=>b.style.height=(18+Math.random()*82)+'%'),110);
-    type($('typed'),'I signed up for a half marathon on a dare. I’d never run more than 5k. At the start line my legs were shaking…',1750,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});}]]);
+    type($('typed'),'I ran a half marathon on a dare. At the start line, my legs were shaking…',1300,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});}]]);
  // Mon · feedback
- seg(7650,[[0,()=>{$('tcard').classList.add('away');$('ans').classList.remove('on');$('ans').classList.add('away');caption('Monday','K finds your<br>highlight.');}],
-  [500,()=>{on('hl');glow('#C9A227');}],[1000,()=>on('mk')],[1700,()=>{on('k1');glow('#2FBF71');}],[2100,()=>on('k2')]]);
+ seg(7650,[[0,()=>{$('tcard').classList.add('away');$('ans').classList.remove('on');$('ans').classList.add('away');caption('Monday · <b>Table Topics</b>','K finds your<br>highlight.');}],
+  [500,()=>{on('hl');glow('#C9A227');}],[1000,()=>on('mk')],[1700,()=>{on('k1');glow('#2FBF71');}],[2100,()=>on('k2')],[2900,()=>focusOn('s1','k2')]]);
  // Mon · the Highlights board
- seg(12150,[[0,()=>{turn('s1','sB',['bhead']);caption('Monday','Learn from<br>each other.');glow('#C9A227');}],
-  [500,()=>on('h1')],[900,()=>on('h2')],[1300,()=>on('h3')]]);
+ seg(12150,[[0,()=>{turn('s1','sB',['bhead']);caption('Monday · <b>Highlights</b>','Learn from<br>each other.');glow('#C9A227');}],
+  [500,()=>on('h1')],[900,()=>on('h2')],[1300,()=>on('h3')],[2400,()=>focusOn('sB','h1')]]);
  // Meet K
  seg(16750,[[0,()=>{$('sB').classList.remove('on');$('sB').classList.add('fall');$('cap').classList.remove('on');glow('#8B5CFF');}],
   [350,()=>on('kin')],[2500,()=>$('kin').classList.add('off')]]);
  // Tue · Ask K
- seg(19750,[[0,()=>{const e=$('inbar');e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';$('s2').classList.add('on');caption('Tuesday','Ask K<br>anything.',true);glow('#A98BFF');}],
+ seg(19750,[[0,()=>{const e=$('inbar');e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';$('s2').classList.add('on');caption('Tuesday · <b>Ask K</b>','Ask anything.<br>Any time.',true);glow('#A98BFF');}],
   [450,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',850);}],
   [1400,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');}],
   [1800,()=>on('kdots')],[2300,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(220+i*150,()=>s.classList.add('on')));}],
   [3050,()=>on('chip')]]);
  // Wed · Outline
- seg(24350,[[0,()=>{turn('s2','sO',['ohead']);caption('Wednesday','Plan your<br>next speech.');glow('#0A84FF');}],
+ seg(24350,[[0,()=>{turn('s2','sO',['ohead']);caption('Wednesday · <b>Outline Builder</b>','Plan your<br>next speech.');glow('#0A84FF');}],
   [450,()=>{on('orows');[...$('tlb').children].forEach((e,i)=>at(i*330,()=>e.classList.add('on')));[...document.querySelectorAll('.orow')].forEach((e,i)=>at(i*330,()=>e.classList.add('on')));}],
-  [2400,()=>{on('kflag');glow('#FF9F0A');}]]);
+  [2400,()=>{on('kflag');glow('#FF9F0A');}],[2700,()=>focusOn('sO','kflag')]]);
  // Thu · Real-world
- seg(29150,[[0,()=>{turn('sO','sR',['brief']);caption('Thursday','Practice the<br>real thing.');glow('#4FB3AA');}],
+ seg(29150,[[0,()=>{turn('sO','sR',['brief']);caption('Thursday · <b>Real-world</b>','Practice the<br>real thing.');glow('#4FB3AA');}],
   [600,()=>on('cb')],
   [1500,()=>{on('yb');type($('ybt'),'I can’t drop the price, but I could start with the menu only.',1100);}],
-  [3100,()=>{on('dec');glow('#2FBF71');}],
-  [4100,()=>{on('sec');glow('#FF9F0A');}]]);
+  [3100,()=>{on('dec');glow('#2FBF71');}],[3300,()=>focusOn('sR','dec')],
+  [4100,()=>{on('sec');glow('#FF9F0A');}],[4300,()=>focusOn('sR','sec')]]);
  // Fri · Speech Coach
- seg(35150,[[0,()=>{turn('sR','s3',['st1','st2','st3']);caption('Friday','Rehearse.<br>Get notes.');glow('#7C5CFF');}],
+ seg(35150,[[0,()=>{turn('sR','s3',['st1','st2','st3']);caption('Friday · <b>Speech Coach</b>','Rehearse.<br>Get notes.');glow('#7C5CFF');}],
   [400,()=>{count($('n1'),0,292,1000,mmss);count($('n2'),0,132,1000,v=>String(Math.round(v)));count($('n3'),0,640,1000,v=>'~'+Math.round(v));}],
-  [850,()=>on('obj')],[1300,()=>on('yes')],[1750,()=>on('prio')]]);
+  [850,()=>on('obj')],[1300,()=>{on('yes');focusOn('s3','obj');}],[2300,()=>{on('prio');focusOn('s3','prio');}]]);
  // Sat · Roles
- seg(38950,[[0,()=>{turn('s3','s4',['rhead']);caption('Saturday','Ready for<br>your role.');glow('#4FB3AA');}],
-  [350,()=>{on('note');at(200,()=>type($('notet'),'You set the energy ceiling. Know your speakers. Introduce them like you mean it.',800));}],
+ seg(38950,[[0,()=>{turn('s3','s4',['rhead']);caption('Saturday · <b>Meeting Roles</b>','Ready for<br>your role.');glow('#4FB3AA');}],
+  [350,()=>{on('note');at(200,()=>type($('notet'),'You set the energy ceiling. Introduce speakers like you mean it.',650));}],
   [1400,()=>{on('seg');on('chk');}],[1700,()=>on('c1')],[2000,()=>on('c2')],[2300,()=>on('c3')],
   [2900,()=>{const sp=$('seg').children;sp[0].classList.remove('sel');sp[1].classList.add('sel');$('chk').classList.remove('on');$('chk').classList.add('away');}],
   [3150,()=>{on('sop');[...$('sop').querySelectorAll('.it')].forEach((e,i)=>at(i*110,()=>e.classList.add('on')));}],
-  [4300,()=>{on('gen');glow('#E8603C');}]]);
+  [3700,()=>focusOn('s4','sop')],[4400,()=>{on('gen');glow('#E8603C');}]]);
  // Sun · Mentor practice
- seg(44850,[[0,()=>{turn('s4','sM',['mchip']);caption('Sunday','Help someone<br>else grow.');glow('#FF6FA8');}],
+ seg(44850,[[0,()=>{turn('s4','sM',['mchip']);caption('Sunday · <b>Mentor practice</b>','Help someone<br>else grow.');glow('#FF6FA8');}],
   [450,()=>on('mb')],
-  [1250,()=>{on('mrec');count($('mtm'),0,58,1500,mmss);type($('mtyped'),'That sounds really hard. What part do you remember most? Freezing once doesn’t decide anything. Let’s pick one small step for this week.',1500,()=>$('mtyped').classList.add('done'));}],
+  [1250,()=>{on('mrec');count($('mtm'),0,58,1500,mmss);type($('mtyped'),'That sounds hard. What part stuck with you? Let’s pick one small step for this week.',1100,()=>$('mtyped').classList.add('done'));}],
   [3000,()=>{on('mk1');glow('#2FBF71');}],
-  [3500,()=>on('mk2')]]);
+  [3500,()=>on('mk2')],[3900,()=>focusOn('sM','mk1')]]);
  // payoff + end card
  seg(49850,[[0,()=>{$('sM').classList.remove('on');$('sM').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');}],
   [700,()=>on('l3')],[4700,()=>off('l3')],[5250,()=>on('brand')],[5550,()=>on('dis')]]);
