@@ -12,7 +12,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .m>span{display:inline-block;transform:translateY(135%);transition:transform 1.05s var(--io)}
 .head{visibility:hidden}.head.on,.head.off{visibility:visible}
 .head.on .m>span{transform:none}
-.head.off .m>span{transform:translateY(-135%);transition:transform .42s var(--in)}
+.head.off{opacity:0;transform:translateY(-36px);transition:opacity .38s var(--soft),transform .5s var(--in)}
+.head.off .m>span{transform:none;transition:none}
 .head .m:nth-child(2)>span{transition-delay:.12s}
 .head.off .m:nth-child(2)>span{transition-delay:0s}
 .grey{color:#86868B}
