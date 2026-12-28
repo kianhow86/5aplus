@@ -9,7 +9,7 @@ gi=next(i for i,l in enumerate(lines) if l.startswith('<div class="glow"'))
 glow=lines.pop(gi)
 wi=next(i for i,l in enumerate(lines) if l.startswith('<div class="world">'))
 lines.insert(wi,'<div id="stage">'+glow)
-ki=next(i for i,l in enumerate(lines) if l.startswith('<div class="kin"'))
+ki=next(i for i,l in enumerate(lines) if l.startswith('<div class="kin"') or l.startswith('<div class="head chap"'))
 end=ki-1
 while lines[end].strip()=='':end-=1
 lines.insert(end+1,'</div>')
