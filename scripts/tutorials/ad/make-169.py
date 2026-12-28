@@ -23,8 +23,11 @@ for a,b in [("$('capt').textContent=t;","$('capt').innerHTML=t;"),
  ("'Every minute, mapped.'","'Every minute,<br>mapped.'"),("'K plays the other side.'","'K plays the<br>other side.'"),
  ("'Did you meet the objective?'","'Did you meet<br>the objective?'"),("'Tips, plus the official SOP.'","'Tips, plus the<br>official SOP.'"),
  ("'K plays your mentee.'","'K plays<br>your mentee.'"),("'Answer out loud.'","'Answer<br>out loud.'")]:
-  if a.startswith("$(") : assert a in s,a
-  s=s.replace(a,b)
+  if a.startswith("$("):
+    assert a in s,a;s=s.replace(a,b)
+  else:
+    import re
+    s=re.sub(r"(caption\('[^']*',)"+re.escape(a),lambda m:m.group(1)+b,s)
 css='''/* ── Landscape 16:9 ── */
 html,body{width:1920px;height:1080px}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:translate(938px,-176px) scale(.70)}

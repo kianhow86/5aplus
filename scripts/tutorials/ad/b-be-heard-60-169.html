@@ -398,13 +398,13 @@ function start(){
   [450,()=>{on('hl');glow('#C9A227');}],[900,()=>on('mk')],[1450,()=>{on('k1');glow('#2FBF71');}],[1800,()=>on('k2')],[2450,()=>focusOn('s1','k2')]],3600);
  // Highlights
  step([[0,()=>leave('s1')]],300);
- chapter('Highlights','Learn from<br>each other.','#C9A227');
+ chapter('Highlights','Learn from each other.','#C9A227');
  step([[0,()=>{enter('sB',['bhead']);caption('Highlights','See what worked<br>for others.',true);}],
   [400,()=>on('h1')],[750,()=>on('h2')],[1100,()=>on('h3')],[2000,()=>focusOn('sB','h1')]],3200);
  // Meet K
  step([[0,()=>{leave('sB');glow('#8B5CFF');}],[350,()=>on('kin')],[2450,()=>$('kin').classList.add('off')]],2850);
  // Ask K
- chapter('Ask K','Ask anything.<br>Any time.','#A98BFF');
+ chapter('Ask K','Ask anything. Any time.','#A98BFF');
  step([[0,()=>{enter('s2',['inbar']);caption('Ask K','Get a plan<br>in seconds.',true);}],
   [350,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',800);}],
   [1200,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');}],
@@ -412,13 +412,13 @@ function start(){
   [2600,()=>on('chip')]],3500);
  // Outline Builder
  step([[0,()=>leave('s2')]],300);
- chapter('Outline Builder','Plan your<br>next speech.','#0A84FF');
+ chapter('Outline Builder','Plan your next speech.','#0A84FF');
  step([[0,()=>{enter('sO',['ohead']);caption('Outline Builder','Every minute,<br>mapped.',true);}],
   [350,()=>{on('orows');[...$('tlb').children].forEach((e,i)=>at(i*280,()=>e.classList.add('on')));[...document.querySelectorAll('.orow')].forEach((e,i)=>at(i*280,()=>e.classList.add('on')));}],
   [2050,()=>{on('kflag');glow('#FF9F0A');}],[2300,()=>focusOn('sO','kflag')]],3400);
  // Real-world
  step([[0,()=>leave('sO')]],300);
- chapter('Real-world','Practice the<br>real thing.','#4FB3AA');
+ chapter('Real-world','Practice the real thing.','#4FB3AA');
  step([[0,()=>{enter('sR',['brief']);caption('Real-world','K plays the<br>other side.',true);}],
   [450,()=>on('cb')],
   [1200,()=>{on('yb');type($('ybt'),'I can’t drop the price, but I could start with the menu only.',1000);}],
@@ -426,7 +426,7 @@ function start(){
   [3400,()=>{on('sec');glow('#FF9F0A');}],[3600,()=>focusOn('sR','sec')]],4700);
  // Speech Coach
  step([[0,()=>leave('sR')]],300);
- chapter('Speech Coach','Rehearse.<br>Get notes.','#7C5CFF');
+ chapter('Speech Coach','Rehearse. Get notes.','#7C5CFF');
  step([[0,()=>{enter('s3',['st1','st2','st3']);caption('Speech Coach','Did you meet<br>the objective?',true);}],
   [300,()=>{count($('n1'),0,292,1000,mmss);count($('n2'),0,132,1000,v=>String(Math.round(v)));count($('n3'),0,640,1000,v=>'~'+Math.round(v));}],
   [700,()=>on('obj')],[1100,()=>{on('yes');focusOn('s3','obj');}],[2000,()=>{on('prio');focusOn('s3','prio');}]],3200);
@@ -441,7 +441,7 @@ function start(){
   [3100,()=>focusOn('s4','sop')],[3600,()=>{on('gen');glow('#E8603C');}]],4200);
  // Mentor practice
  step([[0,()=>leave('s4')]],300);
- chapter('Mentor practice','Help someone<br>else grow.','#FF6FA8');
+ chapter('Mentor practice','Help someone else grow.','#FF6FA8');
  step([[0,()=>{enter('sM',['mchip']);caption('Mentor practice','K plays<br>your mentee.',true);}],
   [400,()=>on('mb')],
   [1100,()=>{on('mrec');count($('mtm'),0,58,1100,mmss);type($('mtyped'),'That sounds hard. What part stuck with you? Let’s pick one small step for this week.',1100,()=>$('mtyped').classList.add('done'));}],
