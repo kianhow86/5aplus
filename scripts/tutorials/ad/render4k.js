@@ -3,7 +3,7 @@
 // The page's clock (timers, requestAnimationFrame, CSS animations and transitions) is frozen
 // and stepped exactly 1/30 s per frame, then each frame is captured at 2x pixel density.
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');const {spawn}=require('child_process');
-const [,,page,W,H,SECS,OUTF]=process.argv;const FPS=30,DPR=2;
+const [,,page,W,H,SECS,OUTF]=process.argv;const FPS=30,DPR=+(process.env.DPR||2);
 const clock=`(()=>{let now=0,id=1;const q=[],dead=new Set();let raf=[];
  performance.now=()=>now;const D0=1700000000000;Date.now=()=>D0+now;
  window.setTimeout=(fn,ms,...a)=>{const i=id++;q.push({i,t:now+Math.max(0,+ms||0),fn,a});return i;};
