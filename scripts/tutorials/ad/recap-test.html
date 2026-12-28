@@ -36,6 +36,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .wrow{white-space:nowrap;font-weight:700;letter-spacing:-.045em;line-height:1.02;opacity:0;transform:translateX(var(--x0));transition:opacity .5s var(--soft),transform 2.6s cubic-bezier(.2,.6,.2,1)}
 .wrow.in{opacity:1;transform:translateX(var(--x1))}
 .wrow i{font-style:normal;color:#3A3A3C}
+/* A2 · the app assembles itself */
+.a2 .nm{font-size:90px}
+.dev.a2in{transform:translateY(160px) perspective(2000px) rotateX(14deg) scale(.94);opacity:0}
+.dev.a2on{opacity:1;transform:none;transition:opacity .8s var(--soft),transform 1.3s var(--io)}
+.dev.dark .homeimg{opacity:.1}
+.lit{position:absolute;background-repeat:no-repeat;opacity:0;z-index:8;pointer-events:none}
+.lit.on{animation:lit .9s var(--soft) forwards}
+@keyframes lit{0%{opacity:0;filter:brightness(2.2)}35%{opacity:1;filter:brightness(1.7)}100%{opacity:1;filter:brightness(1)}}
+.bloom{position:absolute;border-radius:50%;pointer-events:none;z-index:7;opacity:0;background:radial-gradient(closest-side,var(--c),transparent)}
+.bloom.on{animation:bl .9s var(--soft) forwards}
+@keyframes bl{0%{opacity:0;transform:scale(.7)}30%{opacity:.28;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
 </style></head><body>
 <div class="glow" id="glow"></div>
 <div class="dev" id="dev"><span class="devglow" id="devglow"></span><div class="edge"><div class="bezel"><div class="scr"><div class="sb"><span>9:41</span><span></span></div><div class="island"></div><img class="homeimg" id="homeimg" src="shots/home.jpg" alt=""><div class="sweep" id="sweep"></div></div></div></div></div>
@@ -115,6 +126,42 @@ function runC(){
  at(2550,()=>{wall.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});$('homeimg').style.transition='opacity .5s';$('homeimg').style.opacity='1';});
  at(2900,()=>{$('devglow').classList.add('on');$('sweep').classList.add('on');});
 }
-function start(){({'#A':runA,'#B':runB,'#C':runC}[location.hash]||runA)();}
+// ── A2 · the app assembles itself
+function runA2(){
+ document.body.classList.add('a2');
+ [...F.keys()].sort((a,b)=>F[a][1][1]-F[b][1][1]||F[a][1][0]-F[b][1][0]).forEach(i=>list.appendChild(nms[i]));
+ const dev=$('dev');dev.classList.add('a2in','dark');
+ $('glow').classList.add('on');buildList(100,85);
+ at(1450,()=>{dev.classList.add('a2on');});
+ const order=[...F.keys()].sort((a,b)=>F[a][1][1]-F[b][1][1]||F[a][1][0]-F[b][1][0]);
+ at(1900,()=>{
+  const k=S0.k,W=390*k,H=844*k;
+  order.forEach((i,n)=>{
+   const e=nms[i],b=e.getBoundingClientRect(),T=tgt(F[i][1]);
+   const tx=T.x+T.w/2-(b.left+b.width/2),ty=T.y+T.h/2-(b.top+b.height/2);
+   const big=T.h>100||T.w>400,sc=big?.34:Math.min(.3,T.w/b.width*.7);
+   const cx=tx*.55,cy=ty*.42;
+   e.style.transition='none';
+   at(n*150,()=>{
+    e.animate([{transform:'translate(0,0) scale(1)',opacity:1,filter:'blur(0)'},
+               {transform:`translate(${cx}px,${cy}px) scale(${(1+sc)/2})`,opacity:1,filter:'blur(1.5px)',offset:.5},
+               {transform:`translate(${tx}px,${ty}px) scale(${sc})`,opacity:.95,filter:'blur(0)',offset:.86},
+               {transform:`translate(${tx}px,${ty}px) scale(${sc})`,opacity:0,filter:'blur(0)'}],
+              {duration:720,easing:'cubic-bezier(.6,0,.25,1)',fill:'forwards'});
+    at(600,()=>{
+     const r=F[i][1],L=document.createElement('div');L.className='lit';
+     L.style.cssText=`left:${T.x}px;top:${T.y}px;width:${T.w}px;height:${T.h}px;background-image:url(shots/home.jpg);background-size:${W}px ${H}px;background-position:${-r[0]*k}px ${-r[1]*k}px;border-radius:${big?36:20}px`;
+     document.body.appendChild(L);void L.offsetWidth;L.classList.add('on');
+     const B=document.createElement('div');B.className='bloom';const R=Math.max(T.w,T.h)*1.05;
+     B.style.cssText=`left:${T.x+T.w/2-R/2}px;top:${T.y+T.h/2-R/2}px;width:${R}px;height:${R}px;--c:${F[i][2]}`;
+     document.body.appendChild(B);void B.offsetWidth;B.classList.add('on');
+    });
+   });
+  });
+ });
+ at(3450,()=>{dev.classList.remove('dark');$('homeimg').style.transition='opacity .9s cubic-bezier(.25,.1,.25,1)';});
+ at(3600,()=>{$('devglow').classList.add('on');$('sweep').classList.add('on');});
+}
+function start(){({'#A':runA,'#A2':runA2,'#B':runB,'#C':runC}[location.hash]||runA)();}
 window.start=start;
 </script></body></html>
