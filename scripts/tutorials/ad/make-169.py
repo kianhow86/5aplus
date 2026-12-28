@@ -51,6 +51,7 @@ html,body{width:1920px;height:1080px}
 .ri{font-size:62px}
 .rmerge img{width:190px;height:190px;left:-95px;top:-95px}
 .rmerge .rh{width:900px;height:900px;left:-450px;top:-450px}
+#rc{transform:translate(656px,0) scale(.5625)}
 '''
 s=s.replace('</style>',css+'</style>',1)
 assert s.count('<div id="stage">')==1

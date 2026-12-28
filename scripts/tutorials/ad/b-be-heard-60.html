@@ -262,6 +262,38 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .rmerge.on .rg{animation:rring 1s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes rring{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(3.4)}}
 .rmerge.out{opacity:0;transform:scale(1.12);transition:opacity .45s var(--soft),transform .6s var(--io)}
+/* ── Recap (A5): every feature dispenses into the app ── */
+:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.067,1.099 24.3%,1.104 26.1%,1.098 28%,1.077 30.4%,1.027 35.3%,1.002 39.3%,.989 43.6%,.984 47.6%,.988 53.6%,1 66.8%,1.003 76.4%,1)}
+#rc{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:19;pointer-events:none;visibility:hidden;transform-origin:0 0}
+#rc.on{visibility:visible}
+#rc.out{opacity:0;transition:opacity .55s var(--soft)}
+.rc-glow{position:absolute;left:50%;top:960px;width:1300px;height:1500px;margin:-750px 0 0 -650px;border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,255,.45),rgba(255,92,154,.16) 55%,transparent);opacity:0;transition:opacity 1.2s var(--soft)}
+#rc.on .rc-glow{opacity:1}
+.rc-dev{position:absolute;left:228px;top:285px;width:624px;height:1350px;opacity:0;transform:translateY(560px) scale(.74)}
+.rc-dev.small{opacity:1;transform:translateY(330px) scale(.78);transition:opacity .7s var(--soft),transform 1.1s var(--io)}
+.rc-dev.big{opacity:1;transform:none;transition:transform 1.15s var(--spring)}
+.rc-dev.turn{opacity:1;transform:perspective(2200px) rotateY(-11deg) rotateX(3deg) scale(1.02);transition:transform 1s var(--spring)}
+.rc-dev{-webkit-box-reflect:below 26px linear-gradient(transparent 78%,rgba(255,255,255,.13))}
+.rc-dev .homeimg{opacity:.1;transition:opacity .7s var(--soft)}
+.rc-dev.lit .homeimg{opacity:1}
+.rc-dglow{position:absolute;inset:-60px;border-radius:140px;background:radial-gradient(closest-side,rgba(183,155,255,.5),rgba(183,155,255,0));opacity:0}
+.rc-dglow.on{animation:rcdg 1.4s var(--soft) forwards}
+@keyframes rcdg{0%{opacity:0}35%{opacity:1}100%{opacity:.25}}
+.rc-sweep{position:absolute;inset:0;z-index:6;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.22) 48%,rgba(255,255,255,0) 60%);background-size:300% 100%;background-position:130% 0;opacity:0}
+.rc-sweep.on{opacity:1;animation:rcsw 1.1s cubic-bezier(.45,0,.55,1) forwards}
+@keyframes rcsw{to{background-position:-130% 0}}
+.rc-spec{position:absolute;inset:0;border-radius:96px;padding:5px;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 60%) no-repeat;background-size:260% 100%;background-position:140% 0;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0}
+.rc-spec.on{opacity:1;animation:rcspec 1.1s cubic-bezier(.45,0,.55,1) forwards}
+@keyframes rcspec{to{background-position:-40% 0}}
+.rc-list{position:absolute;left:0;right:0;top:960px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:10}
+.rc-nm{font-size:90px;font-weight:660;letter-spacing:-.044em;line-height:1.1;white-space:nowrap;overflow:hidden;opacity:0;transform:translateY(46px);filter:blur(12px);transition:opacity .45s var(--soft),transform .8s var(--io),filter .55s var(--soft),height .42s cubic-bezier(.4,0,.2,1),margin .42s,color .22s var(--soft)}
+.rc-nm.in{opacity:1;transform:none;filter:blur(0)}
+.rc-nm.dim{color:#5E5E63}.rc-nm.dim.next{color:#F5F5F7}
+.rc-nm.gone{height:0!important;opacity:0;margin-top:-6px}
+.rc-fly{position:absolute;z-index:12;white-space:nowrap;font-weight:660;letter-spacing:-.044em;line-height:1.1;transform-origin:0 50%;color:#F5F5F7}
+.rc-lit{position:absolute;background-repeat:no-repeat;opacity:0;z-index:3;pointer-events:none}
+.rc-lit.tap{animation:rclit .62s var(--soft) forwards}
+@keyframes rclit{0%{opacity:0;transform:scale(.965);filter:brightness(1.9)}35%{opacity:1;transform:scale(.97);filter:brightness(1.4)}70%{transform:scale(1.012)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
 /* end */
 .brand{position:absolute;left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(28px);transition:opacity 1s var(--soft),transform 1.2s var(--io);z-index:20}
 .brand.on{opacity:1;transform:none}
@@ -360,8 +392,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 
 <div class="head chap" id="chap"><span class="m"><span class="cn" id="chn"></span></span><span class="m"><span class="cl grey" id="chl"></span></span></div>
 <div class="kin" id="kin"><span class="hw"><span class="halo"></span><img src="../../../icons/icon-512.png" alt="K"></span><div class="r r1"><span>Meet K.</span></div><div class="r r2"><span>Your AI coach.</span></div><div class="r r3"><span>Built on the coaching of Kian How, DTM,<br>who made this app.</span></div></div>
-<div class="recap" id="recap"><div class="ri">Table Topics</div><div class="ri">Highlights</div><div class="ri">Ask K</div><div class="ri">Outline Builder</div><div class="ri">Real-world</div><div class="ri">Speech Coach</div><div class="ri">Meeting Roles</div><div class="ri">Mentor practice</div></div>
-<div class="rmerge" id="rmerge"><span class="rh"></span><span class="rg"></span><img src="../../../icons/icon-512.png" alt=""></div>
+<div id="rc"><div class="rc-glow"></div><div class="rc-dev" id="rcdev"><span class="rc-dglow" id="rcdglow"></span><span class="rc-spec" id="rcspec"></span><div class="edge"><div class="bezel"><div class="scr" id="rcscr"><div class="sb"><span>9:41</span><span></span></div><div class="island"></div><img class="homeimg" src="shots/home.jpg" alt=""><div class="rc-sweep" id="rcsweep"></div></div></div></div></div><div class="rc-list" id="rclist"><div class="rc-nm">Table Topics</div><div class="rc-nm">Highlights</div><div class="rc-nm">Ask K</div><div class="rc-nm">Outline Builder</div><div class="rc-nm">Real-world</div><div class="rc-nm">Speech Coach</div><div class="rc-nm">Meeting Roles</div><div class="rc-nm">Mentor practice</div></div></div>
 <div class="head huge" id="l3" style="top:700px"><span class="m"><span>Be the one</span></span><span class="m"><span class="grad">people listen to.</span></span></div>
 <div class="brand" id="brand"><span class="hw"><span class="halo"></span><img src="../../../icons/icon-512.png" alt=""></span><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free to use.</div></div>
 <div class="dis" id="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div>
@@ -385,6 +416,56 @@ function recapRun(st,lead,gap,mergeAt){
  at(st+mergeAt+430,()=>on('rmerge'));
  at(st+mergeAt+1100,()=>{$('rmerge').classList.remove('on');$('rmerge').classList.add('out');});
 }
+// Recap (A5). st = start time, sp = time scale (1 = full length, about 5 s)
+function rcRun(st,sp){
+ const F=[['Table Topics',[18,366,173,42],14,[62,378.5]],['Highlights',[18,60,354,236],0,null],['Ask K',[18,780,354,52],16,[63,796]],
+  ['Outline Builder',[18,416,173,42],14,[62,428.5]],['Real-world',[199,416,173,42],14,[243,428.5]],['Speech Coach',[199,366,173,42],14,[243,378.5]],
+  ['Meeting Roles',[18,488,173,42],14,[62,500.5]],['Mentor practice',[199,660,173,42],14,[243,672.5]]];
+ const rc=$('rc'),dev=$('rcdev'),list=$('rclist'),scr=$('rcscr'),nms=[...list.children];
+ const k=586/390,S0={x:247,y:285+19+56},PS=.78,DY=330,W=390*k,H=844*k;
+ const map=(x,y)=>({x:540+(x-540)*PS,y:960+DY+(y-960)*PS});
+ const loc=()=>{const R=rc.getBoundingClientRect();return {l:R.left,t:R.top,s:R.width/1080};};
+ const T=(ms,fn)=>at(st+ms*sp,fn);
+ const order=[...F.keys()].sort((a,b)=>F[a][1][1]-F[b][1][1]||F[a][1][0]-F[b][1][0]);
+ [...order].reverse().forEach(i=>list.appendChild(nms[i]));
+ T(0,()=>rc.classList.add('on'));
+ nms.forEach((e,i)=>T(60+i*55,()=>e.classList.add('in')));
+ T(850,()=>{dev.classList.add('small');const L=loc();
+  nms.forEach(e=>{e.style.height=(e.getBoundingClientRect().height/L.s)+'px';e.classList.add('dim');});
+  const r=list.getBoundingClientRect(),bot=(r.bottom-L.t)/L.s;
+  list.style.transition='none';list.style.top='auto';list.style.bottom=(1920-bot)+'px';list.style.transform='none';list.style.transformOrigin='50% 100%';
+  void list.offsetWidth;list.style.transition='transform 1s var(--spring)';list.style.transform=`translateY(${715-bot}px) scale(.66)`;});
+ const D=[0,250,450,600,730,840,930,1120],DUR=[620,600,580,560,540,520,510,600];
+ order.forEach((i,n)=>{
+  T(1500+D[n]-200,()=>nms[i].classList.add('next'));
+  T(1500+D[n],()=>{
+   const L=loc(),e=nms[i],B=e.getBoundingClientRect(),b={left:(B.left-L.l)/L.s,top:(B.top-L.t)/L.s,width:B.width/L.s,height:B.height/L.s};
+   const f=F[i],r=f[1],vfs=b.height/1.1;
+   const c=document.createElement('div');c.className='rc-fly';c.textContent=f[0];
+   c.style.cssText=`left:${b.left}px;top:${b.top}px;font-size:${vfs}px`;rc.appendChild(c);
+   e.style.transition='none';e.style.opacity='0';void e.offsetWidth;e.style.transition='';
+   at(160*sp,()=>e.classList.add('gone'));
+   let tx,ty,sc;
+   if(f[3]){const p=map(S0.x+f[3][0]*k,S0.y+(f[3][1]+8.5)*k);sc=(f[2]*k*PS)/vfs;tx=p.x-b.left;ty=p.y-(b.top+b.height/2);}
+   else{const p=map(S0.x+(r[0]+r[2]/2)*k,S0.y+(r[1]+r[3]/2)*k);sc=.42;tx=p.x-(b.left+b.width*sc/2);ty=p.y-(b.top+b.height/2);}
+   const dur=(DUR[n]+120)*sp;
+   c.animate([{transform:'translate(0,0) scale(1)',opacity:1,filter:'blur(0)',easing:'cubic-bezier(.5,0,.2,1)'},
+              {transform:`translate(${tx*.35}px,${ty*.5}px) scale(${(1+sc)/2})`,opacity:1,filter:'blur(1px)',offset:.45,easing:'cubic-bezier(.2,0,.1,1)'},
+              {transform:`translate(${tx}px,${ty}px) scale(${sc*1.07})`,opacity:1,filter:'blur(0)',offset:.74},
+              {transform:`translate(${tx}px,${ty}px) scale(${sc*.985})`,opacity:1,offset:.86},
+              {transform:`translate(${tx}px,${ty}px) scale(${sc})`,opacity:1,offset:.92},
+              {transform:`translate(${tx}px,${ty}px) scale(${sc})`,opacity:0}],{duration:dur,fill:'forwards'});
+   at(dur*.82,()=>{const t=document.createElement('div');t.className='rc-lit';
+    t.style.cssText=`left:${r[0]*k}px;top:${56+r[1]*k}px;width:${r[2]*k}px;height:${r[3]*k}px;background-image:url(shots/home.jpg);background-size:${W}px ${H}px;background-position:${-r[0]*k}px ${-r[1]*k}px;border-radius:${r[3]>100?36:20}px`;
+    scr.appendChild(t);void t.offsetWidth;t.classList.add('tap');});
+  });
+ });
+ T(3250,()=>dev.classList.add('lit'));
+ T(3300,()=>{dev.classList.remove('small');dev.classList.add('big');$('rcdglow').classList.add('on');});
+ T(4150,()=>{dev.classList.add('turn');$('rcsweep').classList.add('on');$('rcspec').classList.add('on');});
+ T(4950,()=>dev.classList.remove('turn'));
+ T(5200,()=>rc.classList.add('out'));
+}
 function start(){
  const glow=c=>$('glow').style.setProperty('--g',c);
  const enter=(id,pre)=>{(pre||[]).forEach(x=>{const e=$(x);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});const sc=$(id);sc.classList.remove('gone','fall');sc.classList.add('on');};
@@ -392,7 +473,7 @@ function start(){
  const chapIn=(n,l)=>{const c=$('chap');c.classList.remove('on','off');c.classList.add('reset');$('chn').textContent=n;$('chl').textContent=l;void c.offsetWidth;c.classList.remove('reset');c.classList.add('on');};
  let t=3150;
  const step=(list,dur)=>{const t0=t;list.forEach(([d,fn])=>at(t0+d,fn));t+=dur;};
- const chapter=(n,l,g)=>step([[0,()=>{$('chap').style.visibility='visible';chapIn(n,l);if(g){on('glow');glow(g);}}],[920,()=>off('chap')],[1600,()=>{$('chap').style.visibility='hidden';}]],1150);
+ const chapter=(n,l,g)=>step([[0,()=>{$('chap').style.visibility='visible';chapIn(n,l);if(g){on('glow');glow(g);}}],[880,()=>off('chap')],[1550,()=>{$('chap').style.visibility='hidden';}]],1100);
  // opening
  at(200,()=>on('l1'));at(1300,()=>off('l1'));
  at(1800,()=>on('l2'));at(2850,()=>off('l2'));
@@ -410,22 +491,22 @@ function start(){
  step([[0,()=>leave('s1')]],300);
  chapter('Highlights','Learn from each other.','#C9A227');
  step([[0,()=>{enter('sB',['bhead']);caption('Highlights','See what worked for others.',true);}],
-  [400,()=>on('h1')],[750,()=>on('h2')],[1100,()=>on('h3')],[2000,()=>focusOn('sB','h1')]],3200);
+  [400,()=>on('h1')],[750,()=>on('h2')],[1100,()=>on('h3')],[1900,()=>focusOn('sB','h1')]],2900);
  // Meet K
- step([[0,()=>{leave('sB');glow('#8B5CFF');}],[350,()=>on('kin')],[2450,()=>$('kin').classList.add('off')]],2850);
+ step([[0,()=>{leave('sB');glow('#8B5CFF');}],[300,()=>on('kin')],[2250,()=>$('kin').classList.add('off')]],2600);
  // Ask K
  chapter('Ask K','Ask anything. Any time.','#A98BFF');
  step([[0,()=>{enter('s2',['inbar']);caption('Ask K','Get a plan in seconds.',true);}],
   [350,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',800);}],
   [1200,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');}],
   [1550,()=>on('kdots')],[1950,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(200+i*140,()=>s.classList.add('on')));}],
-  [2600,()=>on('chip')]],3500);
+  [2550,()=>on('chip')]],3300);
  // Outline Builder
  step([[0,()=>leave('s2')]],300);
  chapter('Outline Builder','Plan your next speech.','#0A84FF');
  step([[0,()=>{enter('sO',['ohead']);caption('Outline Builder','Every minute, mapped.',true);}],
   [350,()=>{on('orows');[...$('tlb').children].forEach((e,i)=>at(i*280,()=>e.classList.add('on')));[...document.querySelectorAll('.orow')].forEach((e,i)=>at(i*280,()=>e.classList.add('on')));}],
-  [2050,()=>{on('kflag');glow('#FF9F0A');}],[2300,()=>focusOn('sO','kflag')]],3400);
+  [2050,()=>{on('kflag');glow('#FF9F0A');}],[2250,()=>focusOn('sO','kflag')]],3100);
  // Real-world
  step([[0,()=>leave('sO')]],300);
  chapter('Real-world','Practice the real thing.','#4FB3AA');
@@ -439,7 +520,7 @@ function start(){
  chapter('Speech Coach','Rehearse. Get notes.','#7C5CFF');
  step([[0,()=>{enter('s3',['st1','st2','st3']);caption('Speech Coach','Did you meet the objective?',true);}],
   [300,()=>{count($('n1'),0,292,1000,mmss);count($('n2'),0,132,1000,v=>String(Math.round(v)));count($('n3'),0,640,1000,v=>'~'+Math.round(v));}],
-  [700,()=>on('obj')],[1100,()=>{on('yes');focusOn('s3','obj');}],[2000,()=>{on('prio');focusOn('s3','prio');}]],3200);
+  [700,()=>on('obj')],[1100,()=>{on('yes');focusOn('s3','obj');}],[1900,()=>{on('prio');focusOn('s3','prio');}]],2900);
  // Meeting Roles
  step([[0,()=>leave('s3')]],300);
  chapter('Meeting Roles','Ready for any role.','#4FB3AA');
@@ -457,8 +538,8 @@ function start(){
   [1100,()=>{on('mrec');count($('mtm'),0,58,1100,mmss);type($('mtyped'),'That sounds hard. What part stuck with you? Let’s pick one small step for this week.',1100,()=>$('mtyped').classList.add('done'));}],
   [2500,()=>{on('mk1');glow('#2FBF71');}],[2900,()=>on('mk2')],[3200,()=>focusOn('sM','mk1')]],3700);
  // payoff + end card
- step([[0,()=>{leave('sM');$('glow').classList.remove('on');}]],0);recapRun(t,250,85,1750);t+=3000;
- step([[250,()=>on('l3')],[2900,()=>off('l3')],[3300,()=>on('brand')],[3600,()=>on('dis')]],0);
+ step([[0,()=>{leave('sM');$('glow').classList.remove('on');}]],0);rcRun(t+250,1);t+=5550;window.__tPay=t;
+ step([[0,()=>on('l3')],[2500,()=>off('l3')],[2900,()=>on('brand')],[3200,()=>on('dis')]],0);
 }
 window.start=start;
 </script></body></html>
