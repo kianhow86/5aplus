@@ -245,6 +245,23 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .mp{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
 .mp span{padding:18px 26px;border-radius:24px;background:#2C2C2E;font-size:30px;font-weight:600;opacity:0;transform:scale(.7);transition:opacity .25s,transform .5s cubic-bezier(.34,1.56,.64,1)}
 .mp span.on{opacity:1;transform:none}
+/* recap: every feature, then into the app */
+.recap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:19;pointer-events:none;visibility:hidden}
+.recap.on{visibility:visible}
+.ri{font-size:78px;font-weight:650;letter-spacing:-.042em;line-height:1.1;opacity:0;transform:translateY(46px);filter:blur(12px);transition:opacity .45s var(--soft),transform .8s var(--io),filter .55s var(--soft)}
+.ri.in{opacity:1;transform:none;filter:blur(0)}
+.ri.m{opacity:0;transform:translateY(var(--dy)) scale(.22);filter:blur(10px);transition:opacity .4s var(--soft) .12s,transform .62s cubic-bezier(.6,0,.25,1),filter .5s var(--soft)}
+.rmerge{position:absolute;left:50%;top:50%;width:0;height:0;z-index:19;pointer-events:none;visibility:hidden}
+.rmerge.on,.rmerge.out{visibility:visible}
+.rmerge img{position:absolute;width:230px;height:230px;left:-115px;top:-115px;border-radius:50%;opacity:0;transform:scale(.35);transition:opacity .35s var(--soft),transform .9s cubic-bezier(.34,1.56,.64,1);z-index:2}
+.rmerge.on img{opacity:1;transform:none}
+.rmerge .rh{position:absolute;width:1100px;height:1100px;left:-550px;top:-550px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(183,155,255,.4) 22%,rgba(255,111,168,.16) 50%,rgba(255,111,168,0) 100%);opacity:0;transform:scale(.3)}
+.rmerge.on .rh{animation:rburst 1.2s var(--soft) forwards}
+@keyframes rburst{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1)}100%{opacity:.35;transform:scale(.8)}}
+.rmerge .rg{position:absolute;width:260px;height:260px;left:-130px;top:-130px;border-radius:50%;border:3px solid rgba(255,255,255,.75);opacity:0}
+.rmerge.on .rg{animation:rring 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rring{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(3.4)}}
+.rmerge.out{opacity:0;transform:scale(1.12);transition:opacity .45s var(--soft),transform .6s var(--io)}
 /* end */
 .brand{position:absolute;left:0;right:0;top:420px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(28px);transition:opacity 1s var(--soft),transform 1.2s var(--io);z-index:20}
 .brand.on{opacity:1;transform:none}
@@ -343,6 +360,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 
 <div class="head chap" id="chap"><span class="m"><span class="cn" id="chn"></span></span><span class="m"><span class="cl grey" id="chl"></span></span></div>
 <div class="kin" id="kin"><span class="hw"><span class="halo"></span><img src="../../../icons/icon-512.png" alt="K"></span><div class="r r1"><span>Meet K.</span></div><div class="r r2"><span>Your AI coach.</span></div><div class="r r3"><span>Built on the coaching of Kian How, DTM,<br>who made this app.</span></div></div>
+<div class="recap" id="recap"><div class="ri">Table Topics</div><div class="ri">Highlights</div><div class="ri">Ask K</div><div class="ri">Outline Builder</div><div class="ri">Real-world</div><div class="ri">Speech Coach</div><div class="ri">Meeting Roles</div><div class="ri">Mentor practice</div></div>
+<div class="rmerge" id="rmerge"><span class="rh"></span><span class="rg"></span><img src="../../../icons/icon-512.png" alt=""></div>
 <div class="head huge" id="l3" style="top:700px"><span class="m"><span>Be the one</span></span><span class="m"><span class="grad">people listen to.</span></span></div>
 <div class="brand" id="brand"><span class="hw"><span class="halo"></span><img src="../../../icons/icon-512.png" alt=""></span><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free to use.</div></div>
 <div class="dis" id="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div>
@@ -357,6 +376,15 @@ function count(el,from,to,ms,fmt,each,lin){const t0=performance.now();const f=()
 const mmss=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
 function turn(a,b,pre){$(a).classList.remove('on','flat');$(a).style.opacity='';$(a).classList.add('gone');(pre||[]).forEach(id=>{const e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});at(400,()=>$(b).classList.add('on'));}
 function focusOn(scene,id){const sc=$(scene);[...sc.children].forEach(e=>{if(e.id===id){e.classList.remove('dim');e.classList.add('fx');}else{e.classList.remove('fx');if(parseFloat(getComputedStyle(e).opacity)>.5)e.classList.add('dim');}});}
+function recapRun(st,lead,gap,mergeAt){
+ const items=[...document.querySelectorAll('.ri')];
+ at(st+lead,()=>{$('recap').classList.add('on');items.forEach((e,i)=>at(i*gap,()=>e.classList.add('in')));});
+ at(st+mergeAt,()=>{const r=$('recap').getBoundingClientRect(),cy=r.top+r.height/2;
+   const ord=items.map(e=>{const b=e.getBoundingClientRect();return {e,d:cy-(b.top+b.height/2)};}).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+   ord.forEach((o,i)=>{o.e.style.setProperty('--dy',o.d+'px');at(i*38,()=>{o.e.classList.remove('in');o.e.classList.add('m');});});});
+ at(st+mergeAt+430,()=>on('rmerge'));
+ at(st+mergeAt+1100,()=>{$('rmerge').classList.remove('on');$('rmerge').classList.add('out');});
+}
 function start(){
  const glow=c=>$('glow').style.setProperty('--g',c);
  const enter=(id,pre)=>{(pre||[]).forEach(x=>{const e=$(x);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});const sc=$(id);sc.classList.remove('gone','fall');sc.classList.add('on');};
@@ -364,7 +392,7 @@ function start(){
  const chapIn=(n,l)=>{const c=$('chap');c.classList.remove('on','off');c.classList.add('reset');$('chn').textContent=n;$('chl').textContent=l;void c.offsetWidth;c.classList.remove('reset');c.classList.add('on');};
  let t=3150;
  const step=(list,dur)=>{const t0=t;list.forEach(([d,fn])=>at(t0+d,fn));t+=dur;};
- const chapter=(n,l,g)=>step([[0,()=>{$('chap').style.visibility='visible';chapIn(n,l);if(g){on('glow');glow(g);}}],[1000,()=>off('chap')],[1700,()=>{$('chap').style.visibility='hidden';}]],1250);
+ const chapter=(n,l,g)=>step([[0,()=>{$('chap').style.visibility='visible';chapIn(n,l);if(g){on('glow');glow(g);}}],[920,()=>off('chap')],[1600,()=>{$('chap').style.visibility='hidden';}]],1150);
  // opening
  at(200,()=>on('l1'));at(1300,()=>off('l1'));
  at(1800,()=>on('l2'));at(2850,()=>off('l2'));
@@ -375,26 +403,27 @@ function start(){
   [750,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');}],
   [1700,()=>{$('tcard').classList.add('up');on('ans');}],
   [1900,()=>{count($('tm'),0,72,1200,mmss);const bars=[...$('wave').children];const wv=setInterval(()=>bars.forEach(b=>b.style.height=(18+Math.random()*82)+'%'),110);
-    type($('typed'),'I ran a half marathon on a dare. At the start line, my legs were shaking…',1150,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});}]],3400);
+    type($('typed'),'I ran a half marathon on a dare. At the start line, my legs were shaking…',1000,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});}]],3100);
  step([[0,()=>{$('tcard').classList.add('away');$('ans').classList.remove('on');$('ans').classList.add('away');caption('Table Topics','K finds your highlight.');}],
   [400,()=>{on('hl');glow('#C9A227');}],[800,()=>on('mk')],[1250,()=>{on('k1');glow('#2FBF71');}],[1550,()=>on('k2')],[2050,()=>focusOn('s1','k2')]],3000);
  // Meet K
- step([[0,()=>{leave('s1');glow('#8B5CFF');}],[350,()=>on('kin')],[2400,()=>$('kin').classList.add('off')]],2800);
+ step([[0,()=>{leave('s1');glow('#8B5CFF');}],[300,()=>on('kin')],[2150,()=>$('kin').classList.add('off')]],2600);
  // Ask K
  chapter('Ask K','Ask anything. Any time.','#A98BFF');
  step([[0,()=>{enter('s2',['inbar']);caption('Ask K','Get a plan in seconds.',true);}],
   [300,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',750);}],
   [1100,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');}],
   [1400,()=>on('kdots')],[1750,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(180+i*130,()=>s.classList.add('on')));}],
-  [2400,()=>on('chip')]],3300);
+  [2350,()=>on('chip')]],3000);
  // Speech Coach
  step([[0,()=>leave('s2')]],300);
  chapter('Speech Coach','Rehearse. Get notes.','#7C5CFF');
  step([[0,()=>{enter('s3',['st1','st2','st3']);caption('Speech Coach','Did you meet the objective?',true);}],
   [300,()=>{count($('n1'),0,292,1000,mmss);count($('n2'),0,132,1000,v=>String(Math.round(v)));count($('n3'),0,640,1000,v=>'~'+Math.round(v));}],
-  [650,()=>on('obj')],[1050,()=>{on('yes');focusOn('s3','obj');}],[1900,()=>{on('prio');focusOn('s3','prio');}]],3100);
+  [650,()=>on('obj')],[1050,()=>{on('yes');focusOn('s3','obj');}],[1800,()=>{on('prio');focusOn('s3','prio');}]],2800);
  // payoff + end card
- step([[0,()=>{leave('s3');$('glow').classList.remove('on');}],[600,()=>on('l3')],[3700,()=>off('l3')],[4200,()=>on('brand')],[4500,()=>on('dis')]],0);
+ step([[0,()=>{leave('s3');$('glow').classList.remove('on');}]],0);recapRun(t,200,70,1450);t+=2600;
+ step([[250,()=>on('l3')],[2450,()=>off('l3')],[2850,()=>on('brand')],[3150,()=>on('dis')]],0);
 }
 window.start=start;
 </script></body></html>
