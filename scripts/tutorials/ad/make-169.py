@@ -18,13 +18,17 @@ for a,b in [("$('capt').textContent=t;","$('capt').innerHTML=t;"),
  ("'Answer a Table Topic.'","'Answer a<br>Table Topic.'"),("'K finds your highlight.'","'K finds your<br>highlight.'"),
  ("'Ask K anything.'","'Ask K<br>anything.'"),("'Rehearse. Get notes.'","'Rehearse.<br>Get notes.'"),("'Ready for your role.'","'Ready for<br>your role.'"),
  ("'Learn from each other.'","'Learn from<br>each other.'"),("'Plan your next speech.'","'Plan your<br>next speech.'"),
- ("'Practice the real thing.'","'Practice the<br>real thing.'"),("'Make it yours.'","'Make it<br>yours.'"),("'Help someone else grow.'","'Help someone<br>else grow.'"),("'Ask anything. Any time.'","'Ask anything.<br>Any time.'")]:
+ ("'Practice the real thing.'","'Practice the<br>real thing.'"),("'Make it yours.'","'Make it<br>yours.'"),("'Help someone else grow.'","'Help someone<br>else grow.'"),("'Ask anything. Any time.'","'Ask anything.<br>Any time.'"),
+ ("'See what worked for others.'","'See what worked<br>for others.'"),("'Get a plan in seconds.'","'Get a plan<br>in seconds.'"),
+ ("'Every minute, mapped.'","'Every minute,<br>mapped.'"),("'K plays the other side.'","'K plays the<br>other side.'"),
+ ("'Did you meet the objective?'","'Did you meet<br>the objective?'"),("'Tips, plus the official SOP.'","'Tips, plus the<br>official SOP.'"),
+ ("'K plays your mentee.'","'K plays<br>your mentee.'"),("'Answer out loud.'","'Answer<br>out loud.'")]:
   if a.startswith("$(") : assert a in s,a
   s=s.replace(a,b)
 css='''/* ── Landscape 16:9 ── */
 html,body{width:1920px;height:1080px}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:translate(938px,-176px) scale(.70)}
-#l1,#l2{top:380px!important}
+#l1,#l2,#chap{top:380px!important}
 #l3{top:360px!important}
 .cap{left:160px;right:auto;width:760px;top:540px;text-align:left;transform:translateY(-50%)}
 .cap .k{font-size:34px;font-weight:560;letter-spacing:-.005em;padding-left:4px}

@@ -162,6 +162,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .kin .r3{margin-top:30px;font-size:36px;font-weight:500;letter-spacing:-.012em;color:#86868B;line-height:1.35;max-width:820px}
 .kin.on .r2>span{transition-delay:.25s}.kin.on .r3>span{transition-delay:.5s}
 .kin.off{opacity:0;transform:translateY(-40px);transition:opacity .45s var(--soft),transform .6s var(--in)}
+/* chapter title cards */
+.chap{top:760px}
+.chap .cn{font-size:150px;font-weight:680;letter-spacing:-.05em}
+.chap .cl{margin-top:10px;font-size:62px;font-weight:600;letter-spacing:-.035em}
+.chap .m:nth-child(2){margin-top:14px}
+.head.reset .m>span{transition:none!important;transform:translateY(112%)!important}
 /* focus pull: one thing to read at a time */
 .cap .k b{color:#F5F5F7;font-weight:620}
 .dim{opacity:.32!important;filter:saturate(.5);transition:opacity .6s var(--soft),filter .6s!important}
@@ -245,7 +251,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 /* ── Landscape 16:9 ── */
 html,body{width:1920px;height:1080px}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:translate(938px,-176px) scale(.70)}
-#l1,#l2{top:380px!important}
+#l1,#l2,#chap{top:380px!important}
 #l3{top:360px!important}
 .cap{left:160px;right:auto;width:760px;top:540px;text-align:left;transform:translateY(-50%)}
 .cap .k{font-size:34px;font-weight:560;letter-spacing:-.005em;padding-left:4px}
@@ -343,8 +349,9 @@ html,body{width:1920px;height:1080px}
   <div class="gen" id="gen">🎩 Open TMD Script Generator</div>
  </div>
 </div>
-</div>
 
+<div class="head chap" id="chap"><span class="m"><span class="cn" id="chn"></span></span><span class="m"><span class="cl grey" id="chl"></span></span></div>
+</div>
 <div class="kin" id="kin"><img src="../../../icons/icon-192.png" alt="K"><div class="r r1"><span>Meet K.</span></div><div class="r r2"><span>Your AI coach.</span></div><div class="r r3"><span>Built on the coaching of Kian How, DTM,<br>who made this app.</span></div></div>
 <div class="head huge" id="l3" style="top:700px"><span class="m"><span>Be the one</span></span><span class="m"><span class="grad">people listen to.</span></span></div>
 <div class="brand" id="brand"><img src="../../../icons/icon-192.png"><b>TM Companion</b><div class="tg">Speak. Lead. Grow.</div><div class="qr"><img src="shots/qr.png" alt="QR code for tmcompanion.netlify.app"></div><div class="url">tmcompanion.netlify.app</div><div class="fr">Free to use.</div></div>
@@ -361,63 +368,78 @@ const mmss=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart
 function turn(a,b,pre){$(a).classList.remove('on','flat');$(a).style.opacity='';$(a).classList.add('gone');(pre||[]).forEach(id=>{const e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});at(400,()=>$(b).classList.add('on'));}
 function focusOn(scene,id){const sc=$(scene);[...sc.children].forEach(e=>{if(e.id===id){e.classList.remove('dim');e.classList.add('fx');}else{e.classList.remove('fx');if(parseFloat(getComputedStyle(e).opacity)>.5)e.classList.add('dim');}});}
 function start(){
- const seg=(t0,list)=>list.forEach(([d,fn])=>at(t0+d,fn));
  const glow=c=>$('glow').style.setProperty('--g',c);
+ const enter=(id,pre)=>{(pre||[]).forEach(x=>{const e=$(x);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';});const sc=$(id);sc.classList.remove('gone','fall');sc.classList.add('on');};
+ const leave=id=>{const sc=$(id);sc.classList.remove('on','flat');sc.style.opacity='';sc.classList.add('fall');$('cap').classList.remove('on');};
+ const chapIn=(n,l)=>{const c=$('chap');c.classList.remove('on','off');c.classList.add('reset');$('chn').textContent=n;$('chl').textContent=l;void c.offsetWidth;c.classList.remove('reset');c.classList.add('on');};
+ let t=3150;
+ const step=(list,dur)=>{const t0=t;list.forEach(([d,fn])=>at(t0+d,fn));t+=dur;};
+ const chapter=(n,l,g)=>step([[0,()=>{$('chap').style.visibility='visible';chapIn(n,l);if(g){on('glow');glow(g);}}],[1000,()=>off('chap')],[1700,()=>{$('chap').style.visibility='hidden';}]],1250);
  // opening
  at(200,()=>on('l1'));at(1300,()=>off('l1'));
  at(1800,()=>on('l2'));at(2850,()=>off('l2'));
- // Mon · Table Topics: record
- seg(3330,[[0,()=>{on('dev');on('glow');caption('Monday · <b>Table Topics</b>','Answer a<br>Table Topic.',true);}],
-  [820,()=>$('tcard').classList.add('show')],
-  [920,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');}],
-  [2020,()=>{$('tcard').classList.add('up');on('ans');}],
-  [2270,()=>{count($('tm'),0,72,1800,mmss);const bars=[...$('wave').children];const wv=setInterval(()=>bars.forEach(b=>b.style.height=(18+Math.random()*82)+'%'),110);
-    type($('typed'),'I ran a half marathon on a dare. At the start line, my legs were shaking…',1300,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});}]]);
- // Mon · feedback
- seg(7650,[[0,()=>{$('tcard').classList.add('away');$('ans').classList.remove('on');$('ans').classList.add('away');caption('Monday · <b>Table Topics</b>','K finds your<br>highlight.');}],
-  [500,()=>{on('hl');glow('#C9A227');}],[1000,()=>on('mk')],[1700,()=>{on('k1');glow('#2FBF71');}],[2100,()=>on('k2')],[2900,()=>focusOn('s1','k2')]]);
- // Mon · the Highlights board
- seg(12150,[[0,()=>{turn('s1','sB',['bhead']);caption('Monday · <b>Highlights</b>','Learn from<br>each other.');glow('#C9A227');}],
-  [500,()=>on('h1')],[900,()=>on('h2')],[1300,()=>on('h3')],[2400,()=>focusOn('sB','h1')]]);
+ // Table Topics
+ chapter('Table Topics','A new topic. Every day.','#8B5CFF');
+ step([[0,()=>{on('dev');caption('Table Topics','Answer<br>out loud.',true);}],
+  [800,()=>$('tcard').classList.add('show')],
+  [900,()=>{$('homeimg').classList.add('dim');$('dev').classList.add('fade');$('tcard').classList.add('lift');}],
+  [2000,()=>{$('tcard').classList.add('up');on('ans');}],
+  [2250,()=>{count($('tm'),0,72,1400,mmss);const bars=[...$('wave').children];const wv=setInterval(()=>bars.forEach(b=>b.style.height=(18+Math.random()*82)+'%'),110);
+    type($('typed'),'I ran a half marathon on a dare. At the start line, my legs were shaking…',1300,()=>{$('typed').classList.add('done');clearInterval(wv);bars.forEach(b=>b.style.height='14%');});}]],4000);
+ step([[0,()=>{$('tcard').classList.add('away');$('ans').classList.remove('on');$('ans').classList.add('away');caption('Table Topics','K finds your<br>highlight.');}],
+  [450,()=>{on('hl');glow('#C9A227');}],[900,()=>on('mk')],[1450,()=>{on('k1');glow('#2FBF71');}],[1800,()=>on('k2')],[2450,()=>focusOn('s1','k2')]],3600);
+ // Highlights
+ step([[0,()=>leave('s1')]],300);
+ chapter('Highlights','Learn from<br>each other.','#C9A227');
+ step([[0,()=>{enter('sB',['bhead']);caption('Highlights','See what worked<br>for others.',true);}],
+  [400,()=>on('h1')],[750,()=>on('h2')],[1100,()=>on('h3')],[2000,()=>focusOn('sB','h1')]],3200);
  // Meet K
- seg(16750,[[0,()=>{$('sB').classList.remove('on');$('sB').classList.add('fall');$('cap').classList.remove('on');glow('#8B5CFF');}],
-  [350,()=>on('kin')],[2500,()=>$('kin').classList.add('off')]]);
- // Tue · Ask K
- seg(19750,[[0,()=>{const e=$('inbar');e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';$('s2').classList.add('on');caption('Tuesday · <b>Ask K</b>','Ask anything.<br>Any time.',true);glow('#A98BFF');}],
-  [450,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',850);}],
-  [1400,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');}],
-  [1800,()=>on('kdots')],[2300,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(220+i*150,()=>s.classList.add('on')));}],
-  [3050,()=>on('chip')]]);
- // Wed · Outline
- seg(24350,[[0,()=>{turn('s2','sO',['ohead']);caption('Wednesday · <b>Outline Builder</b>','Plan your<br>next speech.');glow('#0A84FF');}],
-  [450,()=>{on('orows');[...$('tlb').children].forEach((e,i)=>at(i*330,()=>e.classList.add('on')));[...document.querySelectorAll('.orow')].forEach((e,i)=>at(i*330,()=>e.classList.add('on')));}],
-  [2400,()=>{on('kflag');glow('#FF9F0A');}],[2700,()=>focusOn('sO','kflag')]]);
- // Thu · Real-world
- seg(29150,[[0,()=>{turn('sO','sR',['brief']);caption('Thursday · <b>Real-world</b>','Practice the<br>real thing.');glow('#4FB3AA');}],
-  [600,()=>on('cb')],
-  [1500,()=>{on('yb');type($('ybt'),'I can’t drop the price, but I could start with the menu only.',1100);}],
-  [3100,()=>{on('dec');glow('#2FBF71');}],[3300,()=>focusOn('sR','dec')],
-  [4100,()=>{on('sec');glow('#FF9F0A');}],[4300,()=>focusOn('sR','sec')]]);
- // Fri · Speech Coach
- seg(35150,[[0,()=>{turn('sR','s3',['st1','st2','st3']);caption('Friday · <b>Speech Coach</b>','Rehearse.<br>Get notes.');glow('#7C5CFF');}],
-  [400,()=>{count($('n1'),0,292,1000,mmss);count($('n2'),0,132,1000,v=>String(Math.round(v)));count($('n3'),0,640,1000,v=>'~'+Math.round(v));}],
-  [850,()=>on('obj')],[1300,()=>{on('yes');focusOn('s3','obj');}],[2300,()=>{on('prio');focusOn('s3','prio');}]]);
- // Sat · Roles
- seg(38950,[[0,()=>{turn('s3','s4',['rhead']);caption('Saturday · <b>Meeting Roles</b>','Ready for<br>your role.');glow('#4FB3AA');}],
-  [350,()=>{on('note');at(200,()=>type($('notet'),'You set the energy ceiling. Introduce speakers like you mean it.',650));}],
-  [1400,()=>{on('seg');on('chk');}],[1700,()=>on('c1')],[2000,()=>on('c2')],[2300,()=>on('c3')],
-  [2900,()=>{const sp=$('seg').children;sp[0].classList.remove('sel');sp[1].classList.add('sel');$('chk').classList.remove('on');$('chk').classList.add('away');}],
-  [3150,()=>{on('sop');[...$('sop').querySelectorAll('.it')].forEach((e,i)=>at(i*110,()=>e.classList.add('on')));}],
-  [3700,()=>focusOn('s4','sop')],[4400,()=>{on('gen');glow('#E8603C');}]]);
- // Sun · Mentor practice
- seg(44850,[[0,()=>{turn('s4','sM',['mchip']);caption('Sunday · <b>Mentor practice</b>','Help someone<br>else grow.');glow('#FF6FA8');}],
-  [450,()=>on('mb')],
-  [1250,()=>{on('mrec');count($('mtm'),0,58,1500,mmss);type($('mtyped'),'That sounds hard. What part stuck with you? Let’s pick one small step for this week.',1100,()=>$('mtyped').classList.add('done'));}],
-  [3000,()=>{on('mk1');glow('#2FBF71');}],
-  [3500,()=>on('mk2')],[3900,()=>focusOn('sM','mk1')]]);
+ step([[0,()=>{leave('sB');glow('#8B5CFF');}],[350,()=>on('kin')],[2450,()=>$('kin').classList.add('off')]],2850);
+ // Ask K
+ chapter('Ask K','Ask anything.<br>Any time.','#A98BFF');
+ step([[0,()=>{enter('s2',['inbar']);caption('Ask K','Get a plan<br>in seconds.',true);}],
+  [350,()=>{const q=$('inq');q.classList.remove('ph');type(q,'My Ice Breaker is next week. Where do I start?',800);}],
+  [1200,()=>{$('send').classList.add('hit');at(180,()=>$('send').classList.remove('hit'));$('inq').textContent='Ask K anything…';$('inq').classList.add('ph');on('ub');}],
+  [1550,()=>on('kdots')],[1950,()=>{$('kdots').classList.remove('on');on('kb');[...$('steps').children].forEach((s,i)=>at(200+i*140,()=>s.classList.add('on')));}],
+  [2600,()=>on('chip')]],3500);
+ // Outline Builder
+ step([[0,()=>leave('s2')]],300);
+ chapter('Outline Builder','Plan your<br>next speech.','#0A84FF');
+ step([[0,()=>{enter('sO',['ohead']);caption('Outline Builder','Every minute,<br>mapped.',true);}],
+  [350,()=>{on('orows');[...$('tlb').children].forEach((e,i)=>at(i*280,()=>e.classList.add('on')));[...document.querySelectorAll('.orow')].forEach((e,i)=>at(i*280,()=>e.classList.add('on')));}],
+  [2050,()=>{on('kflag');glow('#FF9F0A');}],[2300,()=>focusOn('sO','kflag')]],3400);
+ // Real-world
+ step([[0,()=>leave('sO')]],300);
+ chapter('Real-world','Practice the<br>real thing.','#4FB3AA');
+ step([[0,()=>{enter('sR',['brief']);caption('Real-world','K plays the<br>other side.',true);}],
+  [450,()=>on('cb')],
+  [1200,()=>{on('yb');type($('ybt'),'I can’t drop the price, but I could start with the menu only.',1000);}],
+  [2500,()=>{on('dec');glow('#2FBF71');}],[2700,()=>focusOn('sR','dec')],
+  [3400,()=>{on('sec');glow('#FF9F0A');}],[3600,()=>focusOn('sR','sec')]],4700);
+ // Speech Coach
+ step([[0,()=>leave('sR')]],300);
+ chapter('Speech Coach','Rehearse.<br>Get notes.','#7C5CFF');
+ step([[0,()=>{enter('s3',['st1','st2','st3']);caption('Speech Coach','Did you meet<br>the objective?',true);}],
+  [300,()=>{count($('n1'),0,292,1000,mmss);count($('n2'),0,132,1000,v=>String(Math.round(v)));count($('n3'),0,640,1000,v=>'~'+Math.round(v));}],
+  [700,()=>on('obj')],[1100,()=>{on('yes');focusOn('s3','obj');}],[2000,()=>{on('prio');focusOn('s3','prio');}]],3200);
+ // Meeting Roles
+ step([[0,()=>leave('s3')]],300);
+ chapter('Meeting Roles','Ready for any role.','#4FB3AA');
+ step([[0,()=>{enter('s4',['rhead']);caption('Meeting Roles','Tips, plus the<br>official SOP.',true);}],
+  [300,()=>{on('note');at(150,()=>type($('notet'),'You set the energy ceiling. Introduce speakers like you mean it.',650));}],
+  [1200,()=>{on('seg');on('chk');}],[1450,()=>on('c1')],[1700,()=>on('c2')],[1950,()=>on('c3')],
+  [2400,()=>{const sp=$('seg').children;sp[0].classList.remove('sel');sp[1].classList.add('sel');$('chk').classList.remove('on');$('chk').classList.add('away');}],
+  [2600,()=>{on('sop');[...$('sop').querySelectorAll('.it')].forEach((e,i)=>at(i*100,()=>e.classList.add('on')));}],
+  [3100,()=>focusOn('s4','sop')],[3600,()=>{on('gen');glow('#E8603C');}]],4200);
+ // Mentor practice
+ step([[0,()=>leave('s4')]],300);
+ chapter('Mentor practice','Help someone<br>else grow.','#FF6FA8');
+ step([[0,()=>{enter('sM',['mchip']);caption('Mentor practice','K plays<br>your mentee.',true);}],
+  [400,()=>on('mb')],
+  [1100,()=>{on('mrec');count($('mtm'),0,58,1100,mmss);type($('mtyped'),'That sounds hard. What part stuck with you? Let’s pick one small step for this week.',1100,()=>$('mtyped').classList.add('done'));}],
+  [2500,()=>{on('mk1');glow('#2FBF71');}],[2900,()=>on('mk2')],[3200,()=>focusOn('sM','mk1')]],4100);
  // payoff + end card
- seg(49850,[[0,()=>{$('sM').classList.remove('on');$('sM').classList.add('fall');$('cap').classList.remove('on');$('glow').classList.remove('on');}],
-  [700,()=>on('l3')],[4700,()=>off('l3')],[5250,()=>on('brand')],[5550,()=>on('dis')]]);
+ step([[0,()=>{leave('sM');$('glow').classList.remove('on');}],[600,()=>on('l3')],[3800,()=>off('l3')],[4300,()=>on('brand')],[4600,()=>on('dis')]],0);
 }
 window.start=start;
 </script></body></html>
