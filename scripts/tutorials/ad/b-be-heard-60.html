@@ -8,7 +8,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .head{position:absolute;left:0;right:0;text-align:center;font-weight:640;line-height:1.06;z-index:20}
 .big{font-size:112px;letter-spacing:-.042em}
 .huge{font-size:134px;letter-spacing:-.046em;font-weight:660}
-.m{display:block;overflow:hidden;padding:0 0 .08em}
+.m{display:block;overflow:hidden;padding:0 0 .22em;margin-bottom:-.14em}
 .m>span{display:inline-block;transform:translateY(112%);transition:transform 1.05s var(--io)}
 .head.on .m>span{transform:none}
 .head.off .m>span{transform:translateY(-112%);transition:transform .42s var(--in)}
@@ -154,7 +154,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#F5F5
 .kin{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:18;pointer-events:none}
 .kin img{width:240px;height:240px;border-radius:50%;opacity:0;transform:scale(.8);transition:opacity .6s var(--soft),transform 1s var(--io)}
 .kin.on img{opacity:1;transform:none;animation:bloom 2.2s var(--soft) forwards}
-.kin .r{overflow:hidden}
+.kin .r{overflow:hidden;padding-bottom:.22em;margin-bottom:-.14em}
 .kin .r>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--io)}
 .kin.on .r>span{transform:none}
 .kin .r1{margin-top:56px;font-size:124px;font-weight:660;letter-spacing:-.046em;line-height:1.06}
