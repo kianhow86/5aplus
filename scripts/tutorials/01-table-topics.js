@@ -17,8 +17,9 @@ const rect=async(sel,scroll)=>{if(scroll)await f.evaluate(([s,sc])=>{const e=doc
 const focus=async(sel,k,t,sub,o,scroll)=>{await p.evaluate(()=>hideSpot());await W(240);if(scroll){await p.evaluate(()=>pullBack());await W(420);}const r=await rect(sel,scroll);if(scroll)await W(150);if(!r)throw new Error('no '+sel);const ok=await p.evaluate(([s,k,t,sub,o])=>focusEl(s,k,t,sub,o),[sel,k,t,sub||'',o||{}]);if(!ok)throw new Error('focus failed '+sel);};
 const unf=()=>p.evaluate(()=>unfocus());
 const tap=async sel=>{await p.evaluate(()=>hideSpot());await W(220);const r=await rect(sel);await p.evaluate(([x,y])=>tap(x,y),[r.x+r.w/2,r.y+r.h/2]);await W(320);await f.evaluate(s=>document.querySelector(s).click(),sel);};
-await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;S.aiConfig={enabled:true};save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttStreak=()=>4;
- callCoach=async()=>{await new Promise(r=>setTimeout(r,1300));return `✅ WHAT WORKED: You put us right there: "the smell of rain on my grandmother's balcony".
+await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;S.aiConfig={enabled:true};save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttDaily=()=>'What small moment from your childhood do you still remember?';_ttStreak=()=>4;
+ callCoach=async()=>{await new Promise(r=>setTimeout(r,1300));return `K OPENS: Paper boats with your grandmother, what a moment to pick. You’re very close with this one.
+✅ WHAT WORKED: You put us right there: "the smell of rain on my grandmother's balcony".
 🏗 STRUCTURE: Close to One story, one point. Moment: "my grandmother's balcony" · What happened: "she taught me to fold paper boats" · Point: missing.
 🎯 MAIN POINT: Your point came through at the end: "small moments stay with you". Say it out loud next time.
 💡 ONE THING: End with one clear line: "That's when I learned small moments last longest."
@@ -38,17 +39,17 @@ await cap('Then','Speak for<br>1–2 minutes');await W(1300);
 await f.evaluate(()=>{TTP.transcript='word '.repeat(150);TTP.totalWords=150;TTP.elapsed=84;TTP.phase='done';render();window.scrollTo(0,0);ttpAnalyze().then(()=>render());});
 await cap('Instantly','K coaches you');await W(1700);
 await f.evaluate(()=>tblLoad(true).then(()=>render()));await W(500);
+await focus('.kc-row:first-of-type .kc-b, .kc-day + .kc-row .kc-b','Your mentor','K replies like a mentor','Encouragement first, then the coaching.',{max:1.6},'center');await W(2300);
 await focus('.kc-hl','Your highlight','K names your strength','The first thing you read is what went well.',{max:1.6},'center');await W(2050);
 await focus('.kc-share','Share it','Share your highlight','With everyone who answered the same topic.',{max:1.8},'center');await W(2050);
 await tap('[data-kc="share"]');await p.evaluate(()=>unfocus());await W(900);
-await focus('#tb-prev','Private','Only this card is shared','Never your recording. Post with your name, or as Anonymous.',{max:1.4});await W(2450);
+await focus('#tb-prev','Private','Only this card is shared','Never your recording. Post with your name, or as Anonymous.',{max:1.4});await W(2200);
 await p.evaluate(()=>hideSpot());await W(250);await f.evaluate(()=>document.querySelectorAll('.tb-ov').forEach(e=>e.remove()));await W(500);
 await focus('.kc-b:has(.kc-shape)','Your structure','See how you built it','! marks the piece to add next time.',{max:1.5},'center');await W(2450);
 await tap('.kc-lnk');await p.evaluate(()=>unfocus());await W(900);
-await focus('.tsh-parts','Answer shapes','Learn the shape','Each part explained, with a 30-second example.',{max:1.5},'center');await W(1950);
+await focus('.tsh-parts','Answer shapes','Learn the shape','Each part explained, with a 30-second example.',{max:1.5},'center');await W(1500);
 await tap('.tsh-x');await p.evaluate(()=>unfocus());await W(500);
 await focus('.kc-b:has(.kc-say)','Next time','A line to try','Hear what a stronger ending sounds like.',{max:1.7},'center');await W(2050);
-await focus('.kc-ask','Questions?','Ask K about your answer','Or tap a reply: Try it again, Why that line?',{max:1.6},'center');await W(1950);
 await tap('[data-kc="table"]');await p.evaluate(()=>unfocus());await W(900);
 await focus('.tb-card','Highlights','Learn from each other','See what worked for others.',{max:1.5});await W(2050);
 await focus('.tb-card .tb-try','Borrow it','Try it tomorrow','K will look for that strength in your next answer.',{max:1.9});await W(2250);

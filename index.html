@@ -4178,20 +4178,23 @@ html[data-theme="dark"] .t1 .c-coach{--c:#C4AEFF} html[data-theme="dark"] .t1 .c
 .kc-chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0 38px}
 .kc-chip{font:inherit;font-size:13px;font-weight:650;padding:9px 13px;border-radius:99px;border:1px solid #3A3150;background:transparent;color:#D6C9FF;cursor:pointer}
 .kc-chip.p{background:#8B5CFF;border-color:#8B5CFF;color:#fff}
-.kc-ask{display:flex;align-items:center;gap:8px;margin:14px 0 4px;height:48px;padding:0 6px 0 16px;border-radius:24px;background:#17171D;border:1px solid #2A2A32}
-.kc-ask input{flex:1;min-width:0;background:none;border:0;outline:0;color:#F2F2F4;font:inherit;font-size:14.5px}
-.kc-ask input::placeholder{color:#6E6E76}
-.kc-ask button{width:36px;height:36px;border-radius:50%;border:0;background:#8B5CFF;color:#fff;font-size:16px;cursor:pointer;flex:none}
-html[data-theme="light"] .kc-b{background:#F1F1F5;color:#2A2A30;border-color:rgba(0,0,0,.05)}
-html[data-theme="light"] .kc-b b{color:#111}
-html[data-theme="light"] .kc-hl{background:linear-gradient(165deg,#FFF3C4 0%,#FBF6E6 75%);border-color:rgba(200,150,0,.3)}
-html[data-theme="light"] .kc-k{color:#9A6B00}
-html[data-theme="light"] .kc-q{color:#111;border-left-color:#E0A800}
-html[data-theme="light"] .kc-share{background:rgba(0,0,0,.05)}html[data-theme="light"] .kc-share .tx{color:#5A4A1A}html[data-theme="light"] .kc-share .tx b{color:#9A6B00}
-html[data-theme="light"] .kc-sg{background:#E8F5EC;border-color:#B9DEC6}html[data-theme="light"] .kc-sg span{color:#2A2A30}html[data-theme="light"] .kc-sg b{color:#1F7A44}
-html[data-theme="light"] .kc-say{background:#ECE6FF;color:#24164A}
-html[data-theme="light"] .kc-ask{background:#F1F1F5;border-color:#E0E0E6}html[data-theme="light"] .kc-ask input{color:#111}
-html[data-theme="light"] .kc-chip{color:#5B3FD0;border-color:#CFC4F5}html[data-theme="light"] .kc-chip.p{color:#fff}
+html[data-theme="light"] [data-lt-keep] .kc-b{background:#F1F1F5;color:#2A2A30;border-color:rgba(0,0,0,.05)}
+html[data-theme="light"] [data-lt-keep] .kc-b b{color:#111}
+html[data-theme="light"] [data-lt-keep] .kc-hl{background:linear-gradient(165deg,#FFF3C4 0%,#FBF6E6 75%);border-color:rgba(200,150,0,.3)}
+html[data-theme="light"] [data-lt-keep] .kc-k{color:#9A6B00}
+html[data-theme="light"] [data-lt-keep] .kc-q{color:#111;border-left-color:#E0A800}
+html[data-theme="light"] [data-lt-keep] .kc-share{background:rgba(0,0,0,.05)}html[data-theme="light"] [data-lt-keep] .kc-share .tx{color:#5A4A1A}html[data-theme="light"] [data-lt-keep] .kc-share .tx b{color:#9A6B00}
+html[data-theme="light"] [data-lt-keep] .kc-sg{background:#E8F5EC;border-color:#B9DEC6}html[data-theme="light"] [data-lt-keep] .kc-sg span{color:#2A2A30}html[data-theme="light"] [data-lt-keep] .kc-sg b{color:#1F7A44}
+html[data-theme="light"] [data-lt-keep] .kc-k.g{color:#1F7A44}
+html[data-theme="light"] [data-lt-keep] .kc-b:not(.kc-hl){background:#fff;border-color:rgba(20,26,33,.09)}
+html[data-theme="light"] [data-lt-keep] .kc-sg .ck{background:#2E8B57;color:#fff}
+html[data-theme="light"] [data-lt-keep] .kc-sg.miss{background:#FFF9EC;border-color:#D9962B}html[data-theme="light"] [data-lt-keep] .kc-sg.miss b{color:#8A5A00}html[data-theme="light"] [data-lt-keep] .kc-sg.miss .ck{background:#F6DFB2;color:#8A5A00}
+html[data-theme="light"] [data-lt-keep] .kc-lnk{color:#5B3FD0}
+html[data-theme="light"] [data-lt-keep] .kc-sbtn{background:#FFD60A;color:#1a1500}
+html[data-theme="light"] [data-lt-keep] .kc-reac span{background:#FBE9A8;color:#6E4D00}
+html[data-theme="light"] [data-lt-keep] .kc-avs i{border-color:#F3ECD2;color:#141414}
+html[data-theme="light"] [data-lt-keep] .kc-say{background:#ECE6FF;color:#24164A}
+html[data-theme="light"] [data-lt-keep] .kc-chip{color:#5B3FD0;border-color:#CFC4F5}html[data-theme="light"] [data-lt-keep] .kc-chip.p{color:#fff}
 
 .tb-tag{flex:none;white-space:nowrap;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(235,203,107,.28);color:#8A5A10}
 html[data-theme="dark"] .tb-tag{color:#F2D37A}
@@ -7638,8 +7641,7 @@ async function _akAsk(text){
   const ctx=[
     'Today’s Table Topic: “'+_ttDaily()+'”'+(_ttDailyDone()?' (already answered today)':''),
     S.path&&PA[S.path]?'Their Pathways path: '+PA[S.path].n+'. '+_akPathGo().sub+'.':'They have not chosen a Pathways path yet.',
-    up?'Coming up: they are '+AK_ROLE[up.role]+' on '+up.date+'.':'',
-    V._akCtx&&Date.now()-V._akCtx.at<30*60000?'They are asking about the Table Topics answer they just gave. Topic: “'+V._akCtx.q+'”.\nWhat they said (transcript): '+V._akCtx.tr+'\nYour notes on it: '+V._akCtx.notes:''
+    up?'Coming up: they are '+AK_ROLE[up.role]+' on '+up.date+'.':''
   ].filter(Boolean).join('\n');
   const dests=[
     'tt-daily (answer today’s Table Topic)','tt (Table Topics practice, any topic)',
@@ -12382,6 +12384,26 @@ function _ttpRenderDone(app){
 
 
 // ── Table Topics feedback as K's messages (F+) ──
+// K opens like a mentor would, in the same reply as the notes (no extra AI call)
+const TT_HELLO_PROMPT=`
+
+One more line for the app: BEFORE the four sections, start your reply with ONE line in exactly this form:
+K OPENS: <what you would say first, as a mentor texting them right after they spoke>
+- One or two short sentences, 25 words at most, spoken to "you". Encouraging and calm, like a person, not a report.
+- It must fit THIS answer. Name the actual subject they talked about, so the line would make no sense on anyone else's answer. Never use a stock opener such as "Thanks for sharing", "Great job" or "I enjoyed that".
+- Match the praise to the quality. Strong answer: say warmly that it worked. Mixed answer: say what you liked hearing about, and that it is close. Weak, off topic or rambling answer: no praise for quality at all; be kind about the attempt and say you will work on it together.
+- Very little to go on (under about 60 words): say plainly and lightly that it was short, that this is fine, and that you would like to hear more. Never call it a speech, and never "wonderful", "great" or "amazing".
+- No advice, no quote, no mention of structure. Do not repeat what you will say in WHAT WORKED. Never invent facts or feelings about them.`;
+function _ttParseHello(text){
+  if(typeof text!=='string')return {text,hello:''};
+  let hello='';
+  const keep=text.split('\n').filter(l=>{
+    const m=l.match(/^[\s*#_>]*K\s*OPENS[\s*_]*[:：]\s*(.*)$/i);if(!m)return true;
+    if(!hello)hello=m[1].replace(/\*+/g,'').replace(/^["“”\s]+|["“”\s]+$/g,'').slice(0,240);
+    return false;
+  });
+  return {text:keep.join('\n').trim(),hello};
+}
 function _ttChatMode(){return TTP.track!=='real'&&!_mpSample()&&!_mpScen();}
 function _kcBuckets(raw){
   const stripMd=s=>s.replace(/^\s*#+\s*/,"").replace(/\*+/g,"").replace(/(^|[：:]\s*)>\s*/g,"$1").replace(/__/g,"").replace(/^_+|_+$/g,"").trim();
@@ -12399,9 +12421,9 @@ function _kcBuckets(raw){
 function _kcNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
 function _ttpChatHtml(text){
   const b=_kcBuckets(text);
-  if(Object.keys(b).length<2&&!b.worked)return '<div class="kc"><div class="kc-row"><img class="kc-av" src="icons/icon-192.png" alt=""><div class="kc-b">'+escHtml(String(text).trim())+'</div></div></div>';
+  if(Object.keys(b).length<2&&!b.worked)return '<div class="kc" data-lt-keep><div class="kc-row"><img class="kc-av" src="icons/icon-192.png" alt=""><div class="kc-b">'+escHtml(String(text).trim())+'</div></div></div>';
   const AV='<img class="kc-av" src="icons/icon-192.png" alt="K">',SP='<span class="kc-sp"></span>';
-  const msgs=[];
+  const msgs=['<div class="kc-b">'+escHtml(TTP.hello||'I’ve listened to your answer. Here’s what I noticed.')+'</div>'];
   // 1 · what worked, as your highlight
   const td=_ttIsDaily()?_tblToday():null,sp=td&&td.spot;
   if(b.worked||sp){
@@ -12448,17 +12470,11 @@ function _ttpChatHtml(text){
     msgs.push(h+'</div>');
   }
   const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  let h='<div class="kc"><div class="kc-day">K · just now</div>';
+  let h='<div class="kc" data-lt-keep><div class="kc-day">K · just now</div>';
   msgs.forEach((m,i)=>{h+='<div class="kc-row">'+(i===msgs.length-1?AV:SP)+m+'</div>';});
   h+='<div class="kc-time">K · '+now+'</div>';
-  h+='<div class="kc-chips"><button type="button" class="kc-chip p" data-kc="again">↻ Try it again</button>'+(td?'<button type="button" class="kc-chip" data-kc="table">See today’s highlights</button>':'')+(b.action?'<button type="button" class="kc-chip" data-kc="why">Why that line?</button>':'')+'</div>';
-  h+='<form class="kc-ask" data-kc-form="1"><input name="q" maxlength="300" placeholder="Ask K about this answer…" autocomplete="off"><button type="submit" aria-label="Ask K">↑</button></form>';
+  h+='<div class="kc-chips"><button type="button" class="kc-chip p" data-kc="again">↻ Try it again</button>'+(td?'<button type="button" class="kc-chip" data-kc="table">See today’s highlights</button>':'')+'</div>';
   return h+'</div>';
-}
-function _kcAsk(q){
-  q=String(q||'').trim();if(!q)return;
-  V._akCtx={q:TTP.question,notes:String(TTP.aiResult||'').replace(/<[^>]+>/g,'').slice(0,1200),tr:String(TTP.transcript||'').slice(0,1500),at:Date.now()};
-  _akSend(q);window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
   const b=e.target&&e.target.closest&&e.target.closest('[data-kc]');if(!b)return;
@@ -12466,11 +12482,6 @@ document.addEventListener('click',e=>{
   if(a==='again'){_rwResetConvo();TTP.phase="question";TTP.elapsed=0;TTP.transcript="";TTP.totalWords=0;TTP.aiResult=null;render();window.scrollTo(0,0);}
   else if(a==='table'){V._tblFrom=V.view;V.view='table';render();window.scrollTo(0,0);}
   else if(a==='share'){tblShareSheet();}
-  else if(a==='why'){_kcAsk('Why did you suggest that line for next time?');}
-});
-document.addEventListener('submit',e=>{
-  const f=e.target&&e.target.closest&&e.target.closest('[data-kc-form]');if(!f)return;
-  e.preventDefault();_kcAsk(f.querySelector('input').value);
 });
 function _ttpRenderAnalysis(text){
   const e=TTP._nbId&&S.nb&&S.nb.entries.find(x=>x.id===TTP._nbId);
@@ -12527,7 +12538,7 @@ function _rwDecisionCard(){
   return '<div class="rw-dec rw-dec-'+d.decision+'"><div class="rw-dec-k">THE CLIENT’S DECISION</div><div class="rw-dec-h"><span>'+l[0]+'</span>'+escHtml(l[1])+'</div>'+(d.say?'<div class="rw-dec-say">“'+escHtml(d.say.replace(/^["“]|["”]$/g,''))+'”</div>':'')+(d.secret?'<div class="rw-dec-sec"><b>What they didn’t tell you</b>'+escHtml(d.secret)+'</div>':'')+'</div>';
 }
 async function ttpAnalyze(){
-  TTP.aiLoading=true;TTP._nbId=null;TTP.shape=null;
+  TTP.aiLoading=true;TTP._nbId=null;TTP.shape=null;TTP.hello='';
   const el=document.getElementById("ttp-analysis");
   if(el)el.innerHTML=kWritingHtml('K is taking notes','Reading what you said, line by line…');
 
@@ -12680,7 +12691,9 @@ In DID IT WORK, say plainly whether they caught the main issue. If they missed i
     msgF+=nbContext(_es?'eval':_mt?'mentor':_rw?'real':'tt');
     const _daily=_ttIsDaily();
     if(_daily)sysF=sysF.includes('Under 180 words. Firm and warm.')?sysF.replace('Under 180 words. Firm and warm.',TBL_SPOT_PROMPT.trim()+'\n\nUnder 180 words for the four sections, plus the SPOTLIGHT line. Firm and warm.'):sysF+TBL_SPOT_PROMPT;
-    let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:_daily?470:_es?520:_cv?480:400,featureId:'tt-eval',noLang:_daily,grace:!!_rw});
+    const _hi=_ttChatMode();if(_hi)sysF+=TT_HELLO_PROMPT;
+    let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:(_daily?470:_es?520:_cv?480:400)+(_hi?60:0),featureId:'tt-eval',noLang:_daily,grace:!!_rw});
+    if(_hi){const o=_ttParseHello(text);text=o.text;TTP.hello=o.hello;}
     if(_daily){const sp=_tblParseSpot(text);text=sp.text;_tblSetToday(TTP.question,sp.spot);}
     if(TTP.shapeTryQ==='*')TTP.shapeTryQ=TTP.question;
     {const sh=_ttParseShape(text);text=sh.text;if(!_rw&&!_mt&&!_es)TTP.shape=sh.shape;}

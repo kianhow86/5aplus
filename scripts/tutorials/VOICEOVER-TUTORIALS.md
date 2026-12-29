@@ -13,13 +13,13 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Same topic for everyone | A daily challenge. Everyone gets the same topic. |
 | Speak for 1–2 minutes | Speak for a minute. |
 | K coaches you | K coaches you, instantly. |
+| K replies like a mentor | It feels like a chat with your mentor. |
 | K names your strength | First, your highlight: what you did well. |
 | Share your highlight | Share it with everyone who answered. |
 | Only this card is shared | Only your highlight card is shared. Never your recording. |
 | See how you built it | See the shape of your answer, and the piece that was missing. |
 | Learn the shape | Tap to learn the shape, with an example. |
 | A line to try | Then a line to try next time. |
-| Ask K about your answer | Got a question? Ask K about your answer. |
 | Learn from each other | See what worked for others. |
 | Try it tomorrow | Like one? Try that strength tomorrow. |
 | Practise any topic | Or practise any topic, any time. |
