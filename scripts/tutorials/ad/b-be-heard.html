@@ -127,7 +127,7 @@ function cover(mode){
  const d=$('dev');d.classList.add('on');d.style.top='760px';
  const g=$('glow');g.classList.add('on');g.style.top='1500px';if(mode==='Light')g.style.opacity='.25';
  $('imhome').classList.add('on');
- const fade=document.createElement('div');fade.style.cssText='position:absolute;left:0;right:0;bottom:0;height:440px;z-index:7;background:linear-gradient(180deg,rgba(0,0,0,0),'+(mode==='Light'?'#F5F5F7':'#000')+' 72%)';document.body.appendChild(fade);
+ const fade=document.createElement('div');fade.style.cssText='position:absolute;left:0;right:0;bottom:0;height:620px;z-index:7;background:linear-gradient(180deg,rgba(0,0,0,0),'+(mode==='Light'?'#F5F5F7':'#000')+' 55%)';document.body.appendChild(fade);
  const lg=document.createElement('div');lg.style.cssText='position:absolute;left:0;right:0;bottom:150px;z-index:8;display:flex;justify-content:center;align-items:center;gap:18px;font-size:40px;font-weight:620;letter-spacing:-.025em';lg.innerHTML='<img src="../../../icons/icon-192.png" style="width:64px;height:64px;border-radius:50%">TM Companion';document.body.appendChild(lg);
  on('dis');
 }
