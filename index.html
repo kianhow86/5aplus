@@ -12416,8 +12416,9 @@ function _kcBuckets(raw){
     if(done)return;
     if(/^[\s\-–—*_=]+$/.test(line)){if(cur==='action'&&b.action)done=true;return;} // divider; nothing after the last section belongs in the notes
     const bullet=/^\s*[-•*]\s+/.test(line);
-    if(bullet&&cur==='struct'&&mapped)return; // the checklist already shows these
-    const t=stripMd(line.trim().replace(/^[-•*]\s+/,''));if(!t)return;
+    let t=stripMd(line.trim().replace(/^[-•*]\s+/,''));if(!t)return;
+    if(cur==='struct'&&mapped&&(bullet||/^[A-Za-z ,()]{2,28}:\s*(["“(]|missing)/i.test(t)))return; // the checklist already shows these
+    if(!/[.!?:;,…"”)]$/.test(t))t+='.';
     const sec=COACH_SECTIONS.find(x=>x.emojis.test(t)||x.keywords.test(t));
     if(sec){cur=sec.key;const i=t.indexOf(':');const a=i>=0?t.slice(i+1).trim():'';b[cur]=(b[cur]||'')+(a?a+' ':'');return;}
     if(cur)b[cur]=(b[cur]||'')+t+' ';else rest.push(t);
