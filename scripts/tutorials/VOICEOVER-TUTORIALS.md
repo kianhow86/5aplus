@@ -91,4 +91,4 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Set up your home | Set up your home. |
 | Just your tools | Now it's just your tools. |
 | Follows your picks too | Ask K follows your picks, so its answers fit you. |
-| End card | Set it up once. |
+| End card | Change it any time, with Edit. |
