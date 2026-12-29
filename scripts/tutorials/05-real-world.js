@@ -53,7 +53,7 @@ await focus('.dec-h','How it ended','The client decides','Deal, think it over, o
 await focus('.dec-sec','The reveal','What they didn’t tell you','',{max:1.6},'center');await W(2000);
 await focus('.bd','K’s notes','A better line to try','From your own words.',{max:1.4},'center');await W(2100);
 await p.evaluate(()=>hideSpot());await W(250);
-await p.evaluate(()=>endcard());await W(2500);
+await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();

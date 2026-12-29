@@ -1,6 +1,7 @@
 # Tutorial voiceovers
 
-One line per on-screen step, said as its caption appears. Each step is on screen
+One line per on-screen step, said as its caption appears. A "+N" row is an extra
+line said N seconds after the line before it. Each step is on screen
 for about two seconds, so each line is short (about 4 to 8 words).
 Voice: the same warm, conversational voice as the ad, speed 1.0.
 
@@ -17,7 +18,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | See how you built it | See the shape of your answer. |
 | Spot the missing piece | And spot the piece that was missing. |
 | Learn from each other | See what worked for others. |
-| End card | TM Companion. |
+| End card | A little practice, every day. |
 
 ## 02 · Ask K, any time
 
@@ -32,7 +33,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Tell K what's coming up | Got a role this week? Just say so. |
 | Step by step | K opens the guide for your role. |
 | Just what you need | Just what you need. |
-| End card | TM Companion. |
+| End card | Whatever's next, just ask K. |
 
 ## 03 · Your speech, planned and coached
 
@@ -40,14 +41,17 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 |---|---|
 | Cover | Your speech, planned and coached. |
 | Plan it first | Before you speak, plan it. |
+| +3.0 | Pick your project, and your one message. |
+| +3.6 | K suggests a structure that fits. |
 | See where your minutes go | Every part is timed. |
+| +2.4 | Fill in one line for each part. |
 | Opening, examples, close | K checks your plan before you rehearse. |
 | Rehearse it out loud | Rehearse it. |
 | K coaches you | And K coaches you. |
 | Did you meet it? | Did you meet your project's objective? |
 | What you kept, what you skipped | What you kept from your plan, and what you skipped. |
 | One priority | One priority. |
-| End card | TM Companion. |
+| End card | Your next speech, ready. |
 
 ## 04 · Every role, made easy
 
@@ -58,7 +62,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | What matters most | K's note tells you what matters most. |
 | Just what you need | Then the steps, in plain words. |
 | Lights, ready to run | Timing? The lights are ready to run. |
-| End card | TM Companion. |
+| End card | Walk in ready. |
 
 ## 05 · Interview next week? Practice here.
 
@@ -73,7 +77,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | The client decides | At the end, they decide. |
 | What they didn't tell you | And you see what they didn't tell you. |
 | A better line to try | A better line to try. |
-| End card | TM Companion. |
+| End card | Ready for the real thing. |
 
 ## 06 · Your app, your way
 
@@ -86,4 +90,4 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Set up your home | Set up your home. |
 | Just your tools | Now it's just your tools. |
 | Follows your picks too | Ask K, too. |
-| End card | TM Companion. |
+| End card | Set it up once. |

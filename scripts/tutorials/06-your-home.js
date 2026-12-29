@@ -38,7 +38,7 @@ await W(300);
 await focus('#mytools','Your home','Just your tools','Grouped by what you do.',{max:1.6});await W(2000);
 await focus('.ak-box','Ask K','Follows your picks too','Change it any time with Edit.',{max:1.8});await W(1900);
 await p.evaluate(()=>hideSpot());await W(250);
-await p.evaluate(()=>endcard());await W(2500);
+await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();

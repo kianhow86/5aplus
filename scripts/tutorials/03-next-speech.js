@@ -55,7 +55,7 @@ await tagText('.cn-card','AGAINST YOUR OUTLINE','vso');
 await focus('#vso','Against your plan','What you kept, what you skipped',null,{max:1.6},'center');await W(1800);
 await focus('.cn-prio','Next rehearsal','One priority','Go again with this focus.',{max:1.6},'center');await W(1900);
 await p.evaluate(()=>hideSpot());await W(250);
-await p.evaluate(()=>endcard());await W(2500);
+await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();

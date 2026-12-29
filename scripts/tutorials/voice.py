@@ -8,7 +8,7 @@ Run from the repo root, after recording a tutorial (which writes out/<name>-mark
     python3 scripts/tutorials/voice.py --voice-id IKne3meq5aSn9XLyUdCD   # Charlie
 
 Reads the lines from VOICEOVER-TUTORIALS.md (the cover line, one line per caption,
-the end-card line), generates each with ElevenLabs text to speech, places it when its
+the end-card line, plus optional "+N" rows said N seconds after the line before), generates each with ElevenLabs text to speech, places it when its
 caption appears, speeds it up a little (at most 12%) if it would run into the next
 caption, and writes out/<name>-vo.mp4 (the video unchanged, plus the voice).
 
@@ -30,6 +30,7 @@ MODEL = "eleven_v4"
 SETTINGS = dict(stability=0.5, similarity_boost=0.75)
 MAX_SPEEDUP = 1.12
 GAP = 0.12  # seconds of air before the next line
+END_DELAY = 0.45  # the closing line waits a beat after the end card appears
 
 
 def parse_script():
@@ -42,7 +43,7 @@ def parse_script():
         if cur and row.startswith("|") and not row.startswith("|---") and "On screen" not in row:
             cells = [c.strip() for c in row.strip().strip("|").split("|")]
             if len(cells) >= 2 and cells[1]:
-                lines[cur].append(cells[1])
+                lines[cur].append((cells[0], cells[1]))
     return lines
 
 
@@ -84,10 +85,18 @@ def build(client, num, lines, voice_id):
     marks = json.load(open(os.path.join(OUT, name + "-marks.json")))
     caps = [m["t"] for m in marks if m["k"] in ("cap", "focus")]
     end = [m["t"] for m in marks if m["k"] == "end"]
-    starts = [0.35] + caps + end
-    if len(starts) != len(lines):
-        sys.exit(f"{name}: {len(lines)} script lines but {len(starts)} moments in the video "
+    anchors = [0.35] + caps + [t + END_DELAY for t in end]
+    main = [l for l in lines if not l[0].startswith("+")]
+    if len(anchors) != len(main):
+        sys.exit(f"{name}: {len(main)} script lines but {len(anchors)} moments in the video "
                  f"({len(caps)} captions). Check the table in VOICEOVER-TUTORIALS.md.")
+    starts, k = [], 0
+    for cue, _ in lines:   # "+N" rows: N seconds after the line before
+        if cue.startswith("+"):
+            starts.append(starts[-1] + float(cue[1:].rstrip("s")))
+        else:
+            starts.append(anchors[k]); k += 1
+    lines = [text for _, text in lines]
     total = duration(video)
     clips, report = [], []
     for i, (text, t0) in enumerate(zip(lines, starts)):

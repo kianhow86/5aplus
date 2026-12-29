@@ -37,7 +37,7 @@ await focus('#timer-screen','Timer','Lights, ready to run','Show it to the speak
 await f.evaluate(()=>document.querySelector('[data-action="toggle-timer"]').click());await W(700);
 await jump(240);await W(1100);await jump(300);await W(1100);await jump(360);await W(1500);
 await p.evaluate(()=>hideSpot());await W(250);
-await p.evaluate(()=>endcard());await W(2500);
+await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();

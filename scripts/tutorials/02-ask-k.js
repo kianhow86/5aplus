@@ -39,7 +39,7 @@ await focus('#lk .ak-card','Your role','Step by step','K opens the guide for you
 await tap('#lk .ak-card');await p.evaluate(()=>unfocus());await W(800);
 await focus('.role-content','Timer guide','Just what you need','In plain words, with a live timer ready.',{max:1.3});await W(2300);
 await p.evaluate(()=>hideSpot());await W(250);
-await p.evaluate(()=>endcard());await W(2500);
+await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();

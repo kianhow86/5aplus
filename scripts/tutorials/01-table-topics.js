@@ -29,7 +29,7 @@ await f.evaluate(()=>{_tblFetch=async(m,qs,body)=>{if(m==='GET')return {status:2
  {id:'c1',name:'Mei',tag:'Vivid opening',quote:'It was 2 a.m. in a hostel in Hanoi when I finally understood',why:'Dropped us into one moment before saying anything else.',claps:7},
  {id:'c2',name:'Arjun',tag:'Strong close',quote:'So now I save first and spend second. Thanks, Grandma.',why:'Ended on one short line everyone will remember.',claps:5},
  {id:'c3',name:'Sofia',tag:'Humour',quote:'My mum said never cut your own fringe. I have photos.',why:'One light moment that made the point land.',claps:4}]}};return {status:200,j:{}};};});
-await p.evaluate(()=>setCover('TUTORIAL 01','Table<br>Topics®,<br><i>every day.</i>','Practice in 2 minutes. Get coached in seconds.','assets/cover-home.png'));await W(400);
+await p.evaluate(()=>setCover('TUTORIAL 01','Table<br>Topics<sup style="font-size:.26em;font-weight:600;vertical-align:2em;margin-left:.04em">®</sup>,<br><i>every day.</i>','Practice in 2 minutes. Get coached in seconds.','assets/cover-home.png'));await W(400);
 await W(300);const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2200);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-s-topic','Every day','A new topic','Answer it out loud, whenever you have 2 minutes.');await W(1900);
@@ -47,7 +47,7 @@ await f.evaluate(()=>window.scrollTo({top:0,behavior:'smooth'}));await W(600);
 await tap('.tb-see');await W(900);
 await focus('.tb-card','Highlights','Learn from each other','See what worked for others. Try it tomorrow.',{max:1.5});await W(2600);
 await p.evaluate(()=>hideSpot());await W(250);
-await p.evaluate(()=>endcard());await W(2500);
+await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
