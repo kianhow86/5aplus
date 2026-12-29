@@ -10,14 +10,15 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | On screen | Voice |
 |---|---|
 | Cover | Table Topics, every day. |
-| A new topic | A new topic, every day. |
+| Same topic for everyone | A daily challenge. Everyone gets the same topic. |
 | Speak for 1–2 minutes | Speak for a minute. |
 | K coaches you | K coaches you, instantly. |
-| Your highlight | First, your highlight: what you did well. |
-| One thing to improve | Then one thing to improve, with a line to try. |
-| See how you built it | See the shape of your answer. |
-| Spot the missing piece | And spot the piece that was missing. |
+| K names your strength | First, your highlight: what you did well. |
+| Share your highlight | Share it with everyone who answered. |
+| See how you built it | See the shape of your answer, and the piece that was missing. |
+| A line to try | Then a line to try next time. |
 | Learn from each other | See what worked for others. |
+| Practise any topic | Or practise any topic, any time. |
 | End card | A little practice, every day. |
 
 ## 02 · Ask K, any time

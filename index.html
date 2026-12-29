@@ -4149,6 +4149,50 @@ html[data-theme="dark"] .t1 .c-coach{--c:#C4AEFF} html[data-theme="dark"] .t1 .c
 .tb-spot{margin:0 0 10px;padding:14px;border-radius:16px;background:linear-gradient(160deg,rgba(235,203,107,.16),rgba(235,203,107,.05));border:1px solid rgba(235,203,107,.45)}
 .tb-spot-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .tb-spot-k{font-size:11px;font-weight:800;letter-spacing:.12em;color:#D4A72C}
+/* ── Table Topics feedback as K's messages (F+) ── */
+.kc{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.kc-day{text-align:center;font-size:11.5px;color:var(--text-3);margin:4px 0 6px}
+.kc-row{display:flex;gap:8px;align-items:flex-end}
+.kc-av{width:30px;height:30px;border-radius:50%;flex:none}
+.kc-sp{width:30px;flex:none}
+.kc-b{max-width:calc(100% - 38px);padding:11px 14px;border-radius:20px 20px 20px 6px;background:#1D1D25;border:1px solid rgba(255,255,255,.04);font-size:15px;line-height:1.45;color:#E8E8EC}
+.kc-b b{color:#fff;font-weight:650}
+.kc-hl{background:linear-gradient(165deg,#33290E 0%,#211D12 75%);border-color:rgba(255,214,10,.22)}
+.kc-k{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#FFD60A;margin-bottom:6px}
+.kc-k.g{color:#5EB975}
+.kc-q{display:block;margin:8px 0 2px;padding-left:11px;border-left:3px solid #FFD60A;color:#fff;font-weight:650;font-size:16px;line-height:1.38}
+.kc-share{margin-top:10px;padding:10px 11px;border-radius:14px;background:rgba(0,0,0,.28);display:flex;align-items:center;gap:10px}
+.kc-avs{display:flex;flex:none}.kc-avs i{width:24px;height:24px;border-radius:50%;border:2px solid #241F12;margin-left:-8px;font-style:normal;font-size:10px;font-weight:800;color:#141414;display:flex;align-items:center;justify-content:center}.kc-avs i:first-child{margin-left:0}
+.kc-share .tx{flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:#EAE2C6}.kc-share .tx b{color:#FFD60A}
+.kc-sbtn{flex:none;font:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:99px;border:0;background:#FFD60A;color:#1a1500;cursor:pointer}
+.kc-reac{display:inline-flex;gap:6px;margin-top:8px}.kc-reac span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(255,214,10,.12);color:#FFD60A}
+.kc-shape{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.kc-sg{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:#17281F;border:1px solid #284A37}
+.kc-sg .ck{width:20px;height:20px;border-radius:50%;background:#2E6B4A;color:#D2F7DF;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.kc-sg b{display:block;font-size:10.5px;letter-spacing:.06em;color:#7FD39A;font-weight:800;text-transform:uppercase}
+.kc-sg span{display:block;font-size:13px;color:#E3E3E8;margin-top:2px;line-height:1.35}
+.kc-sg.miss{background:transparent;border:1.5px dashed #F0B75A}.kc-sg.miss .ck{background:rgba(240,183,90,.2);color:#F0B75A}.kc-sg.miss b{color:#F0B75A}
+.kc-lnk{display:inline-block;margin-top:9px;font:inherit;font-size:13px;font-weight:650;color:#B79BFF;background:none;border:0;padding:0;cursor:pointer}
+.kc-say{display:block;margin-top:9px;padding:11px 13px;border-radius:14px;background:#2C2244;color:#fff;font-weight:650;font-size:15px;line-height:1.4}
+.kc-time{font-size:11px;color:var(--text-3);padding-left:38px;margin:2px 0 2px}
+.kc-chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0 38px}
+.kc-chip{font:inherit;font-size:13px;font-weight:650;padding:9px 13px;border-radius:99px;border:1px solid #3A3150;background:transparent;color:#D6C9FF;cursor:pointer}
+.kc-chip.p{background:#8B5CFF;border-color:#8B5CFF;color:#fff}
+.kc-ask{display:flex;align-items:center;gap:8px;margin:14px 0 4px;height:48px;padding:0 6px 0 16px;border-radius:24px;background:#17171D;border:1px solid #2A2A32}
+.kc-ask input{flex:1;min-width:0;background:none;border:0;outline:0;color:#F2F2F4;font:inherit;font-size:14.5px}
+.kc-ask input::placeholder{color:#6E6E76}
+.kc-ask button{width:36px;height:36px;border-radius:50%;border:0;background:#8B5CFF;color:#fff;font-size:16px;cursor:pointer;flex:none}
+html[data-theme="light"] .kc-b{background:#F1F1F5;color:#2A2A30;border-color:rgba(0,0,0,.05)}
+html[data-theme="light"] .kc-b b{color:#111}
+html[data-theme="light"] .kc-hl{background:linear-gradient(165deg,#FFF3C4 0%,#FBF6E6 75%);border-color:rgba(200,150,0,.3)}
+html[data-theme="light"] .kc-k{color:#9A6B00}
+html[data-theme="light"] .kc-q{color:#111;border-left-color:#E0A800}
+html[data-theme="light"] .kc-share{background:rgba(0,0,0,.05)}html[data-theme="light"] .kc-share .tx{color:#5A4A1A}html[data-theme="light"] .kc-share .tx b{color:#9A6B00}
+html[data-theme="light"] .kc-sg{background:#E8F5EC;border-color:#B9DEC6}html[data-theme="light"] .kc-sg span{color:#2A2A30}html[data-theme="light"] .kc-sg b{color:#1F7A44}
+html[data-theme="light"] .kc-say{background:#ECE6FF;color:#24164A}
+html[data-theme="light"] .kc-ask{background:#F1F1F5;border-color:#E0E0E6}html[data-theme="light"] .kc-ask input{color:#111}
+html[data-theme="light"] .kc-chip{color:#5B3FD0;border-color:#CFC4F5}html[data-theme="light"] .kc-chip.p{color:#fff}
+
 .tb-tag{flex:none;white-space:nowrap;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(235,203,107,.28);color:#8A5A10}
 html[data-theme="dark"] .tb-tag{color:#F2D37A}
 .tb-quote{font-size:14.5px;line-height:1.45;font-style:italic;border-left:3px solid rgba(212,167,44,.8);padding:2px 0 2px 11px;margin:0 0 8px}
@@ -7594,7 +7638,8 @@ async function _akAsk(text){
   const ctx=[
     'Today’s Table Topic: “'+_ttDaily()+'”'+(_ttDailyDone()?' (already answered today)':''),
     S.path&&PA[S.path]?'Their Pathways path: '+PA[S.path].n+'. '+_akPathGo().sub+'.':'They have not chosen a Pathways path yet.',
-    up?'Coming up: they are '+AK_ROLE[up.role]+' on '+up.date+'.':''
+    up?'Coming up: they are '+AK_ROLE[up.role]+' on '+up.date+'.':'',
+    V._akCtx&&Date.now()-V._akCtx.at<30*60000?'They are asking about the Table Topics answer they just gave. Topic: “'+V._akCtx.q+'”.\nWhat they said (transcript): '+V._akCtx.tr+'\nYour notes on it: '+V._akCtx.notes:''
   ].filter(Boolean).join('\n');
   const dests=[
     'tt-daily (answer today’s Table Topic)','tt (Table Topics practice, any topic)',
@@ -12295,8 +12340,9 @@ function _ttpRenderDone(app){
   }
 
   if(aiOn){
-    h+='<div class="ps-analysis-card">';
-    h+='<div class="ps-analysis-hdr">K’s notes</div>';
+    const _kc=_ttChatMode();
+    h+='<div class="'+(_kc?'kc-host':'ps-analysis-card')+'">';
+    if(!_kc)h+='<div class="ps-analysis-hdr">K’s notes</div>';
     h+='<div id="ttp-analysis">';
     if(TTP.aiLoading){
       h+=kWritingHtml('K is taking notes','Reading what you said, line by line…');
@@ -12334,10 +12380,105 @@ function _ttpRenderDone(app){
   });
 }
 
+
+// ── Table Topics feedback as K's messages (F+) ──
+function _ttChatMode(){return TTP.track!=='real'&&!_mpSample()&&!_mpScen();}
+function _kcBuckets(raw){
+  const stripMd=s=>s.replace(/^\s*#+\s*/,"").replace(/\*+/g,"").replace(/(^|[：:]\s*)>\s*/g,"$1").replace(/__/g,"").replace(/^_+|_+$/g,"").trim();
+  const b={};let cur=null;const rest=[];
+  String(raw||'').split("\n").forEach(line=>{
+    const t=stripMd(line.trim());if(!t)return;
+    const sec=COACH_SECTIONS.find(x=>x.emojis.test(t)||x.keywords.test(t));
+    if(sec){cur=sec.key;const i=t.indexOf(':');const a=i>=0?t.slice(i+1).trim():'';b[cur]=(b[cur]||'')+(a?a+' ':'');return;}
+    if(cur)b[cur]=(b[cur]||'')+t+' ';else rest.push(t);
+  });
+  Object.keys(b).forEach(k=>{b[k]=b[k].trim();if(!b[k])delete b[k];});
+  if(rest.length)b._rest=rest.join(' ');
+  return b;
+}
+function _kcNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function _ttpChatHtml(text){
+  const b=_kcBuckets(text);
+  if(Object.keys(b).length<2&&!b.worked)return '<div class="kc"><div class="kc-row"><img class="kc-av" src="icons/icon-192.png" alt=""><div class="kc-b">'+escHtml(String(text).trim())+'</div></div></div>';
+  const AV='<img class="kc-av" src="icons/icon-192.png" alt="K">',SP='<span class="kc-sp"></span>';
+  const msgs=[];
+  // 1 · what worked, as your highlight
+  const td=_ttIsDaily()?_tblToday():null,sp=td&&td.spot;
+  if(b.worked||sp){
+    let h='<div class="kc-b kc-hl"><div class="kc-k'+(sp?'':' g')+'">'+(sp?'★ YOUR HIGHLIGHT · '+escHtml(sp.tag.toUpperCase()):'✅ WHAT WORKED')+'</div>';
+    h+=escHtml(b.worked||sp.why);
+    if(sp&&!_kcNorm(b.worked).includes(_kcNorm(sp.quote).slice(0,40)))h+='<span class="kc-q">“'+escHtml(sp.quote)+'”</span>';
+    if(td){
+      const c=_tblCount(),others=c?Math.max(0,(c.answered||0)-1):0;
+      const avs='<span class="kc-avs">'+(c&&c.cards||[]).slice(0,4).map((x,i)=>'<i style="background:'+['#B79BFF','#6EE7A8','#FFB86B','#7FB8FF'][i]+'">'+escHtml(String(x.name||'?').trim().charAt(0).toUpperCase()||'?')+'</i>').join('')+'</span>';
+      const who=others?'<b>'+others+' other'+(others===1?'':'s')+'</b> answered today':'You’re one of the first to answer today';
+      if(sp&&td.shared){
+        const mine=c&&c.cards.find(x=>x.id===td.shared.id),cl=mine&&mine.claps||0;
+        h+='<div class="kc-share">'+(c&&c.cards.length?avs:'')+'<div class="tx">✓ Shared with today’s Highlights. '+who+'.</div></div>'+(cl?'<span class="kc-reac"><span>👏 '+cl+'</span></span>':'');
+      }else if(sp){
+        h+='<div class="kc-share">'+(c&&c.cards.length?avs:'')+'<div class="tx">'+(others?'Share it with the <b>'+others+' other'+(others===1?'':'s')+'</b> who answered today?':'Share it on today’s Highlights?')+'</div><button type="button" class="kc-sbtn" data-kc="share">Share</button></div>';
+      }
+    }
+    msgs.push(h+'</div>');
+  }
+  // 2 · the shape, in their own words
+  if(b.struct||TTP.shape){
+    const sh=TTP.shape,d=sh&&TT_SHAPES[sh.id];
+    let lead=b.struct||'';
+    if(sh&&sh.map&&sh.map.length){
+      const ss=_coachSplitSentences(lead).filter(x=>!/·/.test(x)&&!/^[A-Za-z ,]{2,24}:\s*["“]/.test(x.trim())&&!/:\s*missing/i.test(x));
+      lead=ss.join(' ').trim();
+    }
+    let h='<div class="kc-b">'+(lead?escHtml(lead):d?'Your shape: <b>'+escHtml(d.n)+'</b>.':'');
+    if(sh&&sh.map&&sh.map.length)h+='<div class="kc-shape">'+sh.map.map(m=>'<div class="kc-sg'+(m[1]?'':' miss')+'"><span class="ck">'+(m[1]?'✓':'!')+'</span><div><b>'+escHtml(m[0])+'</b><span>'+(m[1]?'“'+escHtml(m[1])+'”':'Not said out loud yet')+'</span></div></div>').join('')+'</div>';
+    if(d)h+='<button type="button" class="kc-lnk" data-action="tt-shape">How '+escHtml(d.n)+' works ›</button>';
+    msgs.push(h+'</div>');
+  }
+  // 3 · main point
+  if(b.mainpt)msgs.push('<div class="kc-b">'+escHtml(b.mainpt)+'</div>');
+  // anything else K said
+  Object.keys(b).filter(k=>!['worked','struct','mainpt','action','_rest'].includes(k)).forEach(k=>msgs.push('<div class="kc-b">'+escHtml(b[k])+'</div>'));
+  // 4 · try next time, with the line to say
+  if(b.action){
+    const m=b.action.match(/[“"]([^”"]{6,})[”"]/);
+    let h='<div class="kc-b">';
+    if(m){const pre=b.action.slice(0,m.index).trim().replace(/[:,]\s*$/,':'),post=b.action.slice(m.index+m[0].length).trim().replace(/^[.,;]\s*/,'');
+      h+=escHtml(pre||'Next time, try:')+'<span class="kc-say">“'+escHtml(m[1])+'”</span>'+(post?'<div style="margin-top:8px">'+escHtml(post)+'</div>':'');}
+    else h+=escHtml(b.action);
+    msgs.push(h+'</div>');
+  }
+  const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  let h='<div class="kc"><div class="kc-day">K · just now</div>';
+  msgs.forEach((m,i)=>{h+='<div class="kc-row">'+(i===msgs.length-1?AV:SP)+m+'</div>';});
+  h+='<div class="kc-time">K · '+now+'</div>';
+  h+='<div class="kc-chips"><button type="button" class="kc-chip p" data-kc="again">↻ Try it again</button>'+(td?'<button type="button" class="kc-chip" data-kc="table">See today’s highlights</button>':'')+(b.action?'<button type="button" class="kc-chip" data-kc="why">Why that line?</button>':'')+'</div>';
+  h+='<form class="kc-ask" data-kc-form="1"><input name="q" maxlength="300" placeholder="Ask K about this answer…" autocomplete="off"><button type="submit" aria-label="Ask K">↑</button></form>';
+  return h+'</div>';
+}
+function _kcAsk(q){
+  q=String(q||'').trim();if(!q)return;
+  V._akCtx={q:TTP.question,notes:String(TTP.aiResult||'').replace(/<[^>]+>/g,'').slice(0,1200),tr:String(TTP.transcript||'').slice(0,1500),at:Date.now()};
+  _akSend(q);window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('[data-kc]');if(!b)return;
+  const a=b.dataset.kc;
+  if(a==='again'){_rwResetConvo();TTP.phase="question";TTP.elapsed=0;TTP.transcript="";TTP.totalWords=0;TTP.aiResult=null;render();window.scrollTo(0,0);}
+  else if(a==='table'){V._tblFrom=V.view;V.view='table';render();window.scrollTo(0,0);}
+  else if(a==='share'){tblShareSheet();}
+  else if(a==='why'){_kcAsk('Why did you suggest that line for next time?');}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target&&e.target.closest&&e.target.closest('[data-kc-form]');if(!f)return;
+  e.preventDefault();_kcAsk(f.querySelector('input').value);
+});
 function _ttpRenderAnalysis(text){
   const e=TTP._nbId&&S.nb&&S.nb.entries.find(x=>x.id===TTP._nbId);
   const spot=_ttIsDaily()&&typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)?_tblSpotCard():'';
   const dec=TTP.track==='real'&&typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)?_rwDecisionCard():'';
+  if(_ttChatMode()&&typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)&&!text.startsWith('<div class="ai-error-card">')){
+    return _ttpChatHtml(text)+(e?'<button type="button" class="nb-saved" data-action="nb-open-cat" data-cat="'+e.cat+'"><svg viewBox="0 0 24 24">'+NB_IC.book+'</svg><span><b>Saved to K’s notebook.</b> '+(_nbOn()?'K will remember this next time.':'Memory is off, so K won’t bring it up.')+'</span>'+_t1sv('chev')+'</button>':'');
+  }
   let cards=renderCoachCards(text);
   const chip=typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)?_ttShapeChip():'';
   if(chip){const si=cards.indexOf('>🏗 Structure<'),ni=si<0?-1:cards.indexOf('<div class="ps-analysis-section ',si);cards=si<0?cards+chip:ni<0?cards+chip:cards.slice(0,ni)+chip+cards.slice(ni);}
