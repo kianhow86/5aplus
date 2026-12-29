@@ -63,7 +63,7 @@ iframe{position:absolute;left:0;top:80px;width:388px;height:788px;border:0;trans
 <div class="end" id="end"><img src="../../icons/icon-192.png"><h1>TM Companion</h1><p>Practice between meetings, every day.</p><div class="url">tmcompanion.netlify.app</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
 <script>
 window.__marks=window.__marks||[];
-function cap(k,t){window.__marks.push({t:performance.now()+260,k:'cap',x:k});const c=document.getElementById('cap');c.classList.remove('on');setTimeout(()=>{document.getElementById('capk').textContent=k;document.getElementById('capt').innerHTML=t;c.classList.add('on');},260);}
+function cap(k,t){if(STEADY){note(k,String(t).replace(/<br\s*\/?>/g,' '));return;}window.__marks.push({t:performance.now()+260,k:'cap',x:k});const c=document.getElementById('cap');c.classList.remove('on');setTimeout(()=>{document.getElementById('capk').textContent=k;document.getElementById('capt').innerHTML=t;c.classList.add('on');},260);}
 function tap(x,y){const s=document.getElementById('screen');const d=document.createElement('div');d.className='tap';d.style.left=(x*1.6)+'px';d.style.top=(80+y*1.6)+'px';s.appendChild(d);setTimeout(()=>d.remove(),900);}
 
 const SX=230,SY=524,K=1.6;
@@ -87,7 +87,9 @@ function focusEl(sel,kick,title,sub,opts){opts=opts||{};if(STEADY)opts.fast=!opt
  trackOn=false;const sp0=document.getElementById('spot');sp0.style.transition=opts.glide?'left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1),height .5s cubic-bezier(.4,0,.2,1)':'';if(!opts.glide)sp0.classList.remove('on');placeSpot(r,pad);
  setTimeout(()=>{const r2=elRect(sel);if(r2)placeSpot(r2,pad);sp0.classList.add('on');},opts.fast?150:640);
  if(STEADY){const c=document.getElementById('call');c.classList.remove('on');
-  if(opts.zoom){const s=Math.min(1.85,960/w,820/h);camTo({s,x:540-s*(x+w/2),y:780-s*(y+h/2)});}else if(!opts.keep)camTo(STEADY);
+  if(opts.zoom){const s=Math.min(opts.max||1.85,960/w,820/h);const m=Math.max(0,(640*s-1080)/2);
+   // keep the screen filling the frame: no cut-off words at the sides, no empty space under the phone
+   camTo({s,x:540-s*540+Math.max(-m,Math.min(m,s*(540-(x+w/2)))),y:Math.max(1850-s*1810,780-s*(y+h/2))});}else if(!opts.keep)camTo(STEADY);
   setTimeout(()=>{const q=CAM,t0=q.y+q.s*y,b0=t0+q.s*h;let top=b0+34;showCall(kick,title,sub,top);const ch=c.offsetHeight;if(top+ch>1800){top=t0-ch-34;c.style.top=Math.max(130,top)+'px';}},opts.fast?260:760);
   return true;}
  let s=Math.min(opts.max||2.2,Math.max(1,880/w));if(h*s>760)s=Math.max(1,760/h);

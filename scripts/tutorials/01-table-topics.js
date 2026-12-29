@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');
 const OUT=__dirname+'/out';fs.mkdirSync(OUT,{recursive:true});
 (async()=>{
-const b=await chromium.launch({args:['--disable-web-security','--allow-file-access-from-files']});const ctx=await b.newContext({viewport:{width:1080,height:1920},recordVideo:{dir:OUT+'/raw',size:{width:1080,height:1920}}});
+const b=await chromium.launch({args:['--disable-web-security','--allow-file-access-from-files']});const ctx=await b.newContext({viewport:{width:1080,height:1920},recordVideo:{dir:OUT+'/raw-01',size:{width:1080,height:1920}}});
 const T0=Date.now();const p=await ctx.newPage();await p.goto('file://'+__dirname+'/stage.html');await p.waitForTimeout(800);
 let f=p.frames().find(x=>x.url().includes('index.html'));
 await f.evaluate(()=>{S.agreedToTerms=true;S.persona=S.persona||'practice';save();});await f.goto(f.url());await p.waitForTimeout(1200);f=p.frames().find(x=>x.url().includes('index.html'));
@@ -66,4 +66,4 @@ const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/01-table-topics.mp4']);
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss','1','-i',OUT+'/01-table-topics.mp4','-frames:v','1',OUT+'/01-table-topics-cover.png']);
-fs.rmSync(OUT+'/raw',{recursive:true,force:true});console.log('Saved '+OUT+'/01-table-topics.mp4');})();
+fs.rmSync(OUT+'/raw-01',{recursive:true,force:true});console.log('Saved '+OUT+'/01-table-topics.mp4');})();
