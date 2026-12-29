@@ -26,7 +26,7 @@ await p.evaluate(()=>setCover('TUTORIAL 05 · REAL-WORLD','Interview<br>next wee
 const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 await f.evaluate(()=>{const b=[...document.querySelectorAll('.ak-pill')].find(x=>x.innerText.includes('Real-world'));b.id='realpill';});
-await focus('#realpill','Real-world','Practice the real thing','K plays the other person.',{max:2});await W(1600);
+await focus('#realpill','Real-world','Practice the real thing','K plays the other person.',{max:2});await W(5200);
 await tap('#realpill');await p.evaluate(()=>unfocus());await W(600);
 await f.evaluate(()=>{const b=[...document.querySelectorAll('.goal')].find(x=>x.innerText.includes('Clients'));b.id='gclients';});
 await tap('#gclients');await W(300);

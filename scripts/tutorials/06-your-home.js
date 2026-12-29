@@ -36,7 +36,7 @@ await tap('.hc-cta');await p.evaluate(()=>unfocus());await W(600);
 await f.evaluate(()=>{const sc=document.querySelector('.ak-scroll');const w=document.createElement('div');w.id='mytools';const ks=[...sc.children].filter(c=>c.classList.contains('ak-lbl')||c.classList.contains('ak-pills'));sc.insertBefore(w,ks[0]);ks.forEach(k=>w.appendChild(k));});
 await W(300);
 await focus('#mytools','Your home','Just your tools','Grouped by what you do.',{max:1.6});await W(2000);
-await focus('.ak-box','Ask K','Follows your picks too','Change it any time with Edit.',{max:1.8});await W(1900);
+await focus('.ak-box','Ask K','Follows your picks too','Change it any time with Edit.',{max:1.8});await W(3800);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}

@@ -53,7 +53,7 @@ await tagText('.cn-card','OBJECTIVE','obj');
 await focus('#obj','Your project','Did you meet it?','A clear yes, partly or no.',{max:1.6});await W(1800);
 await tagText('.cn-card','AGAINST YOUR OUTLINE','vso');
 await focus('#vso','Against your plan','What you kept, what you skipped',null,{max:1.6},'center');await W(1800);
-await focus('.cn-prio','Next rehearsal','One priority','Go again with this focus.',{max:1.6},'center');await W(1900);
+await focus('.cn-prio','Next rehearsal','One priority','Go again with this focus.',{max:1.6},'center');await W(4600);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}

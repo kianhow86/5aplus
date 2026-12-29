@@ -50,7 +50,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | K coaches you | And K coaches you. |
 | Did you meet it? | Did you meet your project's objective? |
 | What you kept, what you skipped | What you kept from your plan, and what you skipped. |
-| One priority | One priority. |
+| One priority | Then one priority: the one thing to work on next time. |
 | End card | Your next speech, ready. |
 
 ## 04 · Every role, made easy
@@ -69,10 +69,11 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | On screen | Voice |
 |---|---|
 | Cover | Interview next week? Practice here. |
-| Practice the real thing | Practice the real thing. K plays the other person. |
+| Practice the real thing | Real-world is practice for real life. |
+| +2.6 | A job interview, a client pitch, a tough talk at work. Rehearse it here first. |
 | Job, work, clients, people | Pick what's coming up. |
 | Who, what, your price | You get a brief. |
-| Answer like it's real | Answer like it's real. |
+| Answer like it's real | Answer out loud. K plays the other person. |
 | Just like a real client | Then they push back, just like real life. |
 | The client decides | At the end, they decide. |
 | What they didn't tell you | And you see what they didn't tell you. |
@@ -89,5 +90,5 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Untick what you don't need | Untick what you don't need. |
 | Set up your home | Set up your home. |
 | Just your tools | Now it's just your tools. |
-| Follows your picks too | Ask K, too. |
+| Follows your picks too | Ask K follows your picks, so its answers fit you. |
 | End card | Set it up once. |
