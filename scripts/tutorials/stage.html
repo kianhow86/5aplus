@@ -71,10 +71,10 @@ let camOn=false;
 // Steady shot: the whole phone, large. The camera moves only for focus(..., {zoom:true}), kept for the moments that matter.
 // {keep:true} stays zoomed in for a neighbouring item; anything else returns to the steady shot.
 let STEADY=null,CAM=null;
-function camTo(q){if(CAM===q)return;CAM=q;const c=document.getElementById('cam');c.style.transition='transform .9s cubic-bezier(.5,0,.2,1)';c.style.transform='translate('+q.x+'px,'+q.y+'px) scale('+q.s+')';}
-function steady(){const s=1.34;STEADY={s,x:540-s*540,y:960-s*1115};CAM=STEADY;const c=document.getElementById('cam');c.style.transition='none';c.style.transform='translate('+STEADY.x+'px,'+STEADY.y+'px) scale('+s+')';document.getElementById('spot').style.boxShadow='0 0 0 3000px rgba(6,6,12,.5),0 0 40px rgba(196,174,255,.45)';document.querySelector('.brand').style.display='none';document.getElementById('cap').style.display='none';const k=document.getElementById('call');k.style.left=k.style.right='112px';}
+function camTo(q){document.querySelector('.brand').style.opacity=q===STEADY?1:0;if(CAM===q)return;CAM=q;const c=document.getElementById('cam');c.style.transition='transform .9s cubic-bezier(.5,0,.2,1)';c.style.transform='translate('+q.x+'px,'+q.y+'px) scale('+q.s+')';}
+function steady(){const s=1.15;STEADY={s,x:540-s*540,y:912-s*1115};CAM=STEADY;const c=document.getElementById('cam');c.style.transition='none';c.style.transform='translate('+STEADY.x+'px,'+STEADY.y+'px) scale('+s+')';document.getElementById('spot').style.boxShadow='0 0 0 3000px rgba(6,6,12,.5),0 0 40px rgba(196,174,255,.45)';document.querySelector('.brand').style.opacity=1;document.getElementById('cap').style.display='none';const k=document.getElementById('call');k.style.left=k.style.right='112px';}
 function showCall(kick,title,sub,top){document.getElementById('callk').textContent=kick;document.getElementById('callt').innerHTML=title+(sub?'<small>'+sub+'</small>':'');const c=document.getElementById('call');c.style.top=top+'px';c.classList.add('on');}
-function note(kick,title,sub,top){window.__marks.push({t:performance.now()+260,k:'cap',x:title});hideSpot();setTimeout(()=>showCall(kick,title,sub,top||1240),260);}
+function note(kick,title,sub,top){window.__marks.push({t:performance.now()+260,k:'cap',x:title});hideSpot();setTimeout(()=>showCall(kick,title,sub,STEADY.y+STEADY.s*(top||1391)),260);}
 let trackSel=null,trackPad=10;
 function appDoc(){return document.getElementById('app').contentDocument;}
 function elRect(sel){const e=appDoc().querySelector(sel);if(!e)return null;const b=e.getBoundingClientRect();return {x:b.left,y:b.top,w:b.width,h:b.height};}
@@ -93,7 +93,7 @@ function focusEl(sel,kick,title,sub,opts){opts=opts||{};if(STEADY)opts.fast=!opt
  let s=Math.min(opts.max||2.2,Math.max(1,880/w));if(h*s>760)s=Math.max(1,760/h);
  const cx=x+w/2,cy=y+h/2,ty=opts.ty||760;
  document.getElementById('cam').style.transform='translate('+(540-s*cx)+'px,'+(ty-s*cy)+'px) scale('+s+')';
- document.getElementById('cap').classList.remove('on');document.querySelector('.brand').style.opacity=0;
+ document.getElementById('cap').classList.remove('on');if(!STEADY)document.querySelector('.brand').style.opacity=0;
  const c=document.getElementById('call');c.classList.remove('on');
  setTimeout(()=>{document.getElementById('callk').textContent=kick;document.getElementById('callt').innerHTML=title+(sub?'<small>'+sub+'</small>':'');
   let top=ty+s*h/2+50;if(top+320>1880)top=ty-s*h/2-360;if(top<60)top=60;c.style.top=top+'px';c.classList.add('on');},opts.fast?260:760);

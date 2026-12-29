@@ -39,7 +39,7 @@ await tap('.ak-s-topic .t1-btn-h');await p.evaluate(()=>unfocus());await W(450);
 await focus('[data-action="ttp-start"]','Then','Speak for 1–2 minutes','Tap, and answer out loud.');await W(1050);
 await p.evaluate(()=>hideSpot());await W(200);{const r=await rect('[data-action="ttp-start"]');await p.evaluate(([x,y])=>tap(x,y),[r.x+r.w/2,r.y+r.h/2]);}await W(450);
 await f.evaluate(()=>{TTP.transcript='word '.repeat(150);TTP.totalWords=150;TTP.elapsed=84;TTP.phase='done';render();window.scrollTo(0,0);ttpAnalyze().then(()=>render());});await W(150);
-await p.evaluate(()=>note('Instantly','K coaches you','Notes on what you just said.',1330));await W(2350);
+await p.evaluate(()=>note('Instantly','K coaches you','Notes on what you just said.'));await W(2350);
 await p.evaluate(()=>hideSpot());await W(200);
 await f.evaluate(()=>tblLoad(true).then(()=>render()));await W(500);
 await focus('.kc-row:first-of-type .kc-b, .kc-day + .kc-row .kc-b','Your mentor','K replies like a mentor','Encouragement first, then the coaching.',{max:1.6},'center');await W(1800);
