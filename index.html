@@ -12389,17 +12389,19 @@ const TT_HELLO_PROMPT=`
 
 One more line for the app: BEFORE the four sections, start your reply with ONE line in exactly this form:
 K OPENS: <what you would say first, as a mentor texting them right after they spoke>
-- One or two short sentences, 25 words at most, spoken to "you". Encouraging and calm, like a person, not a report.
-- It must fit THIS answer. Name the actual subject they talked about, so the line would make no sense on anyone else's answer. Never use a stock opener such as "Thanks for sharing", "Great job" or "I enjoyed that".
-- Match the praise to the quality. Strong answer: say warmly that it worked. Mixed answer: say what you liked hearing about, and that it is close. Weak, off topic or rambling answer: no praise for quality at all; be kind about the attempt and say you will work on it together.
-- Very little to go on (under about 60 words): say plainly and lightly that it was short, that this is fine, and that you would like to hear more. Never call it a speech, and never "wonderful", "great" or "amazing".
-- No advice, no quote, no mention of structure. Do not repeat what you will say in WHAT WORKED. Never invent facts or feelings about them.`;
+- The job of this line is emotional value: the speaker should feel seen, cared about and glad they spoke, before any coaching starts. Sound like a warm mentor who is on their side, not a report. Two to four short sentences, 45 words at most, spoken to "you".
+- Do these in a natural order: (1) react like a person to the actual thing they talked about, naming it; (2) say what that means about THEM or the effort it took, for example that it was brave to try, that they kept going, that it was personal; (3) leave them feeling you are in this together.
+- It must fit THIS answer, so it would make no sense on anyone else's. Never use a stock opener such as "Thanks for sharing", "Great job" or "I enjoyed that".
+- Always be warm, but keep praise honest. Strong answer: let them enjoy it, say how it made you feel. Mixed answer: say what stayed with you. Weak, off topic or rambling answer: never praise the quality; be warm about the person and how hard it is to speak with no preparation. If they apologised or put themselves down, gently tell them there is no need.
+- Very little to go on (under about 60 words): be light and friendly about it being short, credit them for saying it out loud, and be curious to hear more. Never call it a speech, and never "wonderful", "great" or "amazing".
+- No verdict or score ("very close", "almost there"), no advice, no word-for-word quote, no mention of structure. Do not repeat what you will say in WHAT WORKED. Never invent facts or feelings about them.
+Tone examples (never copy them): strong: "Paper boats with your grandmother. I could picture the two of you out there, and it made me smile. That's a personal one to share, and I'm glad you did." Weak: "That's a tricky one to get with no warning, and you kept talking anyway. That takes nerve. And no need to say sorry, not to me. Let's look at it together." Short: "Noodles with your mum, now I'm hungry! A short one today, and that's fine. You said it out loud, which is the hard part. I'd love to hear the rest."`;
 function _ttParseHello(text){
   if(typeof text!=='string')return {text,hello:''};
   let hello='';
   const keep=text.split('\n').filter(l=>{
     const m=l.match(/^[\s*#_>]*K\s*OPENS[\s*_]*[:：]\s*(.*)$/i);if(!m)return true;
-    if(!hello)hello=m[1].replace(/\*+/g,'').replace(/^["“”\s]+|["“”\s]+$/g,'').slice(0,240);
+    if(!hello)hello=m[1].replace(/\*+/g,'').replace(/^["“”\s]+|["“”\s]+$/g,'').slice(0,420);
     return false;
   });
   return {text:keep.join('\n').trim(),hello};
@@ -12423,7 +12425,7 @@ function _ttpChatHtml(text){
   const b=_kcBuckets(text);
   if(Object.keys(b).length<2&&!b.worked)return '<div class="kc" data-lt-keep><div class="kc-row"><img class="kc-av" src="icons/icon-192.png" alt=""><div class="kc-b">'+escHtml(String(text).trim())+'</div></div></div>';
   const AV='<img class="kc-av" src="icons/icon-192.png" alt="K">',SP='<span class="kc-sp"></span>';
-  const msgs=['<div class="kc-b">'+escHtml(TTP.hello||'I’ve listened to your answer. Here’s what I noticed.')+'</div>'];
+  const msgs=['<div class="kc-b">'+escHtml(TTP.hello||'Speaking with no preparation takes nerve, and you did it. Let’s look at it together.')+'</div>'];
   // 1 · what worked, as your highlight
   const td=_ttIsDaily()?_tblToday():null,sp=td&&td.spot;
   if(b.worked||sp){
@@ -12692,7 +12694,7 @@ In DID IT WORK, say plainly whether they caught the main issue. If they missed i
     const _daily=_ttIsDaily();
     if(_daily)sysF=sysF.includes('Under 180 words. Firm and warm.')?sysF.replace('Under 180 words. Firm and warm.',TBL_SPOT_PROMPT.trim()+'\n\nUnder 180 words for the four sections, plus the SPOTLIGHT line. Firm and warm.'):sysF+TBL_SPOT_PROMPT;
     const _hi=_ttChatMode();if(_hi)sysF+=TT_HELLO_PROMPT;
-    let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:(_daily?470:_es?520:_cv?480:400)+(_hi?60:0),featureId:'tt-eval',noLang:_daily,grace:!!_rw});
+    let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:(_daily?470:_es?520:_cv?480:400)+(_hi?100:0),featureId:'tt-eval',noLang:_daily,grace:!!_rw});
     if(_hi){const o=_ttParseHello(text);text=o.text;TTP.hello=o.hello;}
     if(_daily){const sp=_tblParseSpot(text);text=sp.text;_tblSetToday(TTP.question,sp.spot);}
     if(TTP.shapeTryQ==='*')TTP.shapeTryQ=TTP.question;

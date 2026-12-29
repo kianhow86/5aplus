@@ -18,7 +18,7 @@ const focus=async(sel,k,t,sub,o,scroll)=>{await p.evaluate(()=>hideSpot());await
 const unf=()=>p.evaluate(()=>unfocus());
 const tap=async sel=>{await p.evaluate(()=>hideSpot());await W(220);const r=await rect(sel);await p.evaluate(([x,y])=>tap(x,y),[r.x+r.w/2,r.y+r.h/2]);await W(320);await f.evaluate(s=>document.querySelector(s).click(),sel);};
 await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;S.aiConfig={enabled:true};save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttDaily=()=>'What small moment from your childhood do you still remember?';_ttStreak=()=>4;
- callCoach=async()=>{await new Promise(r=>setTimeout(r,1300));return `K OPENS: Paper boats with your grandmother, what a moment to pick. You’re very close with this one.
+ callCoach=async()=>{await new Promise(r=>setTimeout(r,1300));return `K OPENS: Paper boats with your grandmother. I could picture the two of you out there, and it made me smile. That’s a personal one to share, and I’m glad you did.
 ✅ WHAT WORKED: You put us right there: "the smell of rain on my grandmother's balcony".
 🏗 STRUCTURE: Close to One story, one point. Moment: "my grandmother's balcony" · What happened: "she taught me to fold paper boats" · Point: missing.
 🎯 MAIN POINT: Your point came through at the end: "small moments stay with you". Say it out loud next time.
