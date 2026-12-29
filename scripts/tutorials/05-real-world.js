@@ -23,7 +23,7 @@ const A0="For the full menu and both signs, it's eight thousand. That includes t
 const FU='Honestly, someone else quoted me five. Can you do better?';
 const A1="I understand. I can't drop the price, but I could start with the menu only, for five thousand, and do the signs next month.";
 await p.evaluate(()=>setCover('TUTORIAL 05 · REAL-WORLD','Interview<br>next week?<br><i>Practice here.</i>','Clients, bosses, hard talks too.','assets/cover-real.png'));await W(400);
-const START=(Date.now()-T0)/1000;
+const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 await f.evaluate(()=>{const b=[...document.querySelectorAll('.ak-pill')].find(x=>x.innerText.includes('Real-world'));b.id='realpill';});
 await focus('#realpill','Real-world','Practice the real thing','K plays the other person.',{max:2});await W(1600);
@@ -54,6 +54,7 @@ await focus('.dec-sec','The reveal','What they didn’t tell you','',{max:1.6},'
 await focus('.bd','K’s notes','A better line to try','From your own words.',{max:1.4},'center');await W(2100);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(2500);
+{const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/05-real-world.mp4']);

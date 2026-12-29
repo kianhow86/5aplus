@@ -23,7 +23,7 @@ await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.home
 const markLast=()=>f.evaluate(()=>{document.querySelectorAll('#lk').forEach(e=>e.removeAttribute('id'));const ks=[...document.querySelectorAll('.ak-feed .ak-k')];const k=ks[ks.length-1];if(k)k.id='lk';const fd=document.getElementById('ak-feed');if(fd)fd.scrollTop=fd.scrollHeight;});
 const ask=async(q,k,t)=>{await focus('#ak-form',k,t,null,{max:1.7,ty:1050});await W(700);await f.type('#ak-input',q,{delay:30});await W(300);await p.evaluate(()=>hideSpot());await f.evaluate(()=>document.getElementById('ak-form').requestSubmit());};
 await p.evaluate(()=>setCover('TUTORIAL 02','Ask K,<br><i>any time.</i>','Just ask, like a chat.','assets/cover-askk.png'));await W(400);
-const START=(Date.now()-T0)/1000;
+const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2300);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-box-btn','On your home screen','Ask K anything','Type or speak, like a chat.',{max:1.6});await W(1800);
 await tap('.ak-box-btn');await p.evaluate(()=>unfocus());await W(700);
@@ -40,6 +40,7 @@ await tap('#lk .ak-card');await p.evaluate(()=>unfocus());await W(800);
 await focus('.role-content','Timer guide','Just what you need','In plain words, with a live timer ready.',{max:1.3});await W(2300);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(2500);
+{const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/02-ask-k.mp4']);

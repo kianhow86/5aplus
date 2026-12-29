@@ -19,7 +19,7 @@ const unf=()=>p.evaluate(()=>unfocus());
 const tap=async sel=>{await p.evaluate(()=>hideSpot());await W(220);const r=await rect(sel);await p.evaluate(([x,y])=>tap(x,y),[r.x+r.w/2,r.y+r.h/2]);await W(320);await f.evaluate(s=>document.querySelector(s).click(),sel);};
 await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttStreak=()=>4;V.view='hub';render();});
 await p.evaluate(()=>setCover('TUTORIAL 06 · YOUR HOME','Your app,<br><i>your way.</i>','Show only<br>the tools<br>you use.','assets/cover-custom.png'));await W(400);
-const START=(Date.now()-T0)/1000;
+const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-edit','Too many buttons?','Make it yours','Tap Edit on your home.',{max:2.4});await W(1700);
 await tap('.ak-edit');await p.evaluate(()=>unfocus());await W(700);
@@ -39,6 +39,7 @@ await focus('#mytools','Your home','Just your tools','Grouped by what you do.',{
 await focus('.ak-box','Ask K','Follows your picks too','Change it any time with Edit.',{max:1.8});await W(1900);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(2500);
+{const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/06-your-home.mp4']);

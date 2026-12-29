@@ -62,7 +62,8 @@ iframe{position:absolute;left:0;top:80px;width:388px;height:788px;border:0;trans
 <div class="cover" id="cover"><div class="clip"><div class="blob"></div><img class="ph" id="cvi" src=""><div class="fade"></div></div><div class="mast"><img src="../../icons/icon-192.png"><b>TM Companion</b><span>SPEAK · LEAD · GROW</span></div><div class="rule"></div><div class="head"><span class="tag" id="cvn">TUTORIAL 01</span><h1 id="cvt">Title</h1></div><div class="sub" id="cvs">Sub</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
 <div class="end" id="end"><img src="../../icons/icon-192.png"><h1>TM Companion</h1><p>Practice between meetings, every day.</p><div class="url">tmcompanion.netlify.app</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
 <script>
-function cap(k,t){const c=document.getElementById('cap');c.classList.remove('on');setTimeout(()=>{document.getElementById('capk').textContent=k;document.getElementById('capt').innerHTML=t;c.classList.add('on');},260);}
+window.__marks=window.__marks||[];
+function cap(k,t){window.__marks.push({t:performance.now()+260,k:'cap',x:k});const c=document.getElementById('cap');c.classList.remove('on');setTimeout(()=>{document.getElementById('capk').textContent=k;document.getElementById('capt').innerHTML=t;c.classList.add('on');},260);}
 function tap(x,y){const s=document.getElementById('screen');const d=document.createElement('div');d.className='tap';d.style.left=(x*1.6)+'px';d.style.top=(80+y*1.6)+'px';s.appendChild(d);setTimeout(()=>d.remove(),900);}
 
 const SX=230,SY=524,K=1.6;
@@ -73,7 +74,7 @@ function elRect(sel){const e=appDoc().querySelector(sel);if(!e)return null;const
 function placeSpot(r,pad){const sp=document.getElementById('spot');sp.style.left=(SX+(r.x-pad)*K)+'px';sp.style.top=(SY+(r.y-pad)*K)+'px';sp.style.width=((r.w+pad*2)*K)+'px';sp.style.height=((r.h+pad*2)*K)+'px';}
 let trackOn=false;
 (function loop(){const sc=document.getElementById('screen');if(sc.scrollTop||sc.scrollLeft){sc.scrollTop=0;sc.scrollLeft=0;}const ph=document.querySelector('.phone');if(ph.scrollTop)ph.scrollTop=0;if(document.scrollingElement.scrollTop)document.scrollingElement.scrollTop=0;if(false){const r=elRect(trackSel);if(r){const sp=document.getElementById('spot');const L=SX+(r.x-trackPad)*K,T=SY+(r.y-trackPad)*K;const cl=parseFloat(sp.style.left)||L,ct=parseFloat(sp.style.top)||T;if(Math.abs(cl-L)>0.5||Math.abs(ct-T)>0.5){sp.style.left=(cl+(L-cl)*.25)+'px';sp.style.top=(ct+(T-ct)*.25)+'px';}}}requestAnimationFrame(loop);})();
-function focusEl(sel,kick,title,sub,opts){opts=opts||{};
+function focusEl(sel,kick,title,sub,opts){opts=opts||{};window.__marks.push({t:performance.now()+(opts.fast?260:760),k:'focus',x:title});
  const r=elRect(sel);if(!r)return false;const pad=opts.pad||10;trackSel=sel;trackPad=pad;
  const x=SX+(r.x-pad)*K,y=SY+(r.y-pad)*K,w=(r.w+pad*2)*K,h=(r.h+pad*2)*K;
  trackOn=false;const sp0=document.getElementById('spot');sp0.classList.remove('on');placeSpot(r,pad);
@@ -93,5 +94,5 @@ function unfocus(){trackOn=false;trackSel=null;document.getElementById('spot').c
 
 function setCover(n,t,sub,img){document.getElementById('cvn').textContent=n;document.getElementById('cvt').innerHTML=t;document.getElementById('cvs').innerHTML=sub;document.getElementById('cvi').src=img;}
 function coverOff(){document.getElementById('cover').classList.add('off');}
-function endcard(){document.getElementById('end').classList.add('on');}
+function endcard(){window.__marks.push({t:performance.now(),k:'end'});document.getElementById('end').classList.add('on');}
 </script></body></html>

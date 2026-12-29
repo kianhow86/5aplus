@@ -20,7 +20,7 @@ const tap=async sel=>{await p.evaluate(()=>hideSpot());await W(220);const r=awai
 await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttStreak=()=>4;V.view='hub';render();});
 const jump=s=>f.evaluate(s=>{T._pausedAt=s;T._startedAt=Date.now();T.elapsed=s;},s);
 await p.evaluate(()=>setCover('TUTORIAL 04 · MEETING ROLES','Every role,<br><i>made easy.</i>','Know what<br>to do, then<br>do it.','assets/cover-roles.png'));await W(400);
-const START=(Date.now()-T0)/1000;
+const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-pill[data-ak-go="roles"]','Got a role this week?','Every role, explained','In plain words.',{max:2});await W(1600);
 await tap('.ak-pill[data-ak-go="roles"]');await p.evaluate(()=>unfocus());await W(600);
@@ -38,6 +38,7 @@ await f.evaluate(()=>document.querySelector('[data-action="toggle-timer"]').clic
 await jump(240);await W(1100);await jump(300);await W(1100);await jump(360);await W(1500);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(2500);
+{const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/04-meeting-roles.mp4']);

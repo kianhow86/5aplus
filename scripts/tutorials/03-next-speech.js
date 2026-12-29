@@ -29,7 +29,7 @@ const clickSel=s=>f.evaluate(s=>document.querySelector(s).click(),s);
 const clickText=(s,t)=>f.evaluate(([s,t])=>[...document.querySelectorAll(s)].find(x=>(x.innerText||'').includes(t)).click(),[s,t]);
 const tagText=(s,t,id)=>f.evaluate(([s,t,id])=>{const e=[...document.querySelectorAll(s)].find(x=>(x.innerText||'').includes(t));if(e)e.id=id;return !!e;},[s,t,id]);
 await p.evaluate(()=>setCover('TUTORIAL 03 · OUTLINE & SPEECH COACH','Your speech,<br><i>planned and<br>coached.</i>','Outline it,<br>rehearse it,<br>get notes.','assets/cover-outline.png'));await W(400);
-const START=(Date.now()-T0)/1000;
+const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 // plan
 await focus('.ak-pill[data-ak-go="ob-new"]','Before your speech','Plan it first','Built on your Pathways project.',{max:2});await W(1600);
@@ -56,6 +56,7 @@ await focus('#vso','Against your plan','What you kept, what you skipped',null,{m
 await focus('.cn-prio','Next rehearsal','One priority','Go again with this focus.',{max:1.6},'center');await W(1900);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(2500);
+{const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/03-next-speech.mp4']);
