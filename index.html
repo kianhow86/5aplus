@@ -12394,7 +12394,9 @@ K OPENS: <what you would say first, as a mentor texting them right after they sp
 - It must fit THIS answer, so it would make no sense on anyone else's. Never use a stock opener such as "Thanks for sharing", "Great job" or "I enjoyed that".
 - Always be warm, but keep praise honest. Strong answer: let them enjoy it, say how it made you feel. Mixed answer: say what stayed with you. Weak, off topic or rambling answer: never praise the quality; be warm about the person and how hard it is to speak with no preparation. If they apologised or put themselves down, gently tell them there is no need.
 - Very little to go on (under about 60 words): be light and friendly about it being short, credit them for saying it out loud, and be curious to hear more. Never call it a speech, and never "wonderful", "great" or "amazing".
+- They practised alone on their phone: never mention a room, a stage or an audience. Do not state how long they spoke, and never hint that they should have known better. Never say something is a habit or happened before.
 - No verdict or score ("very close", "almost there"), no advice, no word-for-word quote, no mention of structure. Do not repeat what you will say in WHAT WORKED. Never invent facts or feelings about them.
+- After the notes, write only the app lines you were asked for: no dividers and no extra comments.
 Tone examples (never copy them): strong: "Paper boats with your grandmother. I could picture the two of you out there, and it made me smile. That's a personal one to share, and I'm glad you did." Weak: "That's a tricky one to get with no warning, and you kept talking anyway. That takes nerve. And no need to say sorry, not to me. Let's look at it together." Short: "Noodles with your mum, now I'm hungry! A short one today, and that's fine. You said it out loud, which is the hard part. I'd love to hear the rest."`;
 function _ttParseHello(text){
   if(typeof text!=='string')return {text,hello:''};
@@ -12409,9 +12411,13 @@ function _ttParseHello(text){
 function _ttChatMode(){return TTP.track!=='real'&&!_mpSample()&&!_mpScen();}
 function _kcBuckets(raw){
   const stripMd=s=>s.replace(/^\s*#+\s*/,"").replace(/\*+/g,"").replace(/(^|[：:]\s*)>\s*/g,"$1").replace(/__/g,"").replace(/^_+|_+$/g,"").trim();
-  const b={};let cur=null;const rest=[];
+  const b={};let cur=null,done=false;const rest=[],mapped=!!(TTP.shape&&TTP.shape.map&&TTP.shape.map.length);
   String(raw||'').split("\n").forEach(line=>{
-    const t=stripMd(line.trim());if(!t)return;
+    if(done)return;
+    if(/^[\s\-–—*_=]+$/.test(line)){if(cur==='action'&&b.action)done=true;return;} // divider; nothing after the last section belongs in the notes
+    const bullet=/^\s*[-•*]\s+/.test(line);
+    if(bullet&&cur==='struct'&&mapped)return; // the checklist already shows these
+    const t=stripMd(line.trim().replace(/^[-•*]\s+/,''));if(!t)return;
     const sec=COACH_SECTIONS.find(x=>x.emojis.test(t)||x.keywords.test(t));
     if(sec){cur=sec.key;const i=t.indexOf(':');const a=i>=0?t.slice(i+1).trim():'';b[cur]=(b[cur]||'')+(a?a+' ':'');return;}
     if(cur)b[cur]=(b[cur]||'')+t+' ';else rest.push(t);
@@ -12464,7 +12470,9 @@ function _ttpChatHtml(text){
   Object.keys(b).filter(k=>!['worked','struct','mainpt','action','_rest'].includes(k)).forEach(k=>msgs.push('<div class="kc-b">'+escHtml(b[k])+'</div>'));
   // 4 · try next time, with the line to say
   if(b.action){
-    const m=b.action.match(/[“"]([^”"]{6,})[”"]/);
+    // The line to say is one K wrote. Quotes of their own words stay in the text.
+    const said=' '+_kcNorm(TTP.transcript)+' ';
+    const m=[...b.action.matchAll(/[“"]([^”"]{6,})[”"]/g)].filter(x=>{const q=_kcNorm(x[1]);return q.split(' ').length>=4&&!said.includes(' '+q+' ');}).pop();
     let h='<div class="kc-b">';
     if(m){const pre=b.action.slice(0,m.index).trim().replace(/[:,]\s*$/,':'),post=b.action.slice(m.index+m[0].length).trim().replace(/^[.,;]\s*/,'');
       h+=escHtml(pre||'Next time, try:')+'<span class="kc-say">“'+escHtml(m[1])+'”</span>'+(post?'<div style="margin-top:8px">'+escHtml(post)+'</div>':'');}

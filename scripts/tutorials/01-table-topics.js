@@ -57,7 +57,7 @@ await p.evaluate(()=>hideSpot());await W(250);
 await f.evaluate(()=>{V.view='tt-practice';TTP.phase='setup';TTP.question='';render();window.scrollTo(0,0);});await W(700);
 await focus('.tts-card','Any time','Practise any topic','Add a meeting theme. Pick a style: story, opinion, what if.',{max:1.4},'center');await W(2650);
 await p.evaluate(()=>hideSpot());await W(250);
-await p.evaluate(()=>endcard());await W(3000);
+await p.evaluate(()=>endcard());await W(3400);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
