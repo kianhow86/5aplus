@@ -70,7 +70,12 @@ def tts(client, text, voice_id):
         with open(path, "wb") as f:
             for chunk in audio:
                 f.write(chunk)
-    return path
+    trimmed = path[:-4] + "-trim.wav"
+    if not os.path.exists(trimmed):  # drop the silence ElevenLabs leaves at each end
+        sr = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af",
+                        f"{sr},areverse,{sr},areverse", trimmed], check=True)
+    return trimmed
 
 
 def build(client, num, lines, voice_id):

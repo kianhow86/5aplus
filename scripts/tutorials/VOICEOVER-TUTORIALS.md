@@ -9,15 +9,15 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | On screen | Voice |
 |---|---|
 | Cover | Table Topics, every day. |
-| A new topic | Every day, there's a new topic. Answer it out loud. |
-| Speak for 1–2 minutes | Speak for a minute or two. |
+| A new topic | A new topic, every day. |
+| Speak for 1–2 minutes | Speak for a minute. |
 | K coaches you | K coaches you, instantly. |
 | Your highlight | First, your highlight: what you did well. |
 | One thing to improve | Then one thing to improve, with a line to try. |
 | See how you built it | See the shape of your answer. |
 | Spot the missing piece | And spot the piece that was missing. |
-| Learn from each other | Then see what worked for others. |
-| End card | TM Companion. Free to use. |
+| Learn from each other | See what worked for others. |
+| End card | TM Companion. |
 
 ## 02 · Ask K, any time
 
@@ -31,8 +31,8 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Ideas for what to ask next | Plus ideas for what to ask next. |
 | Tell K what's coming up | Got a role this week? Just say so. |
 | Step by step | K opens the guide for your role. |
-| Just what you need | Just what you need, in plain words. |
-| End card | TM Companion. Free to use. |
+| Just what you need | Just what you need. |
+| End card | TM Companion. |
 
 ## 03 · Your speech, planned and coached
 
@@ -42,12 +42,12 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Plan it first | Before you speak, plan it. |
 | See where your minutes go | Every part is timed. |
 | Opening, examples, close | K checks your plan before you rehearse. |
-| Rehearse it out loud | Then rehearse it, out loud. |
+| Rehearse it out loud | Rehearse it. |
 | K coaches you | And K coaches you. |
 | Did you meet it? | Did you meet your project's objective? |
 | What you kept, what you skipped | What you kept from your plan, and what you skipped. |
-| One priority | And one thing to focus on next time. |
-| End card | TM Companion. Free to use. |
+| One priority | One priority. |
+| End card | TM Companion. |
 
 ## 04 · Every role, made easy
 
@@ -58,7 +58,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | What matters most | K's note tells you what matters most. |
 | Just what you need | Then the steps, in plain words. |
 | Lights, ready to run | Timing? The lights are ready to run. |
-| End card | TM Companion. Free to use. |
+| End card | TM Companion. |
 
 ## 05 · Interview next week? Practice here.
 
@@ -67,13 +67,13 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Cover | Interview next week? Practice here. |
 | Practice the real thing | Practice the real thing. K plays the other person. |
 | Job, work, clients, people | Pick what's coming up. |
-| Who, what, your price | You get a brief, a new scene every time. |
+| Who, what, your price | You get a brief. |
 | Answer like it's real | Answer like it's real. |
 | Just like a real client | Then they push back, just like real life. |
 | The client decides | At the end, they decide. |
 | What they didn't tell you | And you see what they didn't tell you. |
-| A better line to try | K gives you a better line to try. |
-| End card | TM Companion. Free to use. |
+| A better line to try | A better line to try. |
+| End card | TM Companion. |
 
 ## 06 · Your app, your way
 
@@ -85,5 +85,5 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Untick what you don't need | Untick what you don't need. |
 | Set up your home | Set up your home. |
 | Just your tools | Now it's just your tools. |
-| Follows your picks too | And Ask K follows your picks too. |
-| End card | TM Companion. Free to use. |
+| Follows your picks too | Ask K, too. |
+| End card | TM Companion. |
