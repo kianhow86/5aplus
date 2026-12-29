@@ -1,2 +1,7 @@
 posters/
 scripts/tutorials/out/
+# Local secrets written by `elevenlabs onboard`
+/.env
+
+# Local secrets (ElevenLabs onboarding)
+.env
