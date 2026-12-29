@@ -4149,18 +4149,8 @@ html[data-theme="dark"] .t1 .c-coach{--c:#C4AEFF} html[data-theme="dark"] .t1 .c
 .tb-spot{margin:0 0 10px;padding:14px;border-radius:16px;background:linear-gradient(160deg,rgba(235,203,107,.16),rgba(235,203,107,.05));border:1px solid rgba(235,203,107,.45)}
 .tb-spot-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .tb-spot-k{font-size:11px;font-weight:800;letter-spacing:.12em;color:#D4A72C}
-/* ── Table Topics feedback as K's messages (F+) ── */
-.kc{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
-.kc-day{text-align:center;font-size:11.5px;color:var(--text-3);margin:4px 0 6px}
-.kc-row{display:flex;gap:8px;align-items:flex-end}
-.kc-av{width:30px;height:30px;border-radius:50%;flex:none}
-.kc-sp{width:30px;flex:none}
-.kc-b{max-width:calc(100% - 38px);padding:11px 14px;border-radius:20px 20px 20px 6px;background:#1D1D25;border:1px solid rgba(255,255,255,.04);font-size:15px;line-height:1.45;color:#E8E8EC}
-.kc-b b{color:#fff;font-weight:650}
-.kc-hl{background:linear-gradient(165deg,#33290E 0%,#211D12 75%);border-color:rgba(255,214,10,.22)}
-.kc-k{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#FFD60A;margin-bottom:6px}
-.kc-k.g{color:#5EB975}
-.kc-q{display:block;margin:8px 0 2px;padding-left:11px;border-left:3px solid #FFD60A;color:#fff;font-weight:650;font-size:16px;line-height:1.38}
+/* ── Table Topics feedback: one takeaway, then up to three cards ── */
+.kc{display:flex;flex-direction:column;gap:10px;margin:2px 0 4px}
 .kc-share{margin-top:10px;padding:10px 11px;border-radius:14px;background:rgba(0,0,0,.28);display:flex;align-items:center;gap:10px}
 .kc-avs{display:flex;flex:none}.kc-avs i{width:24px;height:24px;border-radius:50%;border:2px solid #241F12;margin-left:-8px;font-style:normal;font-size:10px;font-weight:800;color:#141414;display:flex;align-items:center;justify-content:center}.kc-avs i:first-child{margin-left:0}
 .kc-share .tx{flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:#EAE2C6}.kc-share .tx b{color:#FFD60A}
@@ -4173,28 +4163,35 @@ html[data-theme="dark"] .t1 .c-coach{--c:#C4AEFF} html[data-theme="dark"] .t1 .c
 .kc-sg span{display:block;font-size:13px;color:#E3E3E8;margin-top:2px;line-height:1.35}
 .kc-sg.miss{background:transparent;border:1.5px dashed #F0B75A}.kc-sg.miss .ck{background:rgba(240,183,90,.2);color:#F0B75A}.kc-sg.miss b{color:#F0B75A}
 .kc-lnk{display:inline-block;margin-top:9px;font:inherit;font-size:13px;font-weight:650;color:#B79BFF;background:none;border:0;padding:0;cursor:pointer}
-.kc-say{display:block;margin-top:9px;padding:11px 13px;border-radius:14px;background:#2C2244;color:#fff;font-weight:650;font-size:15px;line-height:1.4}
-.kc-time{font-size:11px;color:var(--text-3);padding-left:38px;margin:2px 0 2px}
-.kc-chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0 38px}
+.kc-chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
 .kc-chip{font:inherit;font-size:13px;font-weight:650;padding:9px 13px;border-radius:99px;border:1px solid #3A3150;background:transparent;color:#D6C9FF;cursor:pointer}
 .kc-chip.p{background:#8B5CFF;border-color:#8B5CFF;color:#fff}
-html[data-theme="light"] [data-lt-keep] .kc-b{background:#F1F1F5;color:#2A2A30;border-color:rgba(0,0,0,.05)}
-html[data-theme="light"] [data-lt-keep] .kc-b b{color:#111}
-html[data-theme="light"] [data-lt-keep] .kc-hl{background:linear-gradient(165deg,#FFF3C4 0%,#FBF6E6 75%);border-color:rgba(200,150,0,.3)}
-html[data-theme="light"] [data-lt-keep] .kc-k{color:#9A6B00}
-html[data-theme="light"] [data-lt-keep] .kc-q{color:#111;border-left-color:#E0A800}
 html[data-theme="light"] [data-lt-keep] .kc-share{background:rgba(0,0,0,.05)}html[data-theme="light"] [data-lt-keep] .kc-share .tx{color:#5A4A1A}html[data-theme="light"] [data-lt-keep] .kc-share .tx b{color:#9A6B00}
 html[data-theme="light"] [data-lt-keep] .kc-sg{background:#E8F5EC;border-color:#B9DEC6}html[data-theme="light"] [data-lt-keep] .kc-sg span{color:#2A2A30}html[data-theme="light"] [data-lt-keep] .kc-sg b{color:#1F7A44}
-html[data-theme="light"] [data-lt-keep] .kc-k.g{color:#1F7A44}
-html[data-theme="light"] [data-lt-keep] .kc-b:not(.kc-hl){background:#fff;border-color:rgba(20,26,33,.09)}
 html[data-theme="light"] [data-lt-keep] .kc-sg .ck{background:#2E8B57;color:#fff}
 html[data-theme="light"] [data-lt-keep] .kc-sg.miss{background:#FFF9EC;border-color:#D9962B}html[data-theme="light"] [data-lt-keep] .kc-sg.miss b{color:#8A5A00}html[data-theme="light"] [data-lt-keep] .kc-sg.miss .ck{background:#F6DFB2;color:#8A5A00}
 html[data-theme="light"] [data-lt-keep] .kc-lnk{color:#5B3FD0}
 html[data-theme="light"] [data-lt-keep] .kc-sbtn{background:#FFD60A;color:#1a1500}
 html[data-theme="light"] [data-lt-keep] .kc-reac span{background:#FBE9A8;color:#6E4D00}
 html[data-theme="light"] [data-lt-keep] .kc-avs i{border-color:#F3ECD2;color:#141414}
-html[data-theme="light"] [data-lt-keep] .kc-say{background:#ECE6FF;color:#24164A}
 html[data-theme="light"] [data-lt-keep] .kc-chip{color:#5B3FD0;border-color:#CFC4F5}html[data-theme="light"] [data-lt-keep] .kc-chip.p{color:#fff}
+.nx-h{margin:-8px 2px 16px}.nx-h .qq{font-size:14px;line-height:1.4;font-weight:500;color:#9A9AA4}
+.nx-hd{font-size:23px;line-height:1.2;letter-spacing:-.022em;font-weight:720;color:#fff;margin-top:10px;text-wrap:balance}.nx-hd em{font-style:normal;color:#FFB067}
+.nx-st{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:11px;font-size:13.5px;font-weight:550;color:#9A9AA4}.nx-st b{font-weight:650}.nx-st .green{color:#5EB975}.nx-st .amber{color:#F0B75A}.nx-st .red{color:#FF8A7A}
+.nx{border-radius:22px;padding:15px 16px 16px;border:1px solid var(--bd);background:var(--bg);overflow:hidden}.nx[data-nx]{cursor:pointer}
+.nx.gd{--c:#FFD60A;--bg:linear-gradient(165deg,#4A3A08,#2B230C 80%);--bd:rgba(255,214,10,.3)}.nx.gr{--c:#7FE0A6;--bg:linear-gradient(165deg,#14422E,#10281F 80%);--bd:rgba(95,200,140,.3)}.nx.vi{--c:#CDBBFF;--bg:linear-gradient(165deg,#43298C,#291B52 80%);--bd:rgba(170,140,255,.34)}.nx.bl{--c:#9CCBFF;--bg:linear-gradient(165deg,#173F66,#11283F 80%);--bd:rgba(120,180,255,.3)}.nx.te{--c:#7FDCE0;--bg:linear-gradient(165deg,#114349,#0F2A2E 80%);--bd:rgba(100,205,210,.3)}
+.nx{--tx:#DCDCE4;--hi:#fff;--dim:rgba(255,255,255,.62);--or:#FFB067;--ln:#5FC88C;--mu:#9FB0BE;--nf:rgba(255,255,255,.1);--mb:rgba(255,255,255,.05)}
+.nx-l{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--c);text-transform:uppercase}
+.nx p{margin:8px 0 0;font-size:15.5px;line-height:1.42;color:var(--tx)}.nx p b{color:var(--hi);font-weight:680}.nx em{font-style:normal;font-weight:680;color:var(--or)}
+.nx-q{margin-top:8px;font-size:20px;line-height:1.3;font-weight:680;letter-spacing:-.012em;color:var(--dim)}.nx-q b{color:var(--hi);font-weight:720}.nx-q.all{color:var(--hi)}
+.nx-m{display:flex;align-items:center;justify-content:center;gap:7px;width:calc(100% + 32px);height:46px;margin:15px -16px -16px;border:0;border-top:1px solid var(--bd);background:var(--mb);font:inherit;font-size:14.5px;font-weight:680;color:var(--c);cursor:pointer}.nx-m svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.nx-m[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nx-m:focus-visible{outline:2px solid var(--c);outline-offset:-4px;border-radius:20px}
+.nx-x[hidden]{display:none}.nx-x{animation:nxIn .28s ease-out}@keyframes nxIn{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.nx-x{animation:none}}
+.nx-d{display:block;width:100%;margin-top:12px}.nx-d text{font-family:inherit;font-weight:650;text-anchor:middle}
+.nx-d .ok{stroke:var(--ln);fill:var(--nf)}.nx-d .mi{stroke:var(--or);fill:none;stroke-dasharray:6 6}.nx-d .mu{stroke:var(--mu);fill:var(--nf)}.nx-d .t{fill:var(--hi)}.nx-d .to{fill:var(--or)}.nx-d .tm{fill:var(--mu)}.nx-d path{fill:none;stroke-width:3;stroke-linecap:round}.nx-d path.ok{fill:none}.nx-d path.mu{fill:none;stroke-width:2.4;stroke-dasharray:2 7}
+html[data-theme="light"] [data-lt-keep] .nx{--tx:#3A3A44;--hi:#14141A;--dim:rgba(20,20,26,.62);--or:#B54708;--ln:#2E8B57;--mu:#5E7082;--nf:#fff;--mb:rgba(255,255,255,.5)}
+html[data-theme="light"] [data-lt-keep] .nx.gd{--c:#7A5600;--bg:linear-gradient(165deg,#FFEDAE,#FBF3DA 80%);--bd:rgba(180,135,0,.32)}html[data-theme="light"] [data-lt-keep] .nx.gr{--c:#1B6B42;--bg:linear-gradient(165deg,#D3F0DF,#EAF7EF 80%);--bd:rgba(46,139,87,.3)}html[data-theme="light"] [data-lt-keep] .nx.vi{--c:#5232BE;--bg:linear-gradient(165deg,#E2D8FF,#F1ECFF 80%);--bd:rgba(110,80,220,.28)}html[data-theme="light"] [data-lt-keep] .nx.bl{--c:#1D5C9C;--bg:linear-gradient(165deg,#D3E7FC,#EAF3FD 80%);--bd:rgba(40,110,190,.28)}html[data-theme="light"] [data-lt-keep] .nx.te{--c:#0F666C;--bg:linear-gradient(165deg,#CDEFF0,#E8F7F8 80%);--bd:rgba(20,125,130,.28)}
+html[data-theme="light"] [data-lt-keep].nx-h .qq,html[data-theme="light"] [data-lt-keep].nx-h .nx-st{color:#5E5E6A}html[data-theme="light"] [data-lt-keep].nx-h .nx-hd{color:#14141A}html[data-theme="light"] [data-lt-keep].nx-h .nx-hd em{color:#B54708}html[data-theme="light"] [data-lt-keep].nx-h .green{color:#1F7A44}html[data-theme="light"] [data-lt-keep].nx-h .amber{color:#8A5A00}html[data-theme="light"] [data-lt-keep].nx-h .red{color:#B3261E}
 
 .tb-tag{flex:none;white-space:nowrap;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(235,203,107,.28);color:#8A5A10}
 html[data-theme="dark"] .tb-tag{color:#F2D37A}
@@ -12329,12 +12326,18 @@ function _ttpRenderDone(app){
   h+='<button class="top-bar-btn" data-action="ttp-new">'+(_dEs?'Another speech':(_dMt||TTP.track==='real')?'New scenario':_ttIsDaily()?'Other topics':'New question')+'</button>';
   h+='</div>';
 
-  h+='<div class="ttp-done-question">'+escHtml(_dEs?'Your evaluation of '+_dEs.speaker+' · “'+_dEs.title+'”':TTP.question)+'</div>';
+  const _nx=_ttChatMode();
+  if(_nx){
+    h+='<div class="nx-h" data-lt-keep><div class="qq">'+escHtml(TTP.question)+'</div><div class="nx-hd" id="ttp-head">'+(TTP.aiLoading?'':_nxHead())+'</div>';
+    h+='<div class="nx-st"><b class="'+durClass+'">'+fmtMs(TTP.elapsed*1000)+' · '+durNote.replace(' ✓','').toLowerCase()+'</b><span>'+TTP.totalWords+' words</span>'+(wpm?'<span>'+wpm+' wpm</span>':'')+'</div></div>';
+  }else h+='<div class="ttp-done-question">'+escHtml(_dEs?'Your evaluation of '+_dEs.speaker+' · “'+_dEs.title+'”':TTP.question)+'</div>';
 
-  h+='<div class="ps-results-grid">';
-  h+='<div class="ps-result-card"><div class="ps-result-n '+durClass+'">'+fmtMs(TTP.elapsed*1000)+'</div><div class="ps-result-lbl">Duration</div><div class="ps-result-sub '+durClass+'">'+durNote+'</div></div>';
-  h+='<div class="ps-result-card"><div class="ps-result-n">'+TTP.totalWords+'</div><div class="ps-result-lbl">Words</div>'+(wpm?'<div class="ps-result-sub">'+wpm+' wpm</div>':'')+'</div>';
-  h+='</div>';
+  if(!_nx){
+    h+='<div class="ps-results-grid">';
+    h+='<div class="ps-result-card"><div class="ps-result-n '+durClass+'">'+fmtMs(TTP.elapsed*1000)+'</div><div class="ps-result-lbl">Duration</div><div class="ps-result-sub '+durClass+'">'+durNote+'</div></div>';
+    h+='<div class="ps-result-card"><div class="ps-result-n">'+TTP.totalWords+'</div><div class="ps-result-lbl">Words</div>'+(wpm?'<div class="ps-result-sub">'+wpm+' wpm</div>':'')+'</div>';
+    h+='</div>';
+  }
   const _cvD=TTP.track==='real'&&TTP.convo&&TTP.convo.length>1?TTP.convo:null;
   if(_cvD){
     const fs=_rwFuSecs(TTP.scenario),ms=(TT_REAL[TTP.scenario]||TT_REAL.interview).secs;
@@ -12384,29 +12387,60 @@ function _ttpRenderDone(app){
 
 
 // ── Table Topics feedback as K's messages (F+) ──
-// K opens like a mentor would, in the same reply as the notes (no extra AI call)
-const TT_HELLO_PROMPT=`
+// The one-screen layout: a takeaway, which card to show in the middle, its drawing, and the words
+// to make bold. All of it comes in the same reply as the notes (no extra AI call).
+const TT_LAYOUT_PROMPT=`
 
-One more line for the app: BEFORE the four sections, start your reply with ONE line in exactly this form:
-K OPENS: <what you would say first, as a mentor texting them right after they spoke>
-- The job of this line is emotional value: the speaker should feel seen, cared about and glad they spoke, before any coaching starts. Sound like a warm mentor who is on their side, not a report. Two to four short sentences, 45 words at most, spoken to "you".
-- Do these in a natural order: (1) react like a person to the actual thing they talked about, naming it; (2) say what that means about THEM or the effort it took, for example that it was brave to try, that they kept going, that it was personal; (3) leave them feeling you are in this together.
-- It must fit THIS answer, so it would make no sense on anyone else's. Never use a stock opener such as "Thanks for sharing", "Great job" or "I enjoyed that".
-- Always be warm, but keep praise honest. Strong answer: let them enjoy it, say how it made you feel. Mixed answer: say what stayed with you. Weak, off topic or rambling answer: never praise the quality; be warm about the person and how hard it is to speak with no preparation. If they apologised or put themselves down, gently tell them there is no need.
-- Very little to go on (under about 60 words): be light and friendly about it being short, credit them for saying it out loud, and be curious to hear more. Never call it a speech, and never "wonderful", "great" or "amazing".
-- They practised alone on their phone: never mention a room, a stage or an audience. Do not state how long they spoke, and never hint that they should have known better. Never say something is a habit or happened before.
-- No verdict or score ("very close", "almost there"), no advice, no word-for-word quote, no mention of structure. Do not repeat what you will say in WHAT WORKED. Never invent facts or feelings about them.
-- After the notes, write only the app lines you were asked for: no dividers and no extra comments.
-Tone examples (never copy them): strong: "Paper boats with your grandmother. I could picture the two of you out there, and it made me smile. That's a personal one to share, and I'm glad you did." Weak: "That's a tricky one to get with no warning, and you kept talking anyway. That takes nerve. And no need to say sorry, not to me. Let's look at it together." Short: "Noodles with your mum, now I'm hungry! A short one today, and that's fine. You said it out loud, which is the hard part. I'd love to hear the rest."`;
-function _ttParseHello(text){
-  if(typeof text!=='string')return {text,hello:''};
-  let hello='';
-  const keep=text.split('\n').filter(l=>{
-    const m=l.match(/^[\s*#_>]*K\s*OPENS[\s*_]*[:：]\s*(.*)$/i);if(!m)return true;
-    if(!hello)hello=m[1].replace(/\*+/g,'').replace(/^["“”\s]+|["“”\s]+$/g,'').slice(0,420);
+HOW TO WRITE "ONE THING" (this replaces the instruction above): <what to do, 8 words at most>: "<one sentence they could actually say next time>" <one short sentence on why it helps>
+Always include the sentence in quotation marks. If the best fix is to stop earlier, the quoted sentence is their own best last line.
+The sentence is something THEY could truthfully say: build it only from what they told you, or from a general meaning that fits their story. Never invent events, habits, numbers or feelings about their life. If the answer needs more detail, start the sentence and leave the detail for them to fill in, ending with …, for example "The first time we made it together, …". Keep it under 18 words, in plain spoken English.
+
+SPOTLIGHT: choose the words that feel most human and specific (a person, a place, a picture), not a general statement.
+
+PART NAMES: in STRUCTURE and SHAPE TAG use exactly these names. PREP: Point, Reason, Example, Point again. Past, present, future: Past, Present, Future. Problem, solution, result: Problem, Solution, Result. One story, one point: Moment, What happened, Point. STAR: Situation, Task, Action, Result. What, so what, now what: What, So what, Now what. Always include the SHAPE TAG line.
+
+THREE MORE LINES FOR THE APP, after everything else, each on one line, exactly in these forms. Keep the labels K HEADLINE, K CARD and K KEYS in English.
+
+K HEADLINE: <the whole evaluation in one sentence, 12 words at most, with the key words between *asterisks*>
+- Spoken to "you", warm, about THIS answer. It says what already works or the one thing that would make it work. The speaker should feel seen and want to go again.
+- Never a score or a label, never "great job", never what they did wrong. For a weak answer, make the fix sound easy. If they apologised or put themselves down, be extra kind.
+- They practised alone on their phone: never mention a room, a stage or an audience. Never say something is a habit or happened before.
+- Examples (never copy them): strong: "You're *one line away* from a great story." Weak: "Pick *one answer*, and this will work."
+
+K CARD: <STRUCTURE, MAIN POINT, OPENING or ENDING> | <one sentence from you to them, 16 words at most, key words between *asterisks*> | <drawing>
+Choose the ONE card that would help this speaker most:
+- STRUCTURE: they were near a shape (even with one part missing, such as the point), or used one well. Drawing: every part of the shape from your SHAPE TAG, in order, each with one emoji that fits THEIR words. Use "?" as the emoji for a missing part.
+- MAIN POINT: too many ideas, or no clear answer. Drawing: 2 to 4 of the ideas they mentioned, then "?" with what is missing in 2 or 3 words.
+- OPENING: only when something stronger that they DID say came later. Drawing: 2 or 3 moments in the order they told them. No "?". The LAST one is the moment that should have come first.
+- ENDING: only when they made their point and then kept going. Drawing: 2 or 3 moments in order. No "?". The LAST one is what to leave out, and the one before it is where to stop.
+Drawing format: <emoji> <label, 3 words at most> ; <emoji> <label> ; … Use one simple emoji each. Example: 🌧️ Moment ; ⛵ What happened ; ? Point
+
+K KEYS: <2 to 4 short phrases, separated by |, that should be bold: the strongest words in the SPOTLIGHT quote and the strongest words in your ONE THING sentence, copied exactly>
+
+In these three lines use everyday words and no dashes. Write nothing else: no dividers and no extra comments.`;
+function _ttParseLayout(text){
+  const o={text,head:'',card:null,keys:[]};
+  if(typeof text!=='string')return o;
+  const unq=x=>{x=x.trim();return /^["“]/.test(x)?x.replace(/^["“\s]+|["”\s]+$/g,''):x;},dash=x=>x.replace(/\s+[—–-]\s+/g,', ').replace(/,\s*,/g,',');
+  o.text=text.split('\n').filter(l=>{
+    const m=l.match(/^[\s*#_>`]*K\s*(HEADLINE|CARD|KEYS|OPENS)[\s*_]*[:：]\s*(.*)$/i);if(!m)return true;
+    const k=m[1].toUpperCase();let v=m[2].trim();if((v.match(/\*\*/g)||[]).length%2)v=v.replace(/^\*\*\s*/,'');
+    if(k==='HEADLINE'&&!o.head)o.head=dash(unq(v)).replace(/\*\*/g,'*').slice(0,140);
+    if(k==='KEYS'&&!o.keys.length)o.keys=v.replace(/\*+/g,'').split('|').map(unq).filter(x=>x.length>1).slice(0,5);
+    if(k==='CARD'&&!o.card){
+      const p=v.split('|').map(x=>x.trim()),t=(p[0]||'').replace(/\*+/g,'').toUpperCase();
+      const type=/STRUCT/.test(t)?'struct':/MAIN|POINT/.test(t)?'point':/OPEN/.test(t)?'open':/END/.test(t)?'end':null;
+      const nodes=(p.slice(2).join('|')||'').split(/\s*[;；]\s*/).map(x=>{
+        const q=x.replace(/[*"“”]+/g,'').trim().match(/^(\S+)\s+(.+)$/);if(!q)return null;
+        const miss=/^[?？❓❔]/.test(q[1]);
+        if(!miss&&!/\p{Extended_Pictographic}|\p{RI}/u.test(q[1]))return {e:'•',l:q[0].slice(0,26)};
+        return {e:miss?'?':q[1],l:q[2].slice(0,26),miss};
+      }).filter(Boolean).slice(0,5);
+      if(type)o.card={type,line:dash(unq(p[1]||'')).replace(/\*\*/g,'*').slice(0,180),nodes};
+    }
     return false;
-  });
-  return {text:keep.join('\n').trim(),hello};
+  }).join('\n').trim();
+  return o;
 }
 function _ttChatMode(){return TTP.track!=='real'&&!_mpSample()&&!_mpScen();}
 function _kcBuckets(raw){
@@ -12420,7 +12454,9 @@ function _kcBuckets(raw){
     if(cur==='struct'&&mapped&&(bullet||/^[A-Za-z ,()]{2,28}:\s*(["“(]|missing)/i.test(t)))return; // the checklist already shows these
     if(!/[.!?:;,…"”)]$/.test(t))t+='.';
     const sec=COACH_SECTIONS.find(x=>x.emojis.test(t)||x.keywords.test(t));
-    if(sec){cur=sec.key;const i=t.indexOf(':');const a=i>=0?t.slice(i+1).trim():'';b[cur]=(b[cur]||'')+(a?a+' ':'');return;}
+    if(sec){cur=sec.key;const i=t.indexOf(':');let a=i>=0?t.slice(i+1).trim():'';
+      if(cur==='action'&&/ONE\s+THING/i.test(t))a=t.replace(/^.*?ONE\s+THING\s*[—–:-]*\s*/i,''); // "ONE THING — do this: …"
+      b[cur]=(b[cur]||'')+(a?a+' ':'');return;}
     if(cur)b[cur]=(b[cur]||'')+t+' ';else rest.push(t);
   });
   Object.keys(b).forEach(k=>{b[k]=b[k].trim();if(!b[k])delete b[k];});
@@ -12428,65 +12464,124 @@ function _kcBuckets(raw){
   return b;
 }
 function _kcNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
-function _ttpChatHtml(text){
-  const b=_kcBuckets(text);
-  if(Object.keys(b).length<2&&!b.worked)return '<div class="kc" data-lt-keep><div class="kc-row"><img class="kc-av" src="icons/icon-192.png" alt=""><div class="kc-b">'+escHtml(String(text).trim())+'</div></div></div>';
-  const AV='<img class="kc-av" src="icons/icon-192.png" alt="K">',SP='<span class="kc-sp"></span>';
-  const msgs=['<div class="kc-b">'+escHtml(TTP.hello||'Speaking with no preparation takes nerve, and you did it. Let’s look at it together.')+'</div>'];
-  // 1 · what worked, as your highlight
-  const td=_ttIsDaily()?_tblToday():null,sp=td&&td.spot;
-  if(b.worked||sp){
-    let h='<div class="kc-b kc-hl"><div class="kc-k'+(sp?'':' g')+'">'+(sp?'★ YOUR HIGHLIGHT · '+escHtml(sp.tag.toUpperCase()):'✅ WHAT WORKED')+'</div>';
-    h+=escHtml(b.worked||sp.why);
-    if(sp&&!_kcNorm(b.worked).includes(_kcNorm(sp.quote).slice(0,40)))h+='<span class="kc-q">“'+escHtml(sp.quote)+'”</span>';
-    if(td){
-      const c=_tblCount(),others=c?Math.max(0,(c.answered||0)-1):0;
-      const avs='<span class="kc-avs">'+(c&&c.cards||[]).slice(0,4).map((x,i)=>'<i style="background:'+['#B79BFF','#6EE7A8','#FFB86B','#7FB8FF'][i]+'">'+escHtml(String(x.name||'?').trim().charAt(0).toUpperCase()||'?')+'</i>').join('')+'</span>';
-      const who=others?'<b>'+others+' other'+(others===1?'':'s')+'</b> answered today':'You’re one of the first to answer today';
-      if(sp&&td.shared){
-        const mine=c&&c.cards.find(x=>x.id===td.shared.id),cl=mine&&mine.claps||0;
-        h+='<div class="kc-share">'+(c&&c.cards.length?avs:'')+'<div class="tx">✓ Shared with today’s Highlights. '+who+'.</div></div>'+(cl?'<span class="kc-reac"><span>👏 '+cl+'</span></span>':'');
-      }else if(sp){
-        h+='<div class="kc-share">'+(c&&c.cards.length?avs:'')+'<div class="tx">'+(others?'Share it with the <b>'+others+' other'+(others===1?'':'s')+'</b> who answered today?':'Share it on today’s Highlights?')+'</div><button type="button" class="kc-sbtn" data-kc="share">Share</button></div>';
-      }
-    }
-    msgs.push(h+'</div>');
-  }
-  // 2 · the shape, in their own words
-  if(b.struct||TTP.shape){
-    const sh=TTP.shape,d=sh&&TT_SHAPES[sh.id];
-    let lead=b.struct||'';
-    if(sh&&sh.map&&sh.map.length){
-      const ss=_coachSplitSentences(lead).filter(x=>!/·/.test(x)&&!/^[A-Za-z ,]{2,24}:\s*["“]/.test(x.trim())&&!/:\s*missing/i.test(x));
-      lead=ss.join(' ').trim();
-    }
-    let h='<div class="kc-b">'+(lead?escHtml(lead):d?'Your shape: <b>'+escHtml(d.n)+'</b>.':'');
-    if(sh&&sh.map&&sh.map.length)h+='<div class="kc-shape">'+sh.map.map(m=>'<div class="kc-sg'+(m[1]?'':' miss')+'"><span class="ck">'+(m[1]?'✓':'!')+'</span><div><b>'+escHtml(m[0])+'</b><span>'+(m[1]?'“'+escHtml(m[1])+'”':'Not said out loud yet')+'</span></div></div>').join('')+'</div>';
-    if(d)h+='<button type="button" class="kc-lnk" data-action="tt-shape">How '+escHtml(d.n)+' works ›</button>';
-    msgs.push(h+'</div>');
-  }
-  // 3 · main point
-  if(b.mainpt)msgs.push('<div class="kc-b">'+escHtml(b.mainpt)+'</div>');
-  // anything else K said
-  Object.keys(b).filter(k=>!['worked','struct','mainpt','action','_rest'].includes(k)).forEach(k=>msgs.push('<div class="kc-b">'+escHtml(b[k])+'</div>'));
-  // 4 · try next time, with the line to say
-  if(b.action){
-    // The line to say is one K wrote. Quotes of their own words stay in the text.
-    const said=' '+_kcNorm(TTP.transcript)+' ';
-    const m=[...b.action.matchAll(/[“"]([^”"]{6,})[”"]/g)].filter(x=>{const q=_kcNorm(x[1]);return q.split(' ').length>=4&&!said.includes(' '+q+' ');}).pop();
-    let h='<div class="kc-b">';
-    if(m){const pre=b.action.slice(0,m.index).trim().replace(/[:,]\s*$/,':'),post=b.action.slice(m.index+m[0].length).trim().replace(/^[.,;]\s*/,'');
-      h+=escHtml(pre||'Next time, try:')+'<span class="kc-say">“'+escHtml(m[1])+'”</span>'+(post?'<div style="margin-top:8px">'+escHtml(post)+'</div>':'');}
-    else h+=escHtml(b.action);
-    msgs.push(h+'</div>');
-  }
-  const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  let h='<div class="kc" data-lt-keep><div class="kc-day">K · just now</div>';
-  msgs.forEach((m,i)=>{h+='<div class="kc-row">'+(i===msgs.length-1?AV:SP)+m+'</div>';});
-  h+='<div class="kc-time">K · '+now+'</div>';
-  h+='<div class="kc-chips"><button type="button" class="kc-chip p" data-kc="again">↻ Try it again</button>'+(td?'<button type="button" class="kc-chip" data-kc="table">See today’s highlights</button>':'')+'</div>';
-  return h+'</div>';
+const _nxCurl=t=>String(t||'').replace(/"([^"]*)"/g,'“$1”');
+const _nxMark=t=>escHtml(_nxCurl(t)).replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\*/g,'');
+// A quote with K's key words bold; all of it is bright when none of the key words are in it
+function _nxQuote(q){
+  let h=escHtml(q),hit=false;
+  (TTP.keys||[]).forEach(k=>{
+    const e=escHtml(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/&#39;|['’]/g,"(?:&#39;|['’])");
+    const r=new RegExp('(?<![\\p{L}\\p{N}])'+e+'(?![\\p{L}\\p{N}])(?![^<]*</b>)','iu');
+    if(r.test(h)){h=h.replace(r,'<b>$&</b>');hit=true;}
+  });
+  return '<div class="nx-q'+(hit?'':' all')+'">“'+h+'”</div>';
 }
+function _nxLabel(l,x,y,cls,max,fs){
+  const w=String(l).split(/\s+/),L=[''];
+  w.forEach(t=>{const c=L[L.length-1];if(c&&(c+' '+t).length>max&&L.length<2)L.push(t);else L[L.length-1]=c?c+' '+t:t;});
+  return L.map((t,i)=>'<text class="'+cls+'" x="'+x+'" y="'+(y+i*(fs+2))+'" font-size="'+fs+'">'+escHtml(t.length>max+2?t.slice(0,max)+'…':t)+'</text>').join('');
+}
+// Small drawings: a path for structure, opening and ending; ideas around a gap for the main point
+function _nxDraw(type,nodes){
+  const n=nodes.length;if(n<2)return '';
+  if(type==='point'){
+    const gap=nodes.find(x=>x.miss),ideas=nodes.filter(x=>!x.miss).slice(0,4);if(!ideas.length)return '';
+    const three=ideas.length===3,P=three?[[38,64],[282,30],[282,108]]:[[38,30],[282,108],[282,30],[38,108]].slice(0,ideas.length),E=three?[[64,66,100,71],[258,40,212,60],[258,96,212,86]]:[[62,40,108,60],[258,96,212,86],[258,40,212,60],[62,98,108,86]];
+    return '<svg class="nx-d" viewBox="0 0 320 154" aria-hidden="true">'+P.map((p,i)=>'<path class="mu" d="M'+E[i][0]+' '+E[i][1]+'L'+E[i][2]+' '+E[i][3]+'"/>').join('')+
+      '<rect class="mi" x="104" y="47" width="112" height="52" rx="26" stroke-width="2.6"/>'+(x=>{const two=x.length>13&&x.includes(' ');return _nxLabel(x,160,two?69:78,'to',13,13.5);})(gap?gap.l:'Your point?')+
+      ideas.map((d,i)=>'<circle class="mu" cx="'+P[i][0]+'" cy="'+P[i][1]+'" r="23" stroke-width="2"/><text x="'+P[i][0]+'" y="'+(P[i][1]+8)+'" font-size="21">'+escHtml(d.e)+'</text>'+(t=>'<text class="t" x="'+(P[i][0]<160?Math.max(38,t.length*3.4+2):Math.min(282,318-t.length*3.4))+'" y="'+(P[i][1]+40)+'" font-size="12.5">'+escHtml(t)+'</text>')(d.l.length>16?d.l.slice(0,15)+'…':d.l)).join('')+'</svg>';
+  }
+  let list=nodes.slice();if(type==='open')list=[{e:'',l:'Start here',miss:true}].concat(list);
+  const m=list.length,r=m<=3?28:m===4?24:20,cw=320/m,y=type==='open'?66:r+6,cx=i=>cw*i+cw/2,fs=m<=3?13.5:m===4?12.5:11.5,max=Math.max(6,Math.floor(cw/(fs*(m>3?.64:.56))));
+  let h='';
+  for(let i=1;i<m;i++){const cut=type==='end'&&i===m-1,bad=list[i].miss||(type!=='open'&&list[i-1].miss);
+    h+='<path class="'+(cut?'mu':bad?'mi':'ok')+'" d="M'+(cx(i-1)+r+3)+' '+y+'H'+(cx(i)-r-3)+'"/>';}
+  if(type==='open'){const a=cx(m-1),b=cx(0)+6;h+='<path class="mi" d="M'+a+' '+(y-r-4)+'C'+(a-40)+' 4 '+(b+50)+' 4 '+b+' '+(y-r-7)+'"/><path class="mi" style="stroke-dasharray:none" d="M'+(b+1)+' '+(y-r-18)+'L'+b+' '+(y-r-7)+'L'+(b+12)+' '+(y-r-10)+'"/>';}
+  list.forEach((d,i)=>{const cut=type==='end'&&i===m-1,c=cut?'mu':d.miss?'mi':'ok';
+    h+='<circle class="'+c+'" cx="'+cx(i)+'" cy="'+y+'" r="'+r+'" stroke-width="2.6"/>'+(d.e?'<text class="'+(d.miss?'to':'t')+'" x="'+cx(i)+'" y="'+(y+r*.34)+'" font-size="'+(r*.92)+'">'+escHtml(d.e)+'</text>':'')+_nxLabel(d.l,cx(i),y+r+19,cut?'tm':d.miss?'to':'t',max,fs);});
+  const two=list.some(d=>d.l.length>max&&/\s/.test(d.l));
+  return '<svg class="nx-d" viewBox="0 0 320 '+(y+r+(two?42:26))+'" aria-hidden="true">'+h+'</svg>';
+}
+function _nxCard(id,cls,label,body,more){
+  const o=!!(TTP._nxOpen&&TTP._nxOpen[id]);
+  return '<section class="nx '+cls+'"'+(more?' data-nx="'+id+'"':'')+'><div class="nx-l">'+label+'</div>'+body+
+    (more?'<div class="nx-x"'+(o?'':' hidden')+'>'+more+'</div><button type="button" class="nx-m" aria-expanded="'+o+'"><span>'+(o?'See less':'See more')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>':'')+'</section>';
+}
+function _nxHead(){return TTP.head?_nxMark(TTP.head+(/[.!?…”"]\*?$/.test(TTP.head)?'':'.')):'';}
+function _nxShare(td,sp){
+  const c=_tblCount(),others=c?Math.max(0,(c.answered||0)-1):0;
+  const avs=c&&c.cards.length?'<span class="kc-avs">'+c.cards.slice(0,4).map((x,i)=>'<i style="background:'+['#B79BFF','#6EE7A8','#FFB86B','#7FB8FF'][i]+'">'+escHtml(String(x.name||'?').trim().charAt(0).toUpperCase()||'?')+'</i>').join('')+'</span>':'';
+  const ot='<b>'+others+' other'+(others===1?'':'s')+'</b>';
+  if(td.shared){
+    const mine=c&&c.cards.find(x=>x.id===td.shared.id),cl=mine&&mine.claps||0;
+    return '<div class="kc-share">'+avs+'<div class="tx">✓ Shared with today’s Highlights. '+(others?ot+' answered today':'You’re one of the first to answer today')+'.</div></div>'+(cl?'<span class="kc-reac"><span>👏 '+cl+'</span></span>':'');
+  }
+  return '<div class="kc-share">'+avs+'<div class="tx">'+(others?'Share it with the '+ot+' who answered today?':'Share it on today’s Highlights?')+'</div><button type="button" class="kc-sbtn" data-kc="share">Share</button></div>';
+}
+function _ttpChatHtml(text){
+  const b=_kcBuckets(text),daily=_ttIsDaily(),td=daily?_tblToday():null,p=t=>t?'<p>'+escHtml(_nxCurl(t))+'</p>':'';
+  const chips='<div class="kc-chips"><button type="button" class="kc-chip p" data-kc="again">↻ Try it again</button>'+(td?'<button type="button" class="kc-chip" data-kc="table">See today’s highlights</button>':'')+'</div>';
+  const out=[];
+  // Too little to work with: no highlight, one easy way back in
+  if(Object.keys(b).length<2&&!b.worked){
+    out.push(_nxCard('try','vi','💡 Try next time','<p>'+escHtml(String(text).trim())+' Start small. These three are already an answer:</p>'+_nxDraw('struct',[{e:'👤',l:'One person'},{e:'📍',l:'One place'},{e:'💬',l:'One thing said'}])));
+    return '<div class="kc" data-lt-keep>'+out.join('')+chips+'</div>';
+  }
+  const raw=String(TTP.transcript||''),flat=x=>String(x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(),said=' '+flat(raw)+' ';
+  // 1 · your highlight
+  let sp=td?td.spot:TTP.spot;
+  if(!sp&&b.worked){const m=[...b.worked.matchAll(/[“"]([^”"]{6,})[”"]/g)].find(x=>said.includes(flat(x[1])));if(m)sp={quote:m[1],why:''};}
+  if(sp){
+    const why=b.worked||sp.why;
+    out.push(_nxCard('hl','gd','★ Your highlight'+(sp.tag?' · '+escHtml(sp.tag):''),_nxQuote(sp.quote.replace(/[.,;\s]+$/,'').replace(/^\p{Ll}/u,c=>c.toUpperCase()))+(td&&td.spot?_nxShare(td):''),p(why)));
+  }else if(b.worked)out.push(_nxCard('hl','gd','✅ What worked',p(b.worked),''));
+  // 2 · the card K chose for this answer
+  const sh=TTP.shape,d=sh&&TT_SHAPES[sh.id],map=sh&&sh.map||[];
+  let k=TTP.card;if(k&&k.type==='struct'&&!map.length&&k.nodes.length<2)k=null;
+  if(!k&&map.length)k={type:'struct',line:'',nodes:[]};
+  if(!k&&(b.mainpt||b.struct))k={type:b.mainpt?'point':'struct',line:'',nodes:[]};
+  if(k){
+    // Something missing is never an opening or an ending: show the shape, or the ideas around the gap
+    const gap=map.find(m=>!m[1]);
+    if((k.type==='open'||k.type==='end')&&(gap||k.nodes.some(x=>x.miss)))k=gap?{type:'struct',line:'Nearly there. One part is still missing: *'+gap[0].toLowerCase()+'*.',nodes:k.nodes}:Object.assign({},k,{type:'point'});
+    let nodes=k.nodes;
+    if(k.type==='struct'&&map.length)nodes=map.map((m,i)=>({e:!m[1]?'?':k.nodes[i]&&!k.nodes[i].miss?k.nodes[i].e:'✓',l:m[0],miss:!m[1]}));
+    let lead=b.struct||'';
+    if(map.length)lead=_coachSplitSentences(lead).filter(x=>!/·/.test(x)&&!/^[A-Za-z ,]{2,24}:\s*["“]/.test(x.trim())&&!/:\s*missing/i.test(x)).join(' ').trim();
+    const parts=map.length?'<div class="kc-shape">'+map.map(m=>'<div class="kc-sg'+(m[1]?'':' miss')+'"><span class="ck">'+(m[1]?'✓':'!')+'</span><div><b>'+escHtml(m[0])+'</b><span>'+(m[1]?'“'+escHtml(m[1])+'”':'Not said out loud yet')+'</span></div></div>').join('')+'</div>':'';
+    const link=d?'<button type="button" class="kc-lnk" data-action="tt-shape">How '+escHtml(d.n)+' works ›</button>':'';
+    const mp=b.mainpt?'<p><b>Your main point:</b> '+escHtml(_nxCurl(b.mainpt))+'</p>':'',C={struct:['gr','🧱 Structure'+(d?' · '+escHtml(d.n):'')],point:['bl','🎯 Main point'],open:['te','🚪 Opening'],end:['te','🏁 Ending']}[k.type];
+    const own=k.type==='point'?b.mainpt:lead,line=k.line?'<p>'+_nxMark(k.line)+'</p>':p(_coachSplitSentences(own||'')[0]||'');
+    const rest=k.line?own:_coachSplitSentences(own||'').slice(1).join(' ');
+    const more=k.type==='point'?p(rest)+parts+p(lead)+link:parts+p(rest)+mp+link;
+    out.push(_nxCard('mid',C[0],C[1],line+_nxDraw(k.type,nodes),more));
+  }
+  // 3 · try next time: the line to say, and why
+  if(b.action){
+    let lead='',say='',rest='';
+    const m=b.action.match(/^([\s\S]{2,110}?)[:：]\s*["“]([^"”]{3,})["”]\s*([\s\S]*)$/);
+    const only=b.action.match(/^["“]([^"”]{3,})["”]\s*([\s\S]*)$/);
+    if(only){lead='Next time, try:';say=only[1];rest=only[2];}
+    else if(m){lead=_nxCurl(m[1].charAt(0).toUpperCase()+m[1].slice(1))+':';say=m[2];rest=m[3];}
+    else{
+      const x=[...b.action.matchAll(/[“"]([^”"]{6,})[”"]/g)].filter(x=>{const q=flat(x[1]);return q.split(' ').length>=4&&!said.includes(' '+q+' ');}).pop();
+      if(x){lead='Next time, try:';say=x[1];rest=b.action;}
+      else{const ss=_coachSplitSentences(b.action);lead=ss[0]||b.action;rest=ss.slice(1).join(' ');}
+    }
+    rest=rest.trim().replace(/^[\s.,;:–—-]+/,'');
+    out.push(_nxCard('try','vi','💡 Try next time',p(lead)+(say?_nxQuote(say.replace(/\s+$/,'')):''),p(rest)));
+  }
+  Object.keys(b).filter(x=>!['worked','struct','mainpt','action','_rest'].includes(x)).forEach(x=>out.push(_nxCard('x'+x,'gr','K’s note',p(b[x]),'')));
+  return '<div class="kc" data-lt-keep>'+out.join('')+chips+'</div>';
+}
+document.addEventListener('click',e=>{
+  const c=e.target&&e.target.closest&&e.target.closest('.nx[data-nx]');if(!c)return;
+  const m=e.target.closest('button,a');if(m&&!m.classList.contains('nx-m'))return;
+  if(!m&&String(window.getSelection&&window.getSelection()||''))return; // selecting text is not a tap
+  const x=c.querySelector('.nx-x'),btn=c.querySelector('.nx-m'),open=x.hidden;
+  x.hidden=!open;btn.setAttribute('aria-expanded',open);btn.querySelector('span').textContent=open?'See less':'See more';
+  (TTP._nxOpen=TTP._nxOpen||{})[c.dataset.nx]=open;
+});
 document.addEventListener('click',e=>{
   const b=e.target&&e.target.closest&&e.target.closest('[data-kc]');if(!b)return;
   const a=b.dataset.kc;
@@ -12549,7 +12644,8 @@ function _rwDecisionCard(){
   return '<div class="rw-dec rw-dec-'+d.decision+'"><div class="rw-dec-k">THE CLIENT’S DECISION</div><div class="rw-dec-h"><span>'+l[0]+'</span>'+escHtml(l[1])+'</div>'+(d.say?'<div class="rw-dec-say">“'+escHtml(d.say.replace(/^["“]|["”]$/g,''))+'”</div>':'')+(d.secret?'<div class="rw-dec-sec"><b>What they didn’t tell you</b>'+escHtml(d.secret)+'</div>':'')+'</div>';
 }
 async function ttpAnalyze(){
-  TTP.aiLoading=true;TTP._nbId=null;TTP.shape=null;TTP.hello='';
+  TTP.aiLoading=true;TTP._nbId=null;TTP.shape=null;TTP.head='';TTP.card=null;TTP.keys=[];TTP.spot=null;TTP._nxOpen={};
+  {const hd=document.getElementById('ttp-head');if(hd)hd.innerHTML='';}
   const el=document.getElementById("ttp-analysis");
   if(el)el.innerHTML=kWritingHtml('K is taking notes','Reading what you said, line by line…');
 
@@ -12702,9 +12798,9 @@ In DID IT WORK, say plainly whether they caught the main issue. If they missed i
     msgF+=nbContext(_es?'eval':_mt?'mentor':_rw?'real':'tt');
     const _daily=_ttIsDaily();
     if(_daily)sysF=sysF.includes('Under 180 words. Firm and warm.')?sysF.replace('Under 180 words. Firm and warm.',TBL_SPOT_PROMPT.trim()+'\n\nUnder 180 words for the four sections, plus the SPOTLIGHT line. Firm and warm.'):sysF+TBL_SPOT_PROMPT;
-    const _hi=_ttChatMode();if(_hi)sysF+=TT_HELLO_PROMPT;
-    let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:(_daily?470:_es?520:_cv?480:400)+(_hi?100:0),featureId:'tt-eval',noLang:_daily,grace:!!_rw});
-    if(_hi){const o=_ttParseHello(text);text=o.text;TTP.hello=o.hello;}
+    const _hi=_ttChatMode();if(_hi)sysF+=(_daily?'':TBL_SPOT_PROMPT)+TT_LAYOUT_PROMPT;
+    let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:(_daily?470:_es?520:_cv?480:400)+(_hi?(_daily?230:300):0),featureId:'tt-eval',noLang:_daily,grace:!!_rw});
+    if(_hi){const o=_ttParseLayout(text);text=o.text;TTP.head=o.head;TTP.card=o.card;TTP.keys=o.keys;if(!_daily){const sp=_tblParseSpot(text);text=sp.text;TTP.spot=sp.spot;}}
     if(_daily){const sp=_tblParseSpot(text);text=sp.text;_tblSetToday(TTP.question,sp.spot);}
     if(TTP.shapeTryQ==='*')TTP.shapeTryQ=TTP.question;
     {const sh=_ttParseShape(text);text=sh.text;if(!_rw&&!_mt&&!_es)TTP.shape=sh.shape;}
@@ -12730,7 +12826,8 @@ In DID IT WORK, say plainly whether they caught the main issue. If they missed i
   TTP.aiLoading=false;
   if(TTP.track==='real'&&V.view==='tt-practice'&&TTP.phase==='done'){render();}
   else{const el2=document.getElementById("ttp-analysis");
-  if(el2){el2.innerHTML=_ttpRenderAnalysis(TTP.aiResult);_tblBindSpot(el2);}}
+  if(el2){el2.innerHTML=_ttpRenderAnalysis(TTP.aiResult);_tblBindSpot(el2);}
+  const hd=document.getElementById('ttp-head');if(hd)hd.innerHTML=_nxHead();}
   if(_ttIsDaily())tblPrefetch();
 }
 
