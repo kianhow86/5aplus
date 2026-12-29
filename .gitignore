@@ -5,3 +5,4 @@ scripts/tutorials/out/
 
 # Local secrets (ElevenLabs onboarding)
 .env
+__pycache__/
