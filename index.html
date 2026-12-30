@@ -12865,7 +12865,7 @@ function _kcBuckets(raw){
     let t=stripMd(line.trim().replace(/^[-•*]\s+/,''));if(!t)return;
     if(cur==='struct'&&mapped&&(bullet||/^[A-Za-z ,()]{2,28}:\s*(["“(]|missing)/i.test(t)))return; // the checklist already shows these
     if(!/[.!?:;,…"”)。！？：；，」』）]$/.test(t))t+='.';
-    const sec=COACH_SECTIONS.find(x=>x.emojis.test(t)||x.keywords.test(t));
+    const sec=_coachSec(t);
     if(sec){cur=sec.key;const i=t.indexOf(':');let a=i>=0?t.slice(i+1).trim():'';
       if(cur==='action'&&/ONE\s+THING/i.test(t))a=t.replace(/^.*?ONE\s+THING\s*[—–:-]*\s*/i,''); // "ONE THING — do this: …"
       b[cur]=(b[cur]||'')+(a?a+' ':'');return;}
@@ -23659,6 +23659,15 @@ const COACH_SECTIONS=[
     {key:"action",   emojis:/^💡/,    keywords:/TAKEAWAY|ONE\s*(PRIORITY|ACTION|THING)|NEXT\s*(PRACTICE\s*)?TIP|BEFORE\s*NEXT/i, label:"💡 Try next time",      cls:"ps-section-amber"},
 ];
 
+// Which section a line starts, if any. The label's emoji decides; without one, only the words at the very
+// start of the line count, so "…the structure is strong" in the middle of a sentence never opens a new box.
+function _coachSec(t){
+  const e=COACH_SECTIONS.find(x=>x.emojis.test(t));if(e)return e;
+  const w=t.replace(/^[^\p{L}]+/u,''),m=w.match(/^([^:：—–]{2,48}?)\s*[:：—–]/);
+  const head=m?m[1]:w.length<=40&&w===w.toUpperCase()?w:'';if(!head)return null;
+  const caps=head===head.toUpperCase()&&/[A-Z]/.test(head);
+  return COACH_SECTIONS.find(x=>{const k=head.match(x.keywords);return k&&(k.index===0||caps);})||null;
+}
 function renderCoachCards(raw){
   if(!raw)return"";
   if(raw.startsWith('<div class="ai-error-card">'))return raw;
@@ -23682,15 +23691,13 @@ function renderCoachCards(raw){
     if(!t)return;
 
     let matched=false;
-    for(const sec of SECTIONS){
-      if(sec.emojis.test(t)||sec.keywords.test(t)){
-        cur=sec.key;
-        const colonIdx=t.indexOf(':');
-        const afterColon=colonIdx>=0?t.slice(colonIdx+1).trim():'';
-        if(afterColon)buckets[cur]+=afterColon+' ';
-        matched=true;
-        break;
-      }
+    const sec=_coachSec(t);
+    if(sec){
+      cur=sec.key;
+      const colonIdx=t.indexOf(':');
+      const afterColon=colonIdx>=0?t.slice(colonIdx+1).trim():'';
+      if(afterColon)buckets[cur]+=afterColon+' ';
+      matched=true;
     }
     if(!matched){
       if(cur)buckets[cur]+=t+" ";
@@ -23795,9 +23802,10 @@ function _coachBuckets(raw){
   const stripMd=s=>s.replace(/^\s*#+\s*/,"").replace(/\*+/g,"").replace(/(^|[：:]\s*)>\s*/g,"$1").replace(/__/g,"").replace(/^_+|_+$/g,"").trim();
   const buckets={},order=[],unmatched=[];let cur=null;
   String(raw||"").split("\n").forEach(line=>{
-    const t=stripMd(line.trim());if(!t)return;
+    const t=stripMd(line.trim());if(!t||/^[\s\-–—*_=]+$/.test(t))return;
+    if(/^VERBAL DISTRACTIONS/i.test(t)){cur='improve';if(!(cur in buckets)){buckets[cur]='';order.push(cur);}buckets[cur]+=t.replace(/^[^:：]*[:：]\s*/,'')+' ';return;} // delivery habits belong with what to improve, not in the one priority
     let hit=null;
-    for(const sec of COACH_SECTIONS){if(sec.emojis.test(t)||sec.keywords.test(t)){hit=sec;break;}}
+    hit=_coachSec(t);
     if(hit){
       cur=hit.key;if(!(cur in buckets)){buckets[cur]="";order.push(cur);}
       const ci=t.indexOf(":");const after=ci>=0?t.slice(ci+1).trim():"";
