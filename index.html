@@ -12898,10 +12898,11 @@ function _nxQuote(q){
   });
   return '<div class="nx-q'+(hit?'':' all')+'">“'+h+'”</div>';
 }
-function _nxLabel(l,x,y,cls,max,fs){
+function _nxLabel(l,x,y,cls,max,fs,cut){
+  cut=cut||max+2;
   const w=String(l).split(/\s+/),L=[''];
   w.forEach(t=>{const c=L[L.length-1];if(c&&(c+' '+t).length>max&&L.length<2)L.push(t);else L[L.length-1]=c?c+' '+t:t;});
-  return L.map((t,i)=>'<text class="'+cls+'" x="'+x+'" y="'+(y+i*(fs+2))+'" font-size="'+fs+'">'+escHtml(t.length>max+2?t.slice(0,max)+'…':t)+'</text>').join('');
+  return L.map((t,i)=>'<text class="'+cls+'" x="'+x+'" y="'+(y+i*(fs+2))+'" font-size="'+fs+'">'+escHtml(t.length>cut?t.slice(0,cut-2)+'…':t)+'</text>').join('');
 }
 // Small drawings: a path for structure, opening and ending; ideas around a gap for the main point
 function _nxDraw(type,nodes){
@@ -23506,9 +23507,9 @@ function _psHill(map,total,approx,text){
   const n=map.length;if(n<2)return '';
   let at=_psFind(map.map(p=>p.lv==='missing'?'':p.at),text);at[0]=0;
   for(let i=1;i<n;i++)if(at[i]==null){let j=i;while(j<n&&at[j]==null)j++;const a=at[i-1],b=j<n?at[j]:1;for(let k=i;k<j;k++)at[k]=a+(b-a)*(k-i+1)/(j-i+1);}
-  const fs=n>5?11:n>4?11.5:12.5,W=320;let mx=n>5?8:n>4?9:n>3?11:14;
-  const lw=p=>Math.max(44,Math.min(mx+2,Math.max(...p.l.split(/\s+/).map(x=>x.length),p.l.length<=mx?p.l.length:0))*fs*.62+8);
-  while(mx>5&&map.reduce((a,p)=>a+lw(p),0)>W-4)mx--; // too many long names: break them onto two lines first
+  const W=320;let cut=13,fs=n>5?11:n>4?11.5:12.5,mx=n>5?8:n>4?9:n>3?11:14;
+  const lw=p=>Math.max(44,Math.min(cut,Math.max(...p.l.split(/\s+/).map(x=>x.length),p.l.length<=mx?p.l.length:0))*fs*.62+8);
+  while(map.reduce((a,p)=>a+lw(p),0)>W-4){if(mx>5)mx--;else if(fs>10)fs-=.5;else if(cut>7)cut--;else break;} // too tight: two lines, then smaller, then shortened
   const X=map.map((p,i)=>12+(at[i]+(i<n-1?at[i+1]:1))/2*(W-24)),gap=i=>(lw(map[i])+lw(map[i+1]))/2;
   X[0]=Math.max(X[0],lw(map[0])/2+1);for(let i=1;i<n;i++)X[i]=Math.max(X[i],X[i-1]+gap(i-1));
   X[n-1]=Math.min(X[n-1],W-lw(map[n-1])/2-1);for(let i=n-2;i>=0;i--)X[i]=Math.min(X[i],X[i+1]-gap(i));
@@ -23524,7 +23525,7 @@ function _psHill(map,total,approx,text){
     const k=map.findIndex(p=>p.lv==='low');if(k>0){const xs=12+at[k]*(W-24);if(xs>48&&xs<W-58)T.push([xs,t+_psClock(at[k]*total),'middle']);}
     ticks=T.map(a=>'<text class="tk" x="'+a[0]+'" y="'+(B+17)+'" style="text-anchor:'+a[2]+'">'+a[1]+'</text>').join('');}
   return '<svg class="sc-hill" viewBox="0 0 320 '+(B+(total?22:6))+'" aria-hidden="true"><defs>'+defs+'<linearGradient id="'+id+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ln)" stop-opacity=".3"/><stop offset="1" stop-color="var(--ln)" stop-opacity="0"/></linearGradient></defs><path d="'+d+'V'+B+'H6Z" fill="url(#'+id+'f)"/><g fill="none" stroke-width="3.2" stroke-linecap="round">'+seg+'</g><path class="bl" d="M6 '+B+'H'+(W-4)+'"/>'+
-    map.map((p,i)=>'<circle class="'+(low(p)?'lo':'hi')+'" cx="'+X[i]+'" cy="'+Y[i]+'" r="19"/><text x="'+X[i]+'" y="'+(Y[i]+6.5)+'" font-size="18" fill="var(--or)">'+escHtml(p.e)+'</text>'+(l=>l.replace(/class="/g,'fill="'+(low(p)?'var(--or)':'var(--hi)')+'" class="'))(_nxLabel(p.l,X[i],Y[i]+34,'',mx,fs))).join('')+ticks+'</svg>';
+    map.map((p,i)=>'<circle class="'+(low(p)?'lo':'hi')+'" cx="'+X[i]+'" cy="'+Y[i]+'" r="19"/><text x="'+X[i]+'" y="'+(Y[i]+6.5)+'" font-size="18" fill="var(--or)">'+escHtml(p.e)+'</text>'+(l=>l.replace(/class="/g,'fill="'+(low(p)?'var(--or)':'var(--hi)')+'" class="'))(_nxLabel(p.l,X[i],Y[i]+34,'',mx,fs,cut))).join('')+ticks+'</svg>';
 }
 function _psPlanRows(map){
   const T={story:'A story',example:'An example',number:'A number',line:'Ready to say',bare:'Needs a story'};
