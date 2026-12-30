@@ -20,7 +20,9 @@ const tap=async sel=>{await p.evaluate(()=>hideSpot());await W(220);const r=awai
 await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttStreak=()=>4;V.view='hub';render();});
 const jump=s=>f.evaluate(s=>{T._pausedAt=s;T._startedAt=Date.now();T.elapsed=s;},s);
 await p.evaluate(()=>steady());
-await p.evaluate(()=>setCover('TUTORIAL 04 · MEETING ROLES','Every role,<br><i>made easy.</i>','Know what<br>to do, then<br>do it.','assets/cover-roles.png'));await W(400);
+await p.evaluate(()=>setCover('Tutorial 4 · Meeting roles','Every role,<br><i>made easy.</i>','Know what to do. Then do it.','assets/cover-roles.png'));await W(400);
+await p.evaluate(async()=>{await document.fonts.load('600 100px Inter');await document.fonts.ready;await document.getElementById('cvi').decode();});await W(400);await p.screenshot({path:OUT+'/04-meeting-roles-cover.png'});await W(200);
+
 const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-pill[data-ak-go="roles"]','Got a role this week?','Every role, explained','In plain words.',{max:2});await W(1600);
@@ -43,5 +45,4 @@ await p.evaluate(()=>endcard());await W(3500);
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/04-meeting-roles.mp4']);
-execFileSync('ffmpeg',['-y','-loglevel','error','-ss','1','-i',OUT+'/04-meeting-roles.mp4','-frames:v','1',OUT+'/04-meeting-roles-cover.png']);
 fs.rmSync(OUT+'/raw-04',{recursive:true,force:true});console.log('Saved '+OUT+'/04-meeting-roles.mp4');})();

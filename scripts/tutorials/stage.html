@@ -111,7 +111,7 @@ function hideSpot(){trackOn=false;trackSel=null;document.getElementById('spot').
 function pullBack(){hideSpot();if(STEADY)return;setTimeout(()=>{document.getElementById('cam').style.transform='none';},230);document.querySelector('.brand').style.opacity=1;}
 function unfocus(){if(STEADY){hideSpot();setTimeout(()=>camTo(STEADY),180);return;}trackOn=false;trackSel=null;document.getElementById('spot').classList.remove('on');document.getElementById('call').classList.remove('on');setTimeout(()=>{document.querySelector('.brand').style.opacity=1;document.getElementById('cam').style.transform='none';},230);}
 
-function setCover(n,t,sub,img){document.getElementById('cvn').textContent=n;document.getElementById('cvt').innerHTML=t;document.getElementById('cvs').innerHTML=sub;document.getElementById('cvi').src=img;document.getElementById('cvs2').classList.toggle('framed',/cover-/.test(img));}
+function setCover(n,t,sub,img){document.getElementById('cvn').textContent=n;document.getElementById('cvt').innerHTML=t;document.getElementById('cvt').style.fontSize=t.split('<br>').length<3?'190px':'';document.getElementById('cvs').innerHTML=sub;document.getElementById('cvi').src=img;document.getElementById('cvs2').classList.toggle('framed',/cover-/.test(img));}
 // the voice wave behind the phone: moves gently until the cover leaves
 let WAVE=true;
 function drawWave(T){const c=document.getElementById('cvw'),x=c.getContext('2d'),n=26;x.clearRect(0,0,1080,620);const g=x.createLinearGradient(0,0,1080,0);g.addColorStop(0,'#38B6FF');g.addColorStop(.28,'#6A3DF0');g.addColorStop(.62,'#F0438F');g.addColorStop(1,'#FF9F43');x.strokeStyle=g;x.lineJoin='round';

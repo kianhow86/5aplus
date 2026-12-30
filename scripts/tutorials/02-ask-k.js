@@ -23,7 +23,9 @@ await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.home
 const markLast=()=>f.evaluate(()=>{document.querySelectorAll('#lk').forEach(e=>e.removeAttribute('id'));const ks=[...document.querySelectorAll('.ak-feed .ak-k')];const k=ks[ks.length-1];if(k)k.id='lk';const fd=document.getElementById('ak-feed');if(fd)fd.scrollTop=fd.scrollHeight;});
 const ask=async(q,k,t)=>{await focus('#ak-form',k,t,null,{max:1.7,ty:1050});await W(700);await f.type('#ak-input',q,{delay:30});await W(300);await p.evaluate(()=>hideSpot());await f.evaluate(()=>document.getElementById('ak-form').requestSubmit());};
 await p.evaluate(()=>steady());
-await p.evaluate(()=>setCover('TUTORIAL 02','Ask K,<br><i>any time.</i>','Just ask, like a chat.','assets/cover-askk.png'));await W(400);
+await p.evaluate(()=>setCover('Tutorial 2 · Ask K','Ask K,<br><i>any time.</i>','Just ask,<br>like a chat.','assets/cover-askk.png'));await W(400);
+await p.evaluate(async()=>{await document.fonts.load('600 100px Inter');await document.fonts.ready;await document.getElementById('cvi').decode();});await W(400);await p.screenshot({path:OUT+'/02-ask-k-cover.png'});await W(200);
+
 const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2300);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-box-btn','On your home screen','Ask K anything','Type or speak, like a chat.',{max:1.6});await W(1800);
@@ -45,5 +47,4 @@ await p.evaluate(()=>endcard());await W(3500);
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/02-ask-k.mp4']);
-execFileSync('ffmpeg',['-y','-loglevel','error','-ss','1','-i',OUT+'/02-ask-k.mp4','-frames:v','1',OUT+'/02-ask-k-cover.png']);
 fs.rmSync(OUT+'/raw-02',{recursive:true,force:true});console.log('Saved '+OUT+'/02-ask-k.mp4');})();
