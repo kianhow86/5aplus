@@ -12437,7 +12437,9 @@ function _ttParseLayout(text){
     if(k==='HEADLINE'&&!o.head)o.head=dash(unq(v)).replace(/\*\*/g,'*').slice(0,140);
     if(k==='KEYS'&&!o.keys.length)o.keys=v.replace(/\*+/g,'').split('|').map(unq).filter(x=>x.length>1).slice(0,5);
     if(k==='CARD'&&!o.card){
-      const p=v.split('|').map(x=>x.trim()),t=(p[0]||'').replace(/\*+/g,'').toUpperCase();
+      const p=v.split('|').map(x=>x.trim());
+      if(p.length===2&&/[;；]/.test(p[1])&&/\p{Extended_Pictographic}|[?？]/u.test(p[1]))p.splice(1,0,''); // K left out the sentence: the drawing is not the sentence
+      const t=(p[0]||'').replace(/\*+/g,'').toUpperCase();
       const type=/STORY/.test(t)?'story':/STRUCT/.test(t)?'struct':/MAIN|POINT/.test(t)?'point':/OPEN/.test(t)?'open':/END/.test(t)?'end':null;
       const nodes=(p.slice(2).join('|')||'').split(/\s*[;；]\s*/).map(x=>{
         const q=x.replace(/[*"“”]+/g,'').trim().match(/^(\S+)\s+(.+)$/);if(!q)return null;
@@ -12461,7 +12463,7 @@ function _kcBuckets(raw){
     const bullet=/^\s*[-•*]\s+/.test(line);
     let t=stripMd(line.trim().replace(/^[-•*]\s+/,''));if(!t)return;
     if(cur==='struct'&&mapped&&(bullet||/^[A-Za-z ,()]{2,28}:\s*(["“(]|missing)/i.test(t)))return; // the checklist already shows these
-    if(!/[.!?:;,…"”)]$/.test(t))t+='.';
+    if(!/[.!?:;,…"”)。！？：；，」』）]$/.test(t))t+='.';
     const sec=COACH_SECTIONS.find(x=>x.emojis.test(t)||x.keywords.test(t));
     if(sec){cur=sec.key;const i=t.indexOf(':');let a=i>=0?t.slice(i+1).trim():'';
       if(cur==='action'&&/ONE\s+THING/i.test(t))a=t.replace(/^.*?ONE\s+THING\s*[—–:-]*\s*/i,''); // "ONE THING — do this: …"
@@ -12516,7 +12518,7 @@ function _nxCard(id,cls,label,body,more){
   return '<section class="nx '+cls+'"'+(more?' data-nx="'+id+'"':'')+'><div class="nx-l">'+label+'</div>'+body+
     (more?'<div class="nx-x"'+(o?'':' hidden')+'>'+more+'</div><button type="button" class="nx-m" aria-expanded="'+o+'"><span>'+(o?'See less':'See more')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>':'')+'</section>';
 }
-function _nxHead(){return TTP.head?_nxMark(TTP.head+(/[.!?…”"]\*?$/.test(TTP.head)?'':'.')):'';}
+function _nxHead(){return TTP.head?_nxMark(TTP.head+(/[.!?…。！？”"]\*?$/.test(TTP.head)?'':'.')):'';}
 function _nxShare(td,sp){
   const c=_tblCount(),others=c?Math.max(0,(c.answered||0)-1):0;
   const avs=c&&c.cards.length?'<span class="kc-avs">'+c.cards.slice(0,4).map((x,i)=>'<i style="background:'+['#B79BFF','#6EE7A8','#FFB86B','#7FB8FF'][i]+'">'+escHtml(String(x.name||'?').trim().charAt(0).toUpperCase()||'?')+'</i>').join('')+'</span>':'';
@@ -12560,6 +12562,8 @@ function _ttpChatHtml(text){
     const parts=map.length?'<div class="kc-shape">'+map.map(m=>'<div class="kc-sg'+(m[1]?'':' miss')+'"><span class="ck">'+(m[1]?'✓':'!')+'</span><div><b>'+escHtml(m[0])+'</b><span>'+(m[1]?'“'+escHtml(m[1])+'”':'Not said out loud yet')+'</span></div></div>').join('')+'</div>':'';
     const link=d?'<button type="button" class="kc-lnk" data-action="tt-shape">How '+escHtml(d.n)+' works ›</button>':'';
     const mp=b.mainpt?'<p><b>Your main point:</b> '+escHtml(_nxCurl(b.mainpt))+'</p>':'',C={story:['ro','📖 Your story'],struct:['gr','🧱 Structure'+(d?' · '+escHtml(d.n):'')],point:['bl','🎯 Main point'],open:['te','🚪 Opening'],end:['te','🏁 Ending']}[k.type];
+    const say0={story:'There’s a story here. *Take us into one moment*.',open:'Your best moment *came late*. Start with it.',end:'Your real ending came *a little earlier*.'}[k.type];
+    if(!k.line&&say0)k=Object.assign({},k,{line:say0});
     const own=k.type==='point'?b.mainpt:lead,line=k.line?'<p>'+_nxMark(k.line)+'</p>':p(_coachSplitSentences(own||'')[0]||'');
     const rest=k.line?own:_coachSplitSentences(own||'').slice(1).join(' ');
     const more=k.type==='point'?p(rest)+parts+p(lead)+link:parts+p(rest)+mp+link;
