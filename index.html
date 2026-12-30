@@ -12921,7 +12921,7 @@ MORE LINES FOR THE APP, after everything else, each on one line, exactly in thes
 K MOMENTS: ${M.map((m,i)=>(i+1)+' = <yes or no> @ "<if yes, their exact words that mention it, 3 to 12 words>"').join(' ; ')}
 K HEADLINE: <the whole evaluation in one complete, natural sentence, or two very short ones, 14 words at most, key words between *asterisks*. What they already gave ${n}, and the next step. Warm, spoken to "you", about THIS evaluation. Never a score, never "great job".>
 K BEST: "<the evaluator’s strongest words, copied exactly from the evaluation, one sentence, 16 words at most. In a vague evaluation, the words that came closest to something real, such as "the ending could be stronger">" (write none only if there is nothing at all)
-K CARD: <one sentence from you to them, 16 words at most, key words between *asterisks*. It must agree with K MOMENTS: point to the unmentioned moment that would help ${n} most, or, if they caught what matters most, say so.>
+K CARD: <one sentence from you to them, 16 words at most, key words between *asterisks*. It must agree with K MOMENTS: point to the unmentioned moment that would help ${n} most, or, if they caught what matters most, say so. Never write every, all, each or everything here or in K HEADLINE if any moment above is no.>
 K KEYS: <2 to 4 short phrases separated by |, copied exactly from K BEST and from the ONE THING sentence, that should be bold>
 Write nothing else after these lines.`;
 }
@@ -12946,7 +12946,10 @@ function _evCardsHtml(raw){
   // Too little to work with: one easy way back in
   if(!b.worked&&!b.verdict&&!b.action)return '<div class="kc" data-lt-keep>'+_nxCard('p','vi','💡 One thing',p(String(raw).trim())+p('Start small. Pick one moment from the speech you still remember, and tell '+es.speaker+' what it did to you.')+'<button type="button" class="sc-go" data-action="ev-again">'+again+'</button>','')+'</div>';
   let h=_nxWorked(L.best,b.worked,text);
-  const draw=_evDraw(es,_evMoments(es,L,text)),S=_coachSplitSentences(b.verdict||''),line=L.card&&L.card.line;
+  const mo=_evMoments(es,L,text),draw=_evDraw(es,mo),S=_coachSplitSentences(b.verdict||'');let line=L.card&&L.card.line;
+  // The sentence can't claim every moment when the drawing shows a gap
+  const gap=mo.find((m,i)=>!m.yes&&/^! /.test(EVAL_MOMENTS[es.id][i][2]))||mo.find(m=>!m.yes);
+  if(line&&gap&&/\b(every|all|each)\b[^.]*\bmoments?\b|\beverything\b/i.test(line))line=mo.some((m,i)=>m.yes&&/^! /.test(EVAL_MOMENTS[es.id][i][2]))?'You caught *what matters most*. One more moment is still there if you want it: *'+gap.l.toLowerCase()+'*.':'You gave back real moments. The one that would help most is still waiting: *'+gap.l.toLowerCase()+'*.';
   if(b.verdict||draw)h+=_nxCard('i','bl','🎯 Did it work?',(line?'<p>'+_nxMark(dot(line))+'</p>':p(S[0]))+draw,p(line?b.verdict:S.slice(1).join(' '))+(b.struct?'<p><b>Structure:</b> '+escHtml(_nxCurl(b.struct))+'</p>':'')+(draw?'<p class="sc-note">I match what you said to the moments in the speech. You don’t need to mention them all. Two or three is plenty.</p>':''));
   if(b.action)h+=_nxPriority(b.action,'💡 One thing','ev-again',again,'');
   return '<div class="kc" data-lt-keep>'+h+'</div>';
