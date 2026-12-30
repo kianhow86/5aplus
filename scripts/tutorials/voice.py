@@ -4,6 +4,7 @@ Run from the repo root, after recording a tutorial (which writes out/<name>-mark
 
     python3 scripts/tutorials/voice.py --voice-name George           # all tutorials
     python3 scripts/tutorials/voice.py --voice-name George 01 04     # some
+    python3 scripts/tutorials/voice.py --lines --voice-id ID         # before recording: how long each line is
     python3 scripts/tutorials/voice.py --list-voices
     python3 scripts/tutorials/voice.py --voice-id IKne3meq5aSn9XLyUdCD   # Charlie
 
@@ -96,6 +97,7 @@ def build(client, num, lines, voice_id):
             starts.append(starts[-1] + float(cue[1:].rstrip("s")))
         else:
             starts.append(anchors[k]); k += 1
+    cues = [cue for cue, _ in lines]
     lines = [text for _, text in lines]
     total = duration(video)
     clips, report = [], []
@@ -108,7 +110,10 @@ def build(client, num, lines, voice_id):
             speed = min(MAX_SPEEDUP, d / max(room, 0.1))
         fits = d / speed <= room + 0.02
         clips.append((path, t0, speed))
-        report.append(f"  {t0:5.2f}s  {d:4.2f}s{'' if speed == 1 else f' x{speed:.2f}'}{'' if fits else '  ! runs over'}  {text}")
+        out = next((m["t"] for m in marks if m["k"] == "off" and m["t"] > starts[i] + 0.3), None)
+        early = t0 + d / speed - out if out and not cues[i].startswith("(") else 0
+        cut = f"  ! screen moves on {early:.2f}s before the line ends" if early > 0.05 else ""
+        report.append(f"  {t0:5.2f}s  {d:4.2f}s{'' if speed == 1 else f' x{speed:.2f}'}{'' if fits else '  ! runs over'}{cut}  {text}")
     inputs, filters = ["-i", video], []
     for j, (path, t0, speed) in enumerate(clips):
         inputs += ["-i", path]
@@ -133,6 +138,7 @@ def main():
     ap.add_argument("--voice-name", default="George")
     ap.add_argument("--voice-id", help="use this voice ID directly (overrides --voice-name)")
     ap.add_argument("--list-voices", action="store_true")
+    ap.add_argument("--lines", action="store_true", help="only make the clips and write out/voice-lines.json, for pace.js")
     a = ap.parse_args()
     client = ElevenLabs()
     if a.list_voices:
@@ -145,6 +151,13 @@ def main():
         voice_id, vname = find_voice(client, a.voice_name)
     print(f"Voice: {vname}")
     script = parse_script()
+    if a.lines:
+        data = {num: [{"text": text, "dur": round(duration(tts(client, text, voice_id)), 2)} for _, text in lines]
+                for num, lines in script.items()}
+        json.dump(data, open(os.path.join(OUT, "voice-lines.json"), "w"), ensure_ascii=False, indent=1)
+        for num, lines in data.items():
+            print(num, f"{sum(l['dur'] for l in lines):.1f}s of voice in {len(lines)} lines")
+        return
     for num in (a.which or sorted(NAMES)):
         build(client, num, script[num], voice_id)
 

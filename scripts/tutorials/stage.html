@@ -69,6 +69,7 @@ iframe{position:absolute;left:0;top:80px;width:388px;height:788px;border:0;trans
 <div class="end" id="end"><img src="../../icons/icon-192.png"><h1>TM Companion</h1><p>Practice between meetings, every day.</p><div class="url">tmcompanion.netlify.app</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
 <script>
 window.__marks=window.__marks||[];
+function off(){const m=window.__marks,l=m[m.length-1];if(!l||l.k!=='off')m.push({t:performance.now(),k:'off'});}
 function cap(k,t){if(STEADY){note(k,String(t).replace(/<br\s*\/?>/g,' '));return;}window.__marks.push({t:performance.now()+260,k:'cap',x:k});const c=document.getElementById('cap');c.classList.remove('on');setTimeout(()=>{document.getElementById('capk').textContent=k;document.getElementById('capt').innerHTML=t;c.classList.add('on');},260);}
 function tap(x,y){const s=document.getElementById('screen');const d=document.createElement('div');d.className='tap';d.style.left=(x*1.6)+'px';d.style.top=(80+y*1.6)+'px';s.appendChild(d);setTimeout(()=>d.remove(),900);}
 
@@ -92,7 +93,7 @@ function focusEl(sel,kick,title,sub,opts){opts=opts||{};if(STEADY)opts.fast=!opt
  const x=SX+(r.x-pad)*K,y=SY+(r.y-pad)*K,w=(r.w+pad*2)*K,h=(r.h+pad*2)*K;
  trackOn=false;const sp0=document.getElementById('spot');sp0.style.transition=opts.glide?'left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),width .5s cubic-bezier(.4,0,.2,1),height .5s cubic-bezier(.4,0,.2,1)':'';if(!opts.glide)sp0.classList.remove('on');placeSpot(r,pad);
  setTimeout(()=>{const r2=elRect(sel);if(r2)placeSpot(r2,pad);sp0.classList.add('on');},opts.fast?150:640);
- if(STEADY){const c=document.getElementById('call');c.classList.remove('on');
+ if(STEADY){const c=document.getElementById('call');if(c.classList.contains('on'))off();c.classList.remove('on');
   if(opts.zoom){const s=Math.min(opts.max||1.85,960/w,820/h);const m=Math.max(0,(640*s-1080)/2);
    // keep the screen filling the frame: no cut-off words at the sides, no empty space under the phone
    camTo({s,x:540-s*540+Math.max(-m,Math.min(m,s*(540-(x+w/2)))),y:Math.max(1850-s*1810,780-s*(y+h/2))});}else if(!opts.keep)camTo(STEADY);
@@ -107,7 +108,7 @@ function focusEl(sel,kick,title,sub,opts){opts=opts||{};if(STEADY)opts.fast=!opt
   let top=ty+s*h/2+50;if(top+320>1880)top=ty-s*h/2-360;if(top<60)top=60;c.style.top=top+'px';c.classList.add('on');},opts.fast?260:760);
  return true;
 }
-function hideSpot(){trackOn=false;trackSel=null;document.getElementById('spot').classList.remove('on');document.getElementById('call').classList.remove('on');}
+function hideSpot(){off();trackOn=false;trackSel=null;document.getElementById('spot').classList.remove('on');document.getElementById('call').classList.remove('on');}
 function pullBack(){hideSpot();if(STEADY)return;setTimeout(()=>{document.getElementById('cam').style.transform='none';},230);document.querySelector('.brand').style.opacity=1;}
 function unfocus(){if(STEADY){hideSpot();setTimeout(()=>camTo(STEADY),180);return;}trackOn=false;trackSel=null;document.getElementById('spot').classList.remove('on');document.getElementById('call').classList.remove('on');setTimeout(()=>{document.querySelector('.brand').style.opacity=1;document.getElementById('cam').style.transform='none';},230);}
 
@@ -119,6 +120,6 @@ function drawWave(T){const c=document.getElementById('cvw'),x=c.getContext('2d')
  for(let k=0;k<n;k++){const P=new Path2D();for(let i=0;i<=1080;i+=9){const u=i/1080,e=.25+.75*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.05)),1.2),y=350-u*120+210*m*(1-k/n*1.7)*e*(Math.sin(u*9+k*.13+.4-T*1.1)*.65+Math.sin(u*21+k*.27+1-T*1.9)*.35);i?P.lineTo(i,y):P.moveTo(i,y);}
   const a=.25+.75*(1-k/n);x.globalAlpha=.035*a;x.lineWidth=20;x.stroke(P);x.globalAlpha=.72*a;x.lineWidth=2.3;x.stroke(P);}}
 (function anim(t){if(!WAVE)return;drawWave(t/1000);requestAnimationFrame(anim);})(0);
-function coverOff(){document.getElementById('cover').classList.add('off');setTimeout(()=>{WAVE=false;},600);}
+function coverOff(){off();document.getElementById('cover').classList.add('off');setTimeout(()=>{WAVE=false;},600);}
 function endcard(){window.__marks.push({t:performance.now(),k:'end'});document.getElementById('end').classList.add('on');}
 </script></body></html>

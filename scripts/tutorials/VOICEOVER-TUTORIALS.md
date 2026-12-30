@@ -1,9 +1,10 @@
 # Tutorial voiceovers
 
-One line per on-screen step, said as its caption appears. A "+N" row is an extra
-line said N seconds after the line before it. Each step is on screen
-for about two seconds, so each line is short (about 4 to 8 words).
-Voice: the same warm, conversational voice as the ad, speed 1.0.
+One line per on-screen step, said as its caption appears. A step in (brackets) has
+no caption: the line is said while the screens change. Every step stays on screen
+until its line has finished (pace.js), so keep lines short (about 4 to 8 words).
+After changing a line, run `voice.py --lines`, record the tutorial again, then `voice.py`.
+Voice: Charlie, warm and conversational, normal speed.
 
 ## 01 · One topic a day. Coached by K.
 
@@ -16,10 +17,10 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | One thing to remember | First, one line to remember. |
 | Your best line | Then, your best line. |
 | Share your highlight | Share it with everyone who answered. |
-| Only this card is shared | Only your highlight card is shared. Never your recording. |
-| See how you built it | See what you've built, and the piece that's still missing. |
+| Only this card is shared | Only this card is shared. Never your recording. |
+| See how you built it | See what's there, and what's missing. |
 | Tap any card | Want more? Tap any card. |
-| One line to try | And one line to try next time. You finish it. |
+| One line to try | And one line to try next time. |
 | Learn from each other | See what worked for others. |
 | Try it tomorrow | Like one? Try it tomorrow. |
 | Practice any topic | Practice any topic, any time. |
@@ -46,10 +47,10 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 |---|---|
 | Cover | Your speech, planned and coached. |
 | Plan it first | Before you speak, plan it. |
-| +3.0 | Pick your project, and your one message. |
-| +3.6 | K suggests a structure that fits. |
+| (picking the project) | Pick your project, and your one message. |
+| (picking the structure) | K suggests a structure that fits. |
 | See where your minutes go | Every part is timed. |
-| +2.4 | Fill in one line for each part. |
+| (filling it in) | Fill in one line for each part. |
 | Opening, examples, close | K checks your plan before you rehearse. |
 | Rehearse it out loud | Rehearse it. |
 | K coaches you | And K coaches you. |
@@ -65,9 +66,11 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 |---|---|
 | Cover | Every role, made easy. |
 | Every role, explained | Got a role this week? Every role is explained. |
+| (picking a role) | Just tap yours. |
 | What matters most | K's note tells you what matters most. |
 | Just what you need | Then the steps, in plain words. |
-| Lights, ready to run | Timing? The lights are ready to run. |
+| (opening the timer) | Timing? The lights are ready to run. |
+| Lights, ready to run | Green, yellow, red. Show it from your seat. |
 | End card | Walk in ready. |
 
 ## 05 · Interview next week? Practice here.
@@ -76,7 +79,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 |---|---|
 | Cover | Interview next week? Practice here. |
 | Practice the real thing | Real-world is practice for real life. |
-| +2.6 | A job interview, a client pitch, a tough talk at work. Rehearse it here first. |
+| (Job, Clients, Work) | A job interview, a client pitch, a tough talk at work. Rehearse it here first. |
 | Job, work, clients, people | Pick what's coming up. |
 | Who, what, your price | You get a brief. |
 | Answer like it's real | Answer out loud. K plays the other person. |
@@ -93,6 +96,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Cover | Your app, your way. |
 | Make it yours | Too many buttons? Make it yours. |
 | Tick what you do | Tick what you do. |
+| (ticking) | Each one brings its tools. |
 | Untick what you don't need | Untick what you don't need. |
 | Set up your home | Set up your home. |
 | Just your tools | Now it's just your tools. |
