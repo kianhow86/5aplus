@@ -6,7 +6,7 @@
 //   node scripts/poster/make-poster.mjs 2026-11-12 --out posters
 //
 // The topic and the "Try" technique are read from index.html and picked exactly the way the app
-// picks them (_ttDailyIdx / _ttTechnique), so the poster always shows what the app shows that day.
+// picks them (_ttDailyEn / _ttTechnique), so the poster always shows what the app shows that day.
 // Needs only Playwright (pre-installed in cloud sessions; otherwise `npm i -D playwright`).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,15 +50,16 @@ function grabConst(name) {
 }
 const pool = [];
 grabArray('TOPICS_THEMES').forEach(t => pool.push(...(t.prompts || [])));
+const MORE = grabArray('TT_DAILY_MORE');
 const TECHNIQUES = grabArray('TT_TECHNIQUES');
 const FROM = grabConst('TT_ORDER_FROM'), STEP = grabConst('TT_ORDER_STEP'), OFF = grabConst('TT_ORDER_OFF');
 
-// Mirrors _ttDayHash / _ttDailyIdx / _ttTechnique in index.html (same arithmetic, same quirks)
+// Mirrors _ttDayHash / _ttDailyEn / _ttTechnique in index.html (same arithmetic, same quirks)
 function dayHash(y, m, d) { let x = y * 10000 + m * 100 + d; x = ((x >>> 16) ^ x) * 0x45d9f3b; x = ((x >>> 16) ^ x) * 0x45d9f3b; x = (x >>> 16) ^ x; return Math.abs(x); }
 const dayNo = Math.round(Date.UTC(Y, M - 1, D) / 864e5);
 const n = pool.length;
-const idx = dayNo < FROM ? dayHash(Y, M, D) % n : (OFF + ((dayNo - FROM) % n) * STEP) % n;
-const question = pool[idx];
+const at = (dayNo - FROM) % (n + MORE.length);
+const question = dayNo < FROM ? pool[dayHash(Y, M, D) % n] : at < n ? pool[(OFF + at * STEP) % n] : MORE[at - n];
 const technique = TECHNIQUES[(dayHash(Y, M, D) >>> 3) % TECHNIQUES.length].short;
 
 // ── which part of the question goes gold ──
