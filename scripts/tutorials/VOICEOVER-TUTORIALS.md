@@ -5,24 +5,24 @@ line said N seconds after the line before it. Each step is on screen
 for about two seconds, so each line is short (about 4 to 8 words).
 Voice: the same warm, conversational voice as the ad, speed 1.0.
 
-## 01 · Table Topics®, every day
+## 01 · One topic a day. Coached by K.
 
 | On screen | Voice |
 |---|---|
-| Cover | Table Topics, every day. |
-| Same topic for everyone | A daily challenge. Everyone gets the same topic. |
+| Cover | One topic a day. Coached by K. |
+| Same topic for everyone | Every day, everyone gets the same topic. |
 | Speak for 1–2 minutes | Speak for a minute. |
-| K coaches you | K coaches you, instantly. |
-| K replies like a mentor | It feels like a chat with your mentor. |
-| K names your strength | First, your highlight: what you did well. |
+| K coaches you | K coaches you, right away. |
+| One thing to remember | First, one line to remember. |
+| Your best line | Then, your best line. |
 | Share your highlight | Share it with everyone who answered. |
 | Only this card is shared | Only your highlight card is shared. Never your recording. |
-| See how you built it | See the shape of your answer, and the piece that was missing. |
-| Learn the shape | Tap to learn the shape, with an example. |
-| A line to try | Then a line to try next time. |
+| See how you built it | See what you've built, and the piece that's still missing. |
+| Tap any card | Want more? Tap any card. |
+| One line to try | And one line to try next time. You finish it. |
 | Learn from each other | See what worked for others. |
-| Try it tomorrow | Like one? Try that strength tomorrow. |
-| Practise any topic | Or practise any topic, any time. |
+| Try it tomorrow | Like one? Try it tomorrow. |
+| Practice any topic | Practice any topic, any time. |
 | End card | A little practice, every day. |
 
 ## 02 · Ask K, any time
