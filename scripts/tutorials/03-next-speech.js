@@ -18,18 +18,25 @@ const focus=async(sel,k,t,sub,o,scroll)=>{if(o&&o.glide)await p.evaluate(()=>doc
 const unf=()=>p.evaluate(()=>unfocus());
 const tap=async sel=>{await p.evaluate(()=>hideSpot());await W(220);const r=await rect(sel);await p.evaluate(([x,y])=>tap(x,y),[r.x+r.w/2,r.y+r.h/2]);await W(430);await f.evaluate(s=>document.querySelector(s).click(),sel);};
 await f.evaluate(()=>{S.agreedToTerms=true;S.theme='dark';S.homeCats=null;S.homeOff=[];S.askk=null;S.aiConfig={enabled:true};S.obDrafts=[];save();window.__applyTheme&&window.__applyTheme('dark');window._ttDailyDone=()=>false;_ttStreak=()=>4;
- callCoach=async(sys,msg,o)=>{await new Promise(r=>setTimeout(r,700));if(o&&o.featureId==='ps-eval')return `🎯 OBJECTIVE ACHIEVEMENT: Yes — you introduced yourself through one clear story, and the club now knows who you are.
-✅ WHAT YOU DID WELL: Your opening put us right there: "the smell of rain on my grandmother's balcony". Lovely!
-📈 WHERE TO IMPROVE: "Where I am now" told us your job but not a moment. Add one classroom story so we see it.
-🗺 AGAINST YOUR OUTLINE: You hit four of five sections. You skipped "Where I'm heading", so the close felt sudden.
-💡 ONE PRIORITY: Pause for two seconds before your last line, "Small moments shape who we become."`;
+ callCoach=async(sys,msg,o)=>{await new Promise(r=>setTimeout(r,700));if(o&&o.featureId==='ps-eval')return `🎯 OBJECTIVE ACHIEVEMENT: Yes. You told us who you are through one clear story.
+✅ WHAT YOU DID WELL: You opened with one picture, and I was on that balcony with you. That's how people remember a speaker.
+📈 WHERE TO IMPROVE: You told us you teach design, but we never met a student. One classroom moment would show us who you are now.
+🗺 AGAINST YOUR OUTLINE: Your grandmother's story ran long, so "Where I'm heading" never came. That's why the ending felt sudden.
+💡 ONE PRIORITY: Tell us where you're heading before you close: "I want to help my students notice …" It shows us who you're becoming, so your last line lands.
+K HEADLINE: You made me *see that balcony*. Next time, show us *where you're heading*.
+K BEST: "I can still smell the rain on my grandmother's balcony"
+K CARD: AGAINST YOUR OUTLINE | Your grandmother's story ran long, so *where you're heading* never came.
+K MAP: 🌧️ Balcony = high @ "I can still smell the rain" ; 👵 Grandmother = high @ "I grew up in a small" ; 🎨 Design = mid @ "Today I teach design to" ; 🎯 Message = mid @ "Small moments shape who we"
+K PLAN: 1 = "I can still smell the rain" ; 2 = "I grew up in a small" ; 3 = "Today I teach design to" ; 4 = missing ; 5 = "Small moments shape who we"
+K KEYS: smell the rain | grandmother's balcony | help my students notice`;
   return 'Example: In Where I am now, add one real classroom moment to show it.';};
  V.view='hub';render();});
 const clickSel=s=>f.evaluate(s=>document.querySelector(s).click(),s);
 const clickText=(s,t)=>f.evaluate(([s,t])=>[...document.querySelectorAll(s)].find(x=>(x.innerText||'').includes(t)).click(),[s,t]);
 const tagText=(s,t,id)=>f.evaluate(([s,t,id])=>{const e=[...document.querySelectorAll(s)].find(x=>(x.innerText||'').includes(t));if(e)e.id=id;return !!e;},[s,t,id]);
 await p.evaluate(()=>steady());
-await p.evaluate(()=>setCover('TUTORIAL 03 · OUTLINE & SPEECH COACH','Your speech,<br><i>planned and<br>coached.</i>','Outline it,<br>rehearse it,<br>get notes.','assets/cover-outline.png'));await W(400);
+await p.evaluate(()=>setCover('Tutorial 3 · Outline & Speech Coach','Your speech,<br><i>planned and<br>coached.</i>','Outline it.<br>Rehearse it.<br>Get notes.','assets/cover-outline.png'));await W(400);
+await p.evaluate(async()=>{await document.fonts.load('600 100px Inter');await document.fonts.ready;await document.getElementById('cvi').decode();});await W(400);await p.screenshot({path:OUT+'/03-next-speech-cover.png'});await W(200);
 const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 // plan
@@ -48,18 +55,20 @@ await focus('.ob-krow','K checks your plan','Opening, examples, close','Fix it b
 // rehearse
 await tap('[data-ob="rehearse"]');await p.evaluate(()=>unfocus());await W(700);
 await cap('Then','Rehearse it<br>out loud');await W(1200);
-await f.evaluate(()=>{FD.transcript='The smell of rain on my grandmother balcony. '.repeat(60);FD.totalWords=640;PS.elapsed=292;PS.phase='done';PS.totalFillers=3;render();window.scrollTo(0,0);psAnalyzeWithAI();});
+const SAID="I can still smell the rain on my grandmother's balcony. I was six, and I was bored. She gave me a sheet of old newspaper and said, make something. "+
+"I grew up in a small town where nothing much happened, or so I thought. My grandmother thought differently. She would stop on the way to the market to look at a spider web. She knew which neighbour was sad by how they closed the door. When it rained she taught me to fold paper boats, and when mine sank she never said a word. She just passed me another piece of paper. It took me a whole summer to make one that floated, and when it did, she clapped as if I had built a real ship. I learned patience from her, and I learned to look. "+
+"Today I teach design to people who have never drawn before. On the first day they always tell me they are not creative. I tell them we will start small, with one line, then another line, and we take our time, one small lesson after another, until they begin to see. "+
+"Small moments shape who we become. Thank you.";
+await f.evaluate(SAID=>{FD.transcript=SAID;FD.totalWords=548;PS.elapsed=292;PS.phase='done';PS.totalFillers=3;render();window.scrollTo(0,0);psAnalyzeWithAI();},SAID);
 await cap('Instantly','K coaches you');await W(1500);
-await tagText('.cn-card','OBJECTIVE','obj');
-await focus('#obj','Your project','Did you meet it?','A clear yes, partly or no.',{max:1.6});await W(1800);
-await tagText('.cn-card','AGAINST YOUR OUTLINE','vso');
-await focus('#vso','Against your plan','What you kept, what you skipped',null,{zoom:true},'center');await W(2300);
-await focus('.cn-prio','Next rehearsal','One priority','Go again with this focus.',{zoom:true},'center');await W(5100);
+await focus('.sc-h','Your project','Did you meet it?','One line to remember, and a clear answer.',{max:1.6});await W(2300);
+await focus('.nx.gd','What worked','Your best line','In your own words.',{},'center');await W(1700);
+await focus('.nx[data-nx="i"]','Against your outline','What you kept, what you skipped',null,{zoom:true},'center');await W(3000);
+await focus('.nx.vi','Next rehearsal','One priority','Go again with this focus.',{zoom:true},'center');await W(4300);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/03-next-speech.mp4']);
-execFileSync('ffmpeg',['-y','-loglevel','error','-ss','1','-i',OUT+'/03-next-speech.mp4','-frames:v','1',OUT+'/03-next-speech-cover.png']);
 fs.rmSync(OUT+'/raw-03',{recursive:true,force:true});console.log('Saved '+OUT+'/03-next-speech.mp4');})();

@@ -22,9 +22,9 @@ iframe{position:absolute;left:0;top:80px;width:388px;height:788px;border:0;trans
 .end{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;background:radial-gradient(70% 50% at 20% 20%,#8B5CFF,transparent 60%),radial-gradient(60% 50% at 90% 30%,#FF5C9A,transparent 60%),radial-gradient(70% 50% at 50% 100%,#FF9F43,transparent 60%),#3B1F8F;opacity:0;transition:opacity .7s}
 .end.on{opacity:1}
 .end img{width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
-.end h1{font-family:"Bricolage Grotesque",Georgia,serif;font-size:96px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.end h1{font-size:104px;font-weight:600;letter-spacing:-.055em;line-height:1}
 .end p{font-size:38px;color:rgba(255,255,255,.88)}
-.end .url{font-size:44px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);padding:18px 34px;border-radius:99px;margin-top:10px}
+.end .url{font-size:44px;font-weight:600;letter-spacing:-.025em;color:#fff;background:rgba(255,255,255,.16);padding:18px 34px;border-radius:99px;margin-top:10px}
 .end .dis{position:absolute;bottom:70px;left:80px;right:80px;font-size:24px;color:rgba(255,255,255,.75)}
 
 .cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transition:transform .75s cubic-bezier(.65,0,.35,1)}
@@ -32,34 +32,40 @@ iframe{position:absolute;left:0;top:80px;width:388px;height:788px;border:0;trans
 .spot.on{opacity:1}
 .call{position:absolute;left:90px;right:90px;z-index:30;background:#FBFBF8;color:#141420;border-radius:36px;padding:34px 40px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);opacity:0;transform:translateY(18px) scale(.98);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .call.on{opacity:1;transform:none}
-.call .ck{font-size:26px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6A45E8;margin-bottom:10px}
-.call .ct{font-family:"Bricolage Grotesque",Georgia,serif;font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
-.call .ct small{display:block;font-family:Inter,Arial,sans-serif;font-size:32px;font-weight:500;letter-spacing:0;color:#55556A;margin-top:12px;line-height:1.35}
+.call .ck{font-size:29px;font-weight:600;letter-spacing:-.01em;color:#6A45E8;margin-bottom:8px}
+.call .ct{font-size:56px;line-height:1.08;font-weight:600;letter-spacing:-.045em}
+.call .ct small{display:block;font-family:Inter,Arial,sans-serif;font-size:32px;font-weight:500;letter-spacing:-.015em;color:#55556A;margin-top:12px;line-height:1.35}
 .cap .t{font-size:64px}
 
-.cover{position:absolute;inset:0;z-index:40;background:#F4F1EA;color:#16121F;transition:opacity .5s;overflow:hidden}
+.cover{position:absolute;inset:0;z-index:40;color:#0F0B1A;transition:opacity .5s;overflow:hidden;font-optical-sizing:auto;background:radial-gradient(900px 700px at 100% 42%,rgba(150,110,255,.5),transparent 70%),radial-gradient(800px 700px at 8% 78%,rgba(120,205,255,.38),transparent 70%),radial-gradient(900px 700px at 85% 92%,rgba(255,120,175,.42),transparent 70%),radial-gradient(600px 460px at 40% 100%,rgba(255,176,103,.4),transparent 70%),#F7F6FB}
 .cover.off{opacity:0}
-.cover .clip{position:absolute;left:0;right:0;top:0;height:1740px;overflow:hidden}
-.cover .fade{position:absolute;left:0;right:0;top:1500px;height:240px;background:linear-gradient(rgba(244,241,234,0),#F4F1EA 85%)}
-.cover .blob{position:absolute;right:-260px;top:600px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(139,92,255,.75),transparent 58%),radial-gradient(circle at 65% 60%,rgba(255,92,154,.6),transparent 55%),radial-gradient(circle at 50% 85%,rgba(255,159,67,.55),transparent 55%)}
-.cover .ph{position:absolute;left:380px;top:880px;width:560px;transform:rotate(6deg);filter:drop-shadow(0 50px 70px rgba(30,10,60,.35))}
-.cover .head{position:absolute;left:80px;right:80px;top:250px}
-.cover .mast{position:absolute;left:80px;right:80px;top:96px;display:flex;align-items:center;gap:18px}
+.cover canvas{position:absolute;left:0;top:860px}
+.cover .mast{position:absolute;left:80px;right:80px;top:96px;display:flex;align-items:center;gap:18px;font-size:38px;font-weight:600;letter-spacing:-.03em}
 .cover .mast img{width:64px;height:64px;border-radius:50%}
-.cover .mast b{font-family:'Bricolage Grotesque',Georgia,serif;font-weight:800;font-size:40px;letter-spacing:-.02em}
-.cover .mast span{margin-left:auto;font-size:22px;font-weight:800;letter-spacing:.2em;color:#6A45E8}
-.cover .rule{position:absolute;left:80px;right:80px;top:190px;height:2px;background:#16121F;opacity:.15}
-.cover .tag{display:inline-block;background:#16121F;color:#F4F1EA;font-weight:800;font-size:30px;letter-spacing:.12em;padding:14px 26px;border-radius:99px}
-.cover h1{font-family:"Bricolage Grotesque",Georgia,serif;font-size:156px;line-height:.95;font-weight:800;letter-spacing:-.04em;margin-top:40px}
-.cover h1 i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em}
-.cover .sub{position:absolute;left:80px;top:1480px;width:300px;font-size:44px;font-weight:700;line-height:1.25}
-.cover .dis{position:absolute;left:80px;right:80px;bottom:64px;font-size:24px;color:#5A5566}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700..800&family=Inter:wght@400;600;700&display=swap"></head><body>
+.cover .mast span{margin-left:auto;font-size:24px;font-weight:500;color:#6A45E8;letter-spacing:.01em}
+.cover .rule{position:absolute;left:80px;right:80px;top:190px;height:2px;background:linear-gradient(90deg,#7C5CFF,#FF5C9A 55%,#FF9F43,transparent);opacity:.55}
+.cover .head{position:absolute;left:78px;right:40px;top:240px}
+.cover .tag{display:inline-flex;align-items:center;gap:14px;font-size:28px;font-weight:600;letter-spacing:-.01em;padding:14px 28px 14px 22px;border-radius:99px;background:rgba(255,255,255,.6);border:2px solid #fff;box-shadow:0 10px 30px -12px rgba(80,40,180,.35)}
+.cover .tag:before{content:"";width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#7C5CFF,#FF5C9A);box-shadow:0 0 16px #A06BFF}
+.cover h1{font-size:152px;line-height:.99;font-weight:600;letter-spacing:-.058em;margin:36px 0 0 -4px}
+.cover h1 i{font-style:normal;background:linear-gradient(95deg,#6A3DF0,#E0438F 60%,#FF8A3D);-webkit-background-clip:text;color:transparent;padding:0 .08em .14em 0}
+.cover .sub{position:absolute;left:80px;top:1490px;width:300px;font-size:44px;font-weight:600;letter-spacing:-.035em;line-height:1.18}
+.cover .dis{position:absolute;left:80px;right:80px;bottom:62px;font-size:23px;color:#5E5870}
+.cover .clip{position:absolute;inset:0;perspective:2400px;-webkit-mask-image:linear-gradient(#000 1600px,transparent 1780px)}
+.cover .ph{position:absolute;left:400px;top:900px;width:590px;height:1212px;border-radius:88px;padding:15px;background:linear-gradient(140deg,#E9E4FF,#8E86A8 22%,#2A2734 50%,#B9A7F5 82%,#FFC9DE);transform:rotateX(8deg) rotateY(-17deg) rotateZ(6deg);box-shadow:-50px 90px 120px -30px rgba(60,20,140,.5),0 0 90px rgba(150,100,255,.45)}
+.cover .ph:after{content:"";position:absolute;inset:15px;border-radius:74px;background:linear-gradient(118deg,rgba(255,255,255,.2),transparent 30%)}
+.cover .scr{width:100%;height:100%;border-radius:74px;background:#0B0C10;overflow:hidden;position:relative}
+.cover .scr img{position:absolute;left:0;top:70px;width:100%}
+.cover .scr em{position:absolute;left:50%;top:18px;width:150px;height:42px;margin-left:-75px;border-radius:22px;background:#000}
+.cover .scr b{position:absolute;left:52px;top:24px;font-size:23px;font-weight:600;color:#fff}
+/* older screenshots already have their own phone frame and status bar: show only the screen */
+.cover .scr.framed img{width:108%;left:-4%;top:-24px}.cover .scr.framed b,.cover .scr.framed em{display:none}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700..800&family=Inter:opsz,wght@14..32,400..800&display=block"></head><body>
 <div class="aura a1"></div><div class="aura a2"></div><div class="aura a3"></div>
 <div class="cap" id="cap"><div class="k" id="capk"></div><div class="t" id="capt"></div></div>
 <div class="cam" id="cam"><div class="phone"><div class="screen" id="screen"><div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div><iframe id="app" src="../../index.html"></iframe><div class="home"></div></div></div><div class="spot" id="spot"></div></div><div class="call" id="call"><div class="ck" id="callk"></div><div class="ct" id="callt"></div></div>
 <div class="brand"><img src="../../icons/icon-192.png">TM Companion</div>
-<div class="cover" id="cover"><div class="clip"><div class="blob"></div><img class="ph" id="cvi" src=""><div class="fade"></div></div><div class="mast"><img src="../../icons/icon-192.png"><b>TM Companion</b><span>SPEAK · LEAD · GROW</span></div><div class="rule"></div><div class="head"><span class="tag" id="cvn">TUTORIAL 01</span><h1 id="cvt">Title</h1></div><div class="sub" id="cvs">Sub</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
+<div class="cover" id="cover"><canvas id="cvw" width="1080" height="620"></canvas><div class="clip"><div class="ph"><div class="scr" id="cvs2"><img id="cvi" src=""><b>9:41</b><em></em></div></div></div><div class="mast"><img src="../../icons/icon-192.png">TM Companion<span>Speak · Lead · Grow</span></div><div class="rule"></div><div class="head"><span class="tag" id="cvn">TUTORIAL 01</span><h1 id="cvt">Title</h1></div><div class="sub" id="cvs">Sub</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
 <div class="end" id="end"><img src="../../icons/icon-192.png"><h1>TM Companion</h1><p>Practice between meetings, every day.</p><div class="url">tmcompanion.netlify.app</div><div class="dis">Independent app. Not affiliated with or endorsed by Toastmasters International.</div></div>
 <script>
 window.__marks=window.__marks||[];
@@ -105,7 +111,14 @@ function hideSpot(){trackOn=false;trackSel=null;document.getElementById('spot').
 function pullBack(){hideSpot();if(STEADY)return;setTimeout(()=>{document.getElementById('cam').style.transform='none';},230);document.querySelector('.brand').style.opacity=1;}
 function unfocus(){if(STEADY){hideSpot();setTimeout(()=>camTo(STEADY),180);return;}trackOn=false;trackSel=null;document.getElementById('spot').classList.remove('on');document.getElementById('call').classList.remove('on');setTimeout(()=>{document.querySelector('.brand').style.opacity=1;document.getElementById('cam').style.transform='none';},230);}
 
-function setCover(n,t,sub,img){document.getElementById('cvn').textContent=n;document.getElementById('cvt').innerHTML=t;document.getElementById('cvs').innerHTML=sub;document.getElementById('cvi').src=img;}
-function coverOff(){document.getElementById('cover').classList.add('off');}
+function setCover(n,t,sub,img){document.getElementById('cvn').textContent=n;document.getElementById('cvt').innerHTML=t;document.getElementById('cvs').innerHTML=sub;document.getElementById('cvi').src=img;document.getElementById('cvs2').classList.toggle('framed',/cover-/.test(img));}
+// the voice wave behind the phone: moves gently until the cover leaves
+let WAVE=true;
+function drawWave(T){const c=document.getElementById('cvw'),x=c.getContext('2d'),n=26;x.clearRect(0,0,1080,620);const g=x.createLinearGradient(0,0,1080,0);g.addColorStop(0,'#38B6FF');g.addColorStop(.28,'#6A3DF0');g.addColorStop(.62,'#F0438F');g.addColorStop(1,'#FF9F43');x.strokeStyle=g;x.lineJoin='round';
+ const m=1+.16*Math.sin(T*2.1);
+ for(let k=0;k<n;k++){const P=new Path2D();for(let i=0;i<=1080;i+=9){const u=i/1080,e=.25+.75*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.05)),1.2),y=350-u*120+210*m*(1-k/n*1.7)*e*(Math.sin(u*9+k*.13+.4-T*1.1)*.65+Math.sin(u*21+k*.27+1-T*1.9)*.35);i?P.lineTo(i,y):P.moveTo(i,y);}
+  const a=.25+.75*(1-k/n);x.globalAlpha=.035*a;x.lineWidth=20;x.stroke(P);x.globalAlpha=.72*a;x.lineWidth=2.3;x.stroke(P);}}
+(function anim(t){if(!WAVE)return;drawWave(t/1000);requestAnimationFrame(anim);})(0);
+function coverOff(){document.getElementById('cover').classList.add('off');setTimeout(()=>{WAVE=false;},600);}
 function endcard(){window.__marks.push({t:performance.now(),k:'end'});document.getElementById('end').classList.add('on');}
 </script></body></html>

@@ -23,7 +23,8 @@ const A0="For the full menu and both signs, it's eight thousand. That includes t
 const FU='Honestly, someone else quoted me five. Can you do better?';
 const A1="I understand. I can't drop the price, but I could start with the menu only, for five thousand, and do the signs next month.";
 await p.evaluate(()=>steady());
-await p.evaluate(()=>setCover('TUTORIAL 05 · REAL-WORLD','Interview<br>next week?<br><i>Practice here.</i>','Clients, bosses, hard talks too.','assets/cover-real.png'));await W(400);
+await p.evaluate(()=>setCover('Tutorial 5 · Real-world','Interview<br>next week?<br><i>Practice here.</i>','Clients, bosses, hard talks too.','assets/screen-real.png'));await W(400);
+await p.evaluate(async()=>{await document.fonts.load('600 100px Inter');await document.fonts.ready;await document.getElementById('cvi').decode();});await W(400);await p.screenshot({path:OUT+'/05-real-world-cover.png'});await W(200);
 const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(2100);await p.evaluate(()=>coverOff());await W(450);
 await f.evaluate(()=>{const b=[...document.querySelectorAll('.ak-pill')].find(x=>x.innerText.includes('Real-world'));b.id='realpill';});
@@ -44,20 +45,21 @@ await f.evaluate(([Q,A0,FU])=>{TTP.convo=[{q:Q,a:A0,elapsed:14,words:20}];TTP.fu
 await focus('.quote','Then they push back','Just like a real client','',{zoom:true});await W(2400);
 await p.evaluate(()=>unfocus());await W(700);
 await f.evaluate(([Q,A0,FU,A1])=>{TTP.convo=[{q:Q,a:A0,elapsed:14,words:20},{q:FU,a:A1,elapsed:12,words:25}];
- TTP.rwDecision={decision:'deal',terms:'5,000 now, signs next month',say:'Okay, menu first. Let’s talk signs in June.',
-  why:[{turn:'answer',quote:'three rounds of changes',effect:'+',reason:'Clear value, so the price felt fair.'},{turn:'fu1',quote:'start with the menu only',effect:'+',reason:'A trade, not a discount.'}],
-  secret:'The cheaper quote was a bluff. They could have paid the full 8,000.',
-  improve:[{turn:'fu1',said:"I understand. I can't drop the price",try:'Does that quote include print-ready files? Mine does, and it saves you a week.',why:'Tests the other quote before you give anything away.'}],
-  could:{from:'5,000 for the menu',to:'8,000 for everything'}};
- _rwFinish();window.scrollTo(0,0);},[Q,A0,FU,A1]);await W(500);
-await focus('.dec-h','How it ended','The client decides','Deal, think it over, or walk.',{max:1.6});await W(1800);
-await focus('.dec-sec','The reveal','What they didn’t tell you','',{zoom:true},'center');await W(2500);
-await focus('.bd','K’s notes','A better line to try','From your own words.',{max:1.4},'center');await W(2100);
+ _rwFinish();
+ const d={decision:'deal',terms:'5,000 for the menu',say:'Okay, menu first. Let’s talk about the signs in June.',head:'You *explained your price* well. Next time, *ask about the other quote* first.',
+  best:{turn:'answer',quote:'three rounds of changes and print-ready files',keys:['three rounds','print-ready files'],why:'Now they could see what the money pays for, so the price felt fair.'},
+  why:[{turn:'answer',quote:'three rounds of changes',label:'three rounds',effect:'+',reason:'They could see what they were paying for.'},{turn:'fu1',quote:"I can't drop the price",label:"can't drop",effect:'-',reason:'It sounded like a no, so they pulled back for a moment.'},{turn:'fu1',quote:'start with the menu only',label:'the menu only',effect:'+',reason:'You gave them an easy way to say yes.'}],
+  next:{turn:'fu1',lead:'Ask before you offer anything',say:'Does their price include print-ready files? Mine does, so …',keys:['print-ready files'],why:'You find out how real the other quote is, before you change yours.'},secret:'The cheaper quote was a bluff. They could have paid the full 8,000.'};
+ TTP.rwDecision=d;TTP.aiResult='x';TTP.head=d.head;TTP.aiLoading=false;render();window.scrollTo(0,0);},[Q,A0,FU,A1]);await W(500);
+await focus('.nx.bl','How they took it','The client decides','And how they felt along the way.',{zoom:true},'center');await W(2900);
+await p.evaluate(()=>unfocus());await W(500);
+await tap('.nx.bl .nx-m');await W(350);
+await focus('.nx.bl .rwr','See more','What they didn’t tell you','',{max:1.5},'center');await W(2300);
+await focus('.nx.vi','Do it better next time','A better line to try','Then try it again.',{zoom:true},'center');await W(2400);
 await p.evaluate(()=>hideSpot());await W(250);
 await p.evaluate(()=>endcard());await W(3500);
 {const MK=await p.evaluate(()=>window.__marks||[]);require('fs').writeFileSync(OUT+'/'+require('path').basename(__filename,'.js')+'-marks.json',JSON.stringify(MK.map(m=>Object.assign({},m,{t:+((m.t-PS0)/1000).toFixed(2)})),null,1));}
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/05-real-world.mp4']);
-execFileSync('ffmpeg',['-y','-loglevel','error','-ss','1','-i',OUT+'/05-real-world.mp4','-frames:v','1',OUT+'/05-real-world-cover.png']);
 fs.rmSync(OUT+'/raw-05',{recursive:true,force:true});console.log('Saved '+OUT+'/05-real-world.mp4');})();

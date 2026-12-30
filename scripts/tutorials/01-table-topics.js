@@ -34,7 +34,8 @@ await f.evaluate(()=>{_tblFetch=async(m,qs,body)=>{if(m==='GET')return {status:2
  {id:'c3',name:'Sofia',tag:'Humour',quote:'My mum said never cut your own fringe. I have photos.',why:'One light moment that made the point land.',claps:4}]}};return {status:200,j:{}};};});
 const SAID="What I remember is the smell of rain on my grandmother's balcony. I was six. She lived on the fourth floor, and when it rained nobody could go out, so I was bored and I was loud. One afternoon she put down her tea, took an old newspaper, and she taught me to fold paper boats. My first one looked more like a hat. She didn't laugh. She put it in the water on the balcony floor, next to hers, and we watched the two of them go. Mine sank, of course. She just gave me another piece of paper. We did that every rainy day until I was too old for it, or I thought I was too old for it. She is gone now, and there is a different family on that balcony. But small moments like that stay with you.";
 await p.evaluate(()=>steady());
-await p.evaluate(()=>setCover('TUTORIAL 01 · TABLE TOPICS®','One topic<br>a day.<br><i>Coached by K.</i>','The same topic for everyone.','assets/cover-home.png'));await W(400);
+await p.evaluate(()=>setCover('Tutorial 1 · Table Topics®','One topic<br>a day.<br><i>Coached by K.</i>','The same topic for everyone.','assets/screen-home.png'));await W(400);
+await p.evaluate(async()=>{await document.fonts.load('600 100px Inter');await document.fonts.ready;await document.getElementById('cvi').decode();});await W(400);await p.screenshot({path:OUT+'/01-table-topics-cover.png'});await W(200);
 await W(300);const START=(Date.now()-T0)/1000;const PS0=await p.evaluate(()=>performance.now());
 await W(1900);await p.evaluate(()=>coverOff());await W(450);
 await focus('.ak-s-topic','Daily challenge','Same topic for everyone','A new one every day. Answer it in 2 minutes.');await W(1650);
@@ -70,5 +71,4 @@ await p.evaluate(()=>endcard());await W(3200);
 const vid=p.video();await p.close();await ctx.close();await b.close();
 const raw=await vid.path();
 execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(START),'-i',raw,'-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','slow','-movflags','+faststart',OUT+'/01-table-topics.mp4']);
-execFileSync('ffmpeg',['-y','-loglevel','error','-ss','1','-i',OUT+'/01-table-topics.mp4','-frames:v','1',OUT+'/01-table-topics-cover.png']);
 fs.rmSync(OUT+'/raw-01',{recursive:true,force:true});console.log('Saved '+OUT+'/01-table-topics.mp4');})();

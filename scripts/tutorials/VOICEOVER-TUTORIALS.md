@@ -54,6 +54,7 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Rehearse it out loud | Rehearse it. |
 | K coaches you | And K coaches you. |
 | Did you meet it? | Did you meet your project's objective? |
+| Your best line | What worked, in your own words. |
 | What you kept, what you skipped | What you kept from your plan, and what you skipped. |
 | One priority | Then one priority: the one thing to work on next time. |
 | End card | Your next speech, ready. |
@@ -80,8 +81,8 @@ Voice: the same warm, conversational voice as the ad, speed 1.0.
 | Who, what, your price | You get a brief. |
 | Answer like it's real | Answer out loud. K plays the other person. |
 | Just like a real client | Then they push back, just like real life. |
-| The client decides | At the end, they decide. |
-| What they didn't tell you | And you see what they didn't tell you. |
+| The client decides | At the end, they decide. And you see how they felt. |
+| What they didn't tell you | You even see what they didn't tell you. |
 | A better line to try | A better line to try. |
 | End card | Ready for the real thing. |
 
