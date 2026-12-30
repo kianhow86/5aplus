@@ -4191,6 +4191,8 @@ html[data-theme="light"] [data-lt-keep] .kc-chip{color:#5B3FD0;border-color:#CFC
 .ct-b{margin-top:6px}.ct-b>div{display:grid;grid-template-columns:1fr auto;gap:1px 10px;padding:9px 0;align-items:baseline}.ct-b>div+div{border-top:1px solid rgba(255,255,255,.09)}.ct-b b{font-size:15px;font-weight:700;color:var(--hi)}.ct-b em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--tx)}.ct-b small{grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--tx)}.nx .ct-b .g em{color:#7FDDA8}.nx .ct-b .o em{color:var(--or)}.nx .ct-b .n em{color:var(--tx)}
 html[data-theme="light"] [data-lt-keep] .ct-s .g{background:#2E8B57;color:#fff}html[data-theme="light"] [data-lt-keep] .ct-s .o{background:#F0A04B;color:#2B1500}html[data-theme="light"] [data-lt-keep] .ct-s .n{background:repeating-linear-gradient(135deg,rgba(20,60,70,.16) 0 5px,rgba(20,60,70,.06) 5px 10px);color:#3E5157}html[data-theme="light"] [data-lt-keep] .ct-b>div+div{border-top-color:rgba(0,0,0,.1)}html[data-theme="light"] [data-lt-keep] .nx .ct-b .g em{color:#1B6B42}html[data-theme="light"] [data-lt-keep] .nx .ct-b .o em{color:#A84300}html[data-theme="light"] [data-lt-keep] .nx .ct-b .n em{color:#4A5A60}
 .evm{display:block;width:100%;margin-top:16px;overflow:visible}.evm text{font-family:inherit;text-anchor:middle;font-weight:650}.evm .ln{stroke:var(--mu);stroke-opacity:.45;stroke-width:2}.evm .y{fill:var(--nd);stroke:var(--ln);stroke-width:2.6}.evm .m{fill:var(--nl);stroke:var(--or);stroke-width:2.6;stroke-dasharray:5 5}.evm .ty{stroke:var(--ln);stroke-width:3;stroke-linecap:round}.evm .tm{stroke:var(--or);stroke-width:2.6;stroke-dasharray:3 7;stroke-linecap:round;opacity:.8}.evm .d{fill:var(--ln)}.evm .b{fill:var(--nf)}.evm .bt{fill:var(--hi);font-size:13px}.evm .ly{fill:var(--hi)}.evm .lm{fill:var(--or)}.evm .sp{text-anchor:start;font-size:12px;fill:var(--tx)}
+.mt-s{margin-top:15px;font-size:12px;font-weight:650;color:var(--tx)}.mt-c{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.mt-c span{padding:8px 12px;border-radius:15px 15px 15px 4px;font-size:14px;line-height:1.25;font-weight:650;color:var(--hi);background:var(--nd);border:2px solid var(--ln)}.mt-c .m{background:var(--nl);border:2px dashed var(--or);color:var(--or)}
+.mt-p{display:block;width:100%;margin-top:14px;overflow:visible}.mt-p text{font-family:inherit;text-anchor:middle;font-weight:650}.mt-p .y{fill:var(--nd);stroke:var(--ln);stroke-width:2.6}.mt-p .m{fill:var(--nl);stroke:var(--or);stroke-width:2.6;stroke-dasharray:5 5}.mt-p .ly{fill:var(--hi)}.mt-p .lm{fill:var(--or)}.mt-p .a{stroke:var(--ln);stroke-width:3;stroke-linecap:round}.mt-p .b{stroke:var(--or);stroke-width:2.8;stroke-dasharray:3 8;stroke-linecap:round}
 .evm-k{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--tx)}.evm-k i{display:inline-block;width:18px;margin-right:7px;vertical-align:middle;border-top:3px solid var(--ln)}.evm-k .q i{border-top:3px dashed var(--or)}
 .sc-hill{display:block;width:100%;margin-top:14px;overflow:visible}.sc-hill text{font-family:inherit;font-weight:650;text-anchor:middle}.sc-hill .hi{fill:var(--nd);stroke:var(--ln);stroke-width:2.6}.sc-hill .lo{fill:var(--nl);stroke:var(--or);stroke-width:2.6;stroke-dasharray:5 5}.sc-hill .tk{fill:var(--mu);font-size:11.5px}.sc-hill .bl{stroke:var(--mu);stroke-opacity:.4;stroke-width:1.5}
 .nx{--nd:#12382a;--nl:#33201a}.sc-pl{display:flex;flex-direction:column;gap:7px;margin-top:12px}.sc-pl div{display:flex;align-items:center;gap:11px;padding:8px 11px 8px 8px;border-radius:14px;background:var(--nf);border:1.5px solid transparent;font-size:14.5px;font-weight:650;color:var(--hi)}.sc-pl div.x{background:none;border:1.5px dashed var(--or)}.sc-pl i{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:var(--mb2);flex:none}.sc-pl span{margin-left:auto;font-size:12.5px;font-weight:650;color:var(--ln);white-space:nowrap}.sc-pl .x span{color:var(--or)}
@@ -12772,7 +12774,7 @@ function _ttpRenderDone(app){
     h+='<div class="nx-st"><b class="'+durClass+'">'+fmtMs(TTP.elapsed*1000)+' · '+durNote.replace(' ✓','').toLowerCase()+'</b><span>'+TTP.totalWords+' words</span>'+(wpm?'<span>'+wpm+' wpm</span>':'')+'</div></div>';
   }else h+='<div class="ttp-done-question">'+escHtml(_dEs?'Your evaluation of '+_dEs.speaker+' · “'+_dEs.title+'”':TTP.question)+'</div>';
 
-  if(_dEs)h+='<div class="nx-h sc-h" data-lt-keep><div class="nx-hd" id="ttp-head">'+(TTP.aiLoading?'':_nxHead())+'</div><div class="nx-st"><b class="'+durClass+'">'+fmtMs(TTP.elapsed*1000)+' · '+durNote.replace(' ✓','').toLowerCase()+'</b><span>'+TTP.totalWords+' words</span><span>2 to 3 min</span></div></div>';
+  if(_dEs||_dMt)h+='<div class="nx-h sc-h" data-lt-keep><div class="nx-hd" id="ttp-head">'+(TTP.aiLoading?'':_nxHead())+'</div><div class="nx-st"><b class="'+durClass+'">'+fmtMs(TTP.elapsed*1000)+' · '+durNote.replace(' ✓','').toLowerCase()+'</b><span>'+TTP.totalWords+' words</span><span>'+(_dEs?'2 to 3':'1 to 2')+' min</span></div></div>';
   else if(!_nx){
     h+='<div class="ps-results-grid">';
     h+='<div class="ps-result-card"><div class="ps-result-n '+durClass+'">'+fmtMs(TTP.elapsed*1000)+'</div><div class="ps-result-lbl">Duration</div><div class="ps-result-sub '+durClass+'">'+durNote+'</div></div>';
@@ -12786,7 +12788,7 @@ function _ttpRenderDone(app){
   }
 
   if(aiOn){
-    const _kc=_ttChatMode()||!!_dEs;
+    const _kc=_ttChatMode()||!!(_dEs||_dMt);
     h+='<div class="'+(_kc?'kc-host':'ps-analysis-card')+'">';
     if(!_kc)h+='<div class="ps-analysis-hdr">K’s notes</div>';
     h+='<div id="ttp-analysis">';
@@ -12895,7 +12897,7 @@ function _ttParseLayout(text){
   return o;
 }
 function _ttChatMode(){return TTP.track!=='real'&&!_mpSample()&&!_mpScen();}
-function _evOk(t){return !!_mpSample()&&typeof t==='string'&&!/data-action="ttp-retry-eval"/.test(t)&&!t.startsWith('<div class="ai-error-card">');}
+function _evOk(t){return !!(_mpSample()||_mpScen())&&typeof t==='string'&&!/data-action="ttp-retry-eval"/.test(t)&&!t.startsWith('<div class="ai-error-card">');}
 // ── Evaluation practice: the takeaway, what worked, which moments they gave back to the speaker, one line to say ──
 function _evLayoutPrompt(es){
   const M=EVAL_MOMENTS[es.id]||[],n=es.speaker;
@@ -12951,6 +12953,62 @@ function _evCardsHtml(raw){
   const gap=mo.find((m,i)=>!m.yes&&/^! /.test(EVAL_MOMENTS[es.id][i][2]))||mo.find(m=>!m.yes);
   if(line&&gap&&/\b(every|all|each)\b[^.]*\bmoments?\b|\beverything\b/i.test(line))line=mo.some((m,i)=>m.yes&&/^! /.test(EVAL_MOMENTS[es.id][i][2]))?'You caught *what matters most*. One more moment is still there if you want it: *'+gap.l.toLowerCase()+'*.':'You gave back real moments. The one that would help most is still waiting: *'+gap.l.toLowerCase()+'*.';
   if(b.verdict||draw)h+=_nxCard('i','bl','🎯 Did it work?',(line?'<p>'+_nxMark(dot(line))+'</p>':p(S[0]))+draw,p(line?b.verdict:S.slice(1).join(' '))+(b.struct?'<p><b>Structure:</b> '+escHtml(_nxCurl(b.struct))+'</p>':'')+(draw?'<p class="sc-note">I match what you said to the moments in the speech. You don’t need to mention them all. Two or three is plenty.</p>':''));
+  if(b.action)h+=_nxPriority(b.action,'💡 One thing','ev-again',again,'');
+  return '<div class="kc" data-lt-keep>'+h+'</div>';
+}
+// ── Mentor practice: what the mentee told you, and whether you listened, asked and left them a next step ──
+const MT_LAYOUT_PROMPT=`
+
+THE HEART OF THIS APP: helping people become storytellers. A mentee is telling their mentor a story. Good mentoring starts with hearing it, then asking the question that lets them tell the next part, then leaving one small step in their hands. It is not about having the answers. It is about helping them find theirs.
+
+TONE: You are on the mentor's side, and you talk to them the way a good mentor talks. Answering someone out loud is hard. Be honest about what the mentee still needs, and kind in how you say it. Never start with a verdict like "No" or "Mostly no". Never predict that the mentee will cancel, quit or go home. Never say the mentor failed, dismissed, rescued or lectured, and never say the mentee would feel unheard or not feel heard: name the exact words that are still waiting for an answer. Say "you" and "your mentee", never "the mentor". No fake praise either: if little worked, say so gently and point to the seed that is there. Everyday English for second-language speakers. No jargon, no idioms, no dashes. Call the mentee "they" or "your mentee", never he or she.
+
+HOW TO WRITE THE SECTIONS (this replaces anything different above):
+- WHAT WORKED: two sentences at most, about one real thing they said, spoken to "you".
+- DID IT WORK: three short sentences at most. What the mentee would take away, and what is still waiting. If the mentee asked for a shortcut or something against the rules or spirit of the club, say whether the mentor stayed honest while staying kind.
+- STRUCTURE: one or two short sentences on the shape. Mention time only if it is outside 1 to 2 minutes. Never mention the number of words.
+- ONE THING is mandatory. Exactly this form: 💡 ONE THING: <what to do, 9 words at most>: "<one or two short sentences they could say to the mentee, 24 words at most>" <one short sentence on how it helps the mentee>
+  Choose it in this order. They did not answer what the mentee told them: help them say it back in the mentee's own words. They did not ask: give them one open question. They left no next step: help the mentee choose one small step. They did all three: go deeper, for example a question that lets the mentee tell the story behind the feeling.
+  The quoted words speak to the mentee as "you" and use only what is in the situation. Never invent an experience for the mentor or a fact about the mentee. Only one quotation in ONE THING.
+
+MORE LINES FOR THE APP, after everything else, each on one line, exactly in these forms. Keep the labels, yes and no in English.
+K TOLD: "<short phrase copied exactly from what the mentee said, 2 to 5 words>" = <yes or no> @ "<if yes, the mentor's exact words that answered it, 3 to 12 words>" ; "<the next one>" = <yes or no> @ "…"
+- Two or three phrases: the feeling, the worry and the request that matter most, in the order they were said. Copy them word for word from the line that starts with "The mentee:". Never use the mentor's words, your own words or a summary, and never leave out or change a word inside the phrase. If nothing there is in quotation marks, copy the words that describe what the mentee did.
+- yes or no is ONLY about whether the mentor touched it, never about whether the answer was good. Agreeing to a request, giving an opinion on it, or mentioning it once all count as yes. "Don't worry, everyone is nervous" touches "I feel sick". "I think that's fine, just change some words" touches "Can I copy it from the internet?". "I saw you talking to them" touches "keeps going up to them". no = nothing they said is about it. What was missing in a weak answer belongs in DID IT WORK, not here.
+K STEPS: listened = <yes or no> @ "<the mentor's exact words>" ; asked = <yes or no> @ "<the exact question>" ; step = <yes or no> @ "<the exact words>"
+- listened: yes if at least one phrase in K TOLD is yes. Then never write that the mentee is waiting to be heard: write which words are still waiting. asked: a real question that lets the mentee think or tell more. "Okay?" or "right?" does not count. step: one small, clear thing for the mentee to do or choose. General advice like "just practise more" or "be confident" does not count.
+K HEADLINE: <the whole answer in one complete, natural sentence, or two very short ones, 14 words at most, key words between *asterisks*. What they already gave the mentee, and the next thing to give. Warm, spoken to "you", about THIS answer. Never a score, never "great job".>
+K BEST: "<the mentor's strongest words, copied exactly, one sentence, 16 words at most. In a weak answer, the words that came closest to showing they care>" (write none only if there is nothing at all)
+K CARD: <one sentence from you to them, 18 words at most, key words between *asterisks*. It must agree with K TOLD and K STEPS: point to what is still waiting, or, if nothing is, say what the mentee leaves with. Never write every, all or everything if anything above is no.>
+K KEYS: <2 to 4 short phrases separated by |, copied exactly from K BEST and from the ONE THING words, that should be bold>
+Write nothing else after these lines.`;
+// What was heard, checked against both sides: the mentee's words must be in the situation, the mentor's in the transcript
+function _mtRead(L,said){
+  const W=t=>(String(t||'').toLowerCase().replace(/[’]/g,"'").match(/[\p{L}\p{N}']+/gu)||[]),T=new Set(W(said)),ok=q=>{const w=W(q);return !w.length||w.filter(y=>T.has(y)).length/w.length>=.6;},Q=' '+W(TTP.question).join(' ')+' ';
+  // Saying the mentee's own words back counts as hearing them, unless K's sentence says those words are still waiting
+  const st4=w=>w.filter(y=>y.length>3).map(y=>y.slice(0,4)),T4=new Set(st4(W(said))),echo=l=>{const w=st4(W(l));return w.length>1&&w.filter(y=>T4.has(y)).length/w.length>=.6;};
+  const F=x=>W(x.l).join(' '),told=(L.told||[]).filter((x,i,A)=>!/^you (decide|give|see|notice)\b/i.test(x.l)&&Q.includes(' '+F(x)+' ')&&!A.some((y,j)=>j!==i&&(' '+F(y)+' ').includes(' '+F(x)+' ')&&(F(y)!==F(x)||j<i)&&Q.includes(' '+F(y)+' '))).map(x=>({l:x.l,yes:x.yes&&ok(x.said)||echo(x.l)&&!(' '+W((L.head||'')+' '+(L.card&&L.card.line||'')).join(' ')+' ').includes(' '+F(x)+' ')}));
+  if(!(L.steps||[]).length)return {told,steps:[]};
+  const st=k=>{const x=L.steps.find(y=>y.k===k);return !!(x&&x.yes&&ok(x.said));};
+  return {told,steps:[['👂','You listened',told.length?told.some(x=>x.yes):st('listened')],['❓','You asked',st('asked')],['👣','Their next step',st('step')]]};
+}
+function _mtDraw(r){
+  let h='';
+  if(r.told.length)h+='<div class="mt-s">'+(/["“「『]/.test(TTP.question)?'What they told you':'What you noticed')+'</div><div class="mt-c">'+r.told.map(x=>'<span'+(x.yes?'':' class="m"')+'>“'+escHtml(x.l)+'”</span>').join('')+'</div>';
+  if(!r.steps.length)return h;
+  const X=i=>320*(i+.5)/3,S=r.steps;
+  return h+(h?'<div class="mt-s">What you did with it</div>':'')+'<svg class="mt-p" viewBox="0 0 320 94" role="img" aria-label="'+S.map(m=>m[1]+': '+(m[2]?'yes':'not yet')).join('. ')+'">'+[1,2].map(i=>'<path class="'+(S[i][2]&&S[i-1][2]?'a':'b')+'" d="M'+(X(i-1)+34)+' 30H'+(X(i)-34)+'"/>').join('')+
+    S.map((m,i)=>{const c=m[2]?'ly':'lm';return '<circle class="'+(m[2]?'y':'m')+'" cx="'+X(i)+'" cy="30" r="26"/><text x="'+X(i)+'" y="39" font-size="25">'+m[0]+'</text><text class="'+c+'" x="'+X(i)+'" y="76" font-size="13">'+m[1]+'</text><text class="'+c+'" x="'+X(i)+'" y="91" font-size="11.5" opacity=".85">'+(m[2]?'yes':'not yet')+'</text>';}).join('')+'</svg>';
+}
+function _mtCardsHtml(raw){
+  const L=TTP.evLay||{},b=_kcBuckets(raw),text=TTP.transcript||'',p=t=>t?'<p>'+escHtml(_nxCurl(t))+'</p>':'',dot=x=>x+(/[.!?…。！？”"]\*?$/.test(x)?'':'.'),again='Answer them again';
+  if(!b.worked&&!b.verdict&&!b.action)return '<div class="kc" data-lt-keep>'+_nxCard('p','vi','💡 One thing',p(String(raw).trim())+p('Start small. Say back one thing your mentee told you, in their words. Then ask them one question.')+'<button type="button" class="sc-go" data-action="ev-again">'+again+'</button>','')+'</div>';
+  const r=_mtRead(L,text),draw=_mtDraw(r),S=_coachSplitSentences(b.verdict||'');let line=L.card&&L.card.line;
+  // The sentence can't claim everything when the drawing shows something still waiting
+  const miss=r.told.find(x=>!x.yes),gap=r.steps.findIndex(x=>!x[2]);
+  if(line&&(miss||gap>=0)&&/\b(everything|every part|all of it|all three)\b/i.test(line))line=miss?'You gave them something real. One thing they said is still waiting: *'+miss.l+'*.':'You gave them something real. Next, '+['say back *what they told you*','ask them *one question*','leave them *one small step*'][gap]+'.';
+  let h=_nxWorked(L.best,b.worked,text);
+  if(b.verdict||draw)h+=_nxCard('i','bl','🎯 Did it work?',(line?'<p>'+_nxMark(dot(line))+'</p>':p(S[0]))+draw,p(line?b.verdict:S.slice(1).join(' '))+(b.struct?'<p><b>Structure:</b> '+escHtml(_nxCurl(b.struct))+'</p>':'')+(draw?'<p class="sc-note">Good mentoring isn’t about having the answers. It’s about helping them find theirs.</p>':''));
   if(b.action)h+=_nxPriority(b.action,'💡 One thing','ev-again',again,'');
   return '<div class="kc" data-lt-keep>'+h+'</div>';
 }
@@ -13119,7 +13177,7 @@ function _ttpRenderAnalysis(text){
   const dec=TTP.track==='real'&&typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)?_rwDecisionCard():'';
   const _ev=_evOk(text);
   if(_ev||_ttChatMode()&&typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)&&!text.startsWith('<div class="ai-error-card">')){
-    return (_ev?_evCardsHtml(text):_ttpChatHtml(text))+(e?'<button type="button" class="nb-saved" data-action="nb-open-cat" data-cat="'+e.cat+'"><svg viewBox="0 0 24 24">'+NB_IC.book+'</svg><span><b>Saved to K’s notebook.</b> '+(_nbOn()?'K will remember this next time.':'Memory is off, so K won’t bring it up.')+'</span>'+_t1sv('chev')+'</button>':'');
+    return (_ev?(_mpScen()?_mtCardsHtml(text):_evCardsHtml(text)):_ttpChatHtml(text))+(e?'<button type="button" class="nb-saved" data-action="nb-open-cat" data-cat="'+e.cat+'"><svg viewBox="0 0 24 24">'+NB_IC.book+'</svg><span><b>Saved to K’s notebook.</b> '+(_nbOn()?'K will remember this next time.':'Memory is off, so K won’t bring it up.')+'</span>'+_t1sv('chev')+'</button>':'');
   }
   let cards=renderCoachCards(text);
   const chip=typeof text==='string'&&!/data-action="ttp-retry-eval"/.test(text)?_ttShapeChip():'';
@@ -13308,7 +13366,7 @@ In DID IT WORK, say plainly whether they caught the main issue. If they missed i
     let sysF=sysUsed,msgF=msg;
     const _cv=_rw&&TTP.convo&&TTP.convo.length>1;
     if(_cv){sysF=_rwConvoSys(sysUsed,_rw);msgF=_rwConvoMsg(_rw);}
-    if(_mt){sysF=MP_MENTOR;msgF='Situation: '+_mt.name+'\nThe mentee: '+TTP.question+'\n\nThe mentor\'s spoken response (transcript):\n'+(TTP.transcript||'(no audio captured)')+'\n\nDuration: '+fmtMs(TTP.elapsed*1000)+' ('+TTP.totalWords+' words)';}
+    if(_mt){sysF=MP_MENTOR;msgF='Situation: '+_mt.name+'\nThe mentee: '+TTP.question+'\n\nThe mentor\'s spoken response (transcript):\n'+(TTP.transcript||'(no audio captured)')+'\n\nDuration: '+fmtMs(TTP.elapsed*1000)+(TTP.elapsed?', '+(TTP.elapsed<60?'under 1 minute, so there was room for more':TTP.elapsed>120?'over 2 minutes':'inside 1 to 2 minutes, good'):'')+(TTP._evPrev&&TTP._evPrev.id==='m:'+TTP.question?'\n\nSECOND TRY: they have just answered this same mentee, and you asked them for one thing: '+TTP._evPrev.fix+'\nIf they did it this time, say so warmly in WHAT WORKED and in K HEADLINE, and choose a new ONE THING. If not, stay with it and make it easier to do.':'');}
     if(_es){const pj=PD[_es.pid]||{};sysF=MP_EVAL;msgF='Project: '+(pj.t||'')+' — '+(pj.p||'')+'\nSpeaker: '+_es.speaker+', “'+_es.title+'”\n\nSAMPLE SPEECH:\n'+_es.text+'\n\nANSWER KEY (for you only):\nStrengths: '+_es.key.strengths+'\nMain issue: '+_es.key.main+'\nSmaller issue: '+_es.key.minor+(TTP.totalWords&&TTP.elapsed?'\n\nTIME: '+(TTP.elapsed<120?'under 2 minutes, so there was room for more':TTP.elapsed>180?'over 3 minutes':'inside 2 to 3 minutes, good')+'.':'')+(TTP._evPrev&&TTP._evPrev.id===_es.id?'\n\nSECOND TRY: they have just evaluated this same speech, and you asked them for one thing: '+TTP._evPrev.fix+'\nIf they did it this time, say so warmly in WHAT WORKED and in K HEADLINE, and choose a new ONE THING. If not, stay with it and make it easier to do.':'')+'\n\nTHE EVALUATOR\'S SPOKEN EVALUATION (transcript):\n'+(TTP.transcript||'(no audio captured)')+'\n\nDuration: '+fmtMs(TTP.elapsed*1000);}
     if(_rw&&TTP.totalWords>=15&&!TTP.rwDecision&&!TTP.rwReview){const r=await _rwDecide();if(_rw.grp==='client')TTP.rwDecision=r;else TTP.rwReview=r||{improve:[]};if(V.view==='tt-practice'&&TTP.phase==='done')render();}
     // If the review found grounded moments, it becomes K's notebook entry and saves a call.
@@ -13323,10 +13381,10 @@ In DID IT WORK, say plainly whether they caught the main issue. If they missed i
     msgF+=nbContext(_es?'eval':_mt?'mentor':_rw?'real':'tt');
     const _daily=_ttIsDaily();
     if(_daily)sysF=sysF.includes('Under 180 words. Firm and warm.')?sysF.replace('Under 180 words. Firm and warm.',TBL_SPOT_PROMPT.trim()+'\n\nUnder 180 words for the four sections, plus the SPOTLIGHT line. Firm and warm.'):sysF+TBL_SPOT_PROMPT;
-    const _hi=_ttChatMode();if(_hi)sysF+=(_daily?'':TBL_SPOT_PROMPT)+TT_LAYOUT_PROMPT;if(_es)sysF+=_evLayoutPrompt(_es);
-    let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:(_daily?470:_es?1000:_cv?480:400)+(_hi?(_daily?230:300):0),featureId:'tt-eval',noLang:_daily,grace:!!_rw});
+    const _hi=_ttChatMode();if(_hi)sysF+=(_daily?'':TBL_SPOT_PROMPT)+TT_LAYOUT_PROMPT;if(_es)sysF+=_evLayoutPrompt(_es);if(_mt)sysF+=MT_LAYOUT_PROMPT;
+    let text=_rwSkip||await callCoach(sysF,msgF,{maxTokens:(_daily?470:_es||_mt?1000:_cv?480:400)+(_hi?(_daily?230:300):0),featureId:'tt-eval',noLang:_daily,grace:!!_rw});
     if(_hi){const o=_ttParseLayout(text);text=o.text;TTP.head=o.head;TTP.card=o.card;TTP.keys=o.keys;if(!_daily){const sp=_tblParseSpot(text);text=sp.text;TTP.spot=sp.spot;}}
-    if(_es){const o=_psParseLayout(text);text=o.text;TTP.evLay=o;TTP.head=o.head;TTP.keys=o.keys;const fx=_kcBuckets(text).action;if(fx)TTP._evPrev={id:_es.id,fix:fx.slice(0,300)};}
+    if(_es||_mt){const o=_psParseLayout(text);text=o.text;TTP.evLay=o;TTP.head=o.head;TTP.keys=o.keys;const fx=_kcBuckets(text).action;if(fx)TTP._evPrev={id:_es?_es.id:'m:'+TTP.question,fix:fx.slice(0,300)};}
     if(_daily){const sp=_tblParseSpot(text);text=sp.text;_tblSetToday(TTP.question,sp.spot);}
     if(TTP.shapeTryQ==='*')TTP.shapeTryQ=TTP.question;
     {const sh=_ttParseShape(text);text=sh.text;if(!_rw&&!_mt&&!_es)TTP.shape=sh.shape;}
@@ -13337,7 +13395,7 @@ In DID IT WORK, say plainly whether they caught the main issue. If they missed i
   const ttKey=(_mt||_es)?'mentor-practice':_rw?'real-practice':'tt-practice';
   const ttWpm=TTP.elapsed>0?Math.round(TTP.totalWords/(TTP.elapsed/60)):0;
   const ttSummaryMatch=(TTP.aiResult||'').replace(/<[^>]+>/g,'').match(/[^.!?]+[.!?]/);
-  const ttSummary=_es&&TTP.head?TTP.head.replace(/\*/g,'').slice(0,110):ttSummaryMatch?ttSummaryMatch[0].trim().slice(0,80):'';
+  const ttSummary=(_es||_mt)&&TTP.head?TTP.head.replace(/\*/g,'').slice(0,110):ttSummaryMatch?ttSummaryMatch[0].trim().slice(0,80):'';
   const _notesOk=typeof TTP.aiResult==='string'&&!/data-action="ttp-retry-eval"/.test(TTP.aiResult);
   const _cvS=_rw&&TTP.convo&&TTP.convo.length>1?TTP.convo:null;
   saveSession(ttKey,_cvS?_cvS[0].elapsed:TTP.elapsed,ttWpm,0,ttSummary,{followups:_cvS?_cvS.length-1:0,topic:TTP.question,style:TTP.style,theme:TTP.theme||'',track:TTP.track||'tt',scenario:TTP.track==='real'?TTP.scenario:null,brief:TTP.track==='real'&&_rwBriefOk()?(TTP.rwBrief.who?{who:TTP.rwBrief.who,moment:TTP.rwBrief.moment}:{c:TTP.rwBrief.c,job:TTP.rwBrief.job,pos:TTP.rwBrief.pos}):null,notes:_notesOk?TTP.aiResult:''});
@@ -23566,17 +23624,20 @@ ${planned?'K PLAN: <for every section of THE SPEAKER\'S OUTLINE, in order: its n
 Write nothing else after these lines.`;
 }
 function _psParseLayout(text){
-  const o={text,head:'',best:'',card:null,map:[],plan:[],ballot:[],moments:[],keys:[]};if(typeof text!=='string')return o;
+  const o={text,head:'',best:'',card:null,map:[],plan:[],ballot:[],moments:[],told:[],steps:[],keys:[]};if(typeof text!=='string')return o;
   const strip=x=>x.trim().replace(/^["“”\s]+|["“”\s]+$/g,''),dash=x=>x.replace(/\s+[—–-]\s+/g,', ');
   const semi=x=>{const out=[];let q=0,c='';for(const ch of x){if(/["“”]/.test(ch))q=ch==='“'?1:ch==='”'?0:1-q;if(/[;；]/.test(ch)&&!q){out.push(c);c='';}else c+=ch;}out.push(c);return out.map(y=>y.trim()).filter(Boolean);};
   let app=false; // after the first app line, anything that isn't a new section is a stray remark
   o.text=text.split('\n').filter(l=>{
-    const m=l.match(/^[\s*#_>`]*K\s*(HEADLINE|BEST|CARD|MAP|PLAN|BALLOT|MOMENTS|KEYS)[\s*_]*[:：]\s*(.*)$/i);if(!m){if(app&&l.trim()&&_coachSec(l.trim()))app=false;return !app;}
+    const m=l.match(/^[\s*#_>`]*K\s*(HEADLINE|BEST|CARD|MAP|PLAN|BALLOT|MOMENTS|TOLD|STEPS|KEYS)[\s*_]*[:：]\s*(.*)$/i);if(!m){if(app&&l.trim()&&_coachSec(l.trim()))app=false;return !app;}
     app=true;
     const k=m[1].toUpperCase();let v=m[2].trim();if((v.match(/\*\*/g)||[]).length%2)v=v.replace(/^\*\*\s*/,'');
     if(k==='HEADLINE'&&!o.head)o.head=dash(/^["“]/.test(v)?strip(v):v).replace(/\*\*/g,'*').slice(0,150);
+    if(k==='BEST'){const q=v.match(/^\W*["“]([^"”]{4,})["”]\s*\(/);if(q)v=q[1];} // K sometimes adds a remark in brackets
     if(k==='BEST'&&!o.best)o.best=strip(v.replace(/\*+/g,'')).slice(0,200);
     if(k==='KEYS'&&!o.keys.length)o.keys=v.replace(/\*+/g,'').split('|').map(strip).filter(x=>x.length>1).slice(0,5);
+    if(k==='TOLD'&&!o.told.length)o.told=semi(v.replace(/\*+/g,'')).map(x=>{const q=x.match(/^\W*?["“]([^"”]{2,80})["”]\s*[=:]\s*(yes|no)\b\s*(?:@\s*(.*))?$/i);return q?{l:q[1].trim().replace(/[.,!?;:\s]+$/,''),yes:/yes/i.test(q[2]),said:strip(q[3]||'')}:null;}).filter(Boolean).slice(0,3);
+    if(k==='STEPS'&&!o.steps.length)o.steps=semi(v.replace(/\*+/g,'')).map(x=>{const q=x.match(/^\W*(listened|asked|step)\b[^=:]*[=:]\s*(yes|no)\b\s*(?:@\s*(.*))?$/i);return q?{k:q[1].toLowerCase(),yes:/yes/i.test(q[2]),said:strip(q[3]||'')}:null;}).filter(Boolean);
     if(k==='MOMENTS'&&!o.moments.length)o.moments=semi(v.replace(/\*+/g,'')).map(x=>{const q=x.match(/^\W*(\d)\b[^=:]*[=:]\s*(yes|no)\b\s*(?:@\s*(.*))?$/i);return q?{n:+q[1],yes:/yes/i.test(q[2]),said:strip(q[3]||'')}:null;}).filter(Boolean);
     if(k==='CARD'&&!o.card){const p=v.split('|').map(x=>x.trim()).filter(Boolean),t=/^\W*(AGAINST YOUR (OUTLINE|NOTES)|WHERE TO IMPROVE)\W*$/i;
       const plan=/OUTLINE/i.test((t.exec(p[0]||'')||[''])[0]);while(p.length>1&&t.test(p[0]))p.shift();
