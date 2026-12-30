@@ -3,12 +3,12 @@
 .b{position:absolute;left:68px;top:56px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:650;letter-spacing:-.02em}.b img{width:52px;border-radius:14px}
 h1{position:absolute;left:64px;top:190px;font-size:80px;line-height:1.02;letter-spacing:-.055em;font-weight:650}h1 i{font-style:normal;background:linear-gradient(95deg,#6A3DF0,#E0438F 60%,#FF8A3D);-webkit-background-clip:text;color:transparent;padding:0 .08em .14em 0}
 p{position:absolute;left:68px;top:384px;font-size:33px;line-height:1.35;font-weight:500;letter-spacing:-.02em;color:#3d3850}
-small{position:absolute;left:68px;bottom:44px;font-size:18px;color:#6b6580}
+small{position:absolute;left:68px;bottom:44px;font-size:24px;font-weight:600;color:#6A45E8}
 canvas{position:absolute;left:0;top:210px;width:1200px;height:420px;opacity:.5;-webkit-mask:linear-gradient(90deg,transparent 30%,#000 62%)}
 .w{position:absolute;inset:0;perspective:1800px}.ph{position:absolute;left:800px;top:70px;width:330px;height:700px;border-radius:52px;padding:9px;background:linear-gradient(140deg,#E9E4FF,#8E86A8 22%,#2A2734 50%,#B9A7F5 82%,#FFC9DE);transform:rotateX(6deg) rotateY(-15deg) rotateZ(5deg);box-shadow:-30px 50px 70px -18px rgba(60,20,140,.5),0 0 60px rgba(150,100,255,.4)}
 .scr{width:100%;height:100%;border-radius:44px;background:#0B0C10;overflow:hidden;position:relative}.scr img{position:absolute;left:0;top:38px;width:100%}.scr em{position:absolute;left:50%;top:11px;width:84px;height:23px;margin-left:-42px;border-radius:12px;background:#000}.scr b{position:absolute;left:30px;top:14px;font-size:13px;color:#fff;font-weight:600}
-</style><canvas id=cvw width=1080 height=620></canvas><div class=w><div class=ph><div class=scr><img src=assets/screen-home.png><b>9:41</b><em></em></div></div></div>
-<div class=b><img src=../../icons/icon-192.png>TM Companion</div><h1>Speak better,<br><i>between meetings.</i></h1><p>Free practice and AI coaching<br>for Toastmasters® members.</p><small>Independent app. Not affiliated with or endorsed by Toastmasters International.</small>
+</style><canvas id=cvw width=1080 height=620></canvas><div class=w><div class=ph><div class=scr><img src=assets/screen-real.png><b>9:41</b><em></em></div></div></div>
+<div class=b><img src=../../icons/icon-192.png>TM Companion</div><h1>Practice speaking<br><i>before it counts.</i></h1><p>Interviews, pitches, speeches.<br>Say it out loud, get coached.</p><small>Free · No account needed</small>
 <script>function drawWave(T){const c=document.getElementById('cvw'),x=c.getContext('2d'),n=26;x.clearRect(0,0,1080,620);const g=x.createLinearGradient(0,0,1080,0);g.addColorStop(0,'#38B6FF');g.addColorStop(.28,'#6A3DF0');g.addColorStop(.62,'#F0438F');g.addColorStop(1,'#FF9F43');x.strokeStyle=g;x.lineJoin='round';
  const m=1+.16*Math.sin(T*2.1);
  for(let k=0;k<n;k++){const P=new Path2D();for(let i=0;i<=1080;i+=9){const u=i/1080,e=.25+.75*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.05)),1.2),y=350-u*120+210*m*(1-k/n*1.7)*e*(Math.sin(u*9+k*.13+.4-T*1.1)*.65+Math.sin(u*21+k*.27+1-T*1.9)*.35);i?P.lineTo(i,y):P.moveTo(i,y);}
