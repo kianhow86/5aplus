@@ -19443,9 +19443,9 @@ const CONTEST_DATA={
     time:{min:1,max:2},
     tagline:"One question. 90 seconds. No second chances.",
     criteria:[
-      {label:"Content",pct:50,desc:"Same ballot as International Speech — 50 points. Speech Development (did you structure a 90-second response with an opening, point, and close?), Speech Value (did you say something worth saying?), Effectiveness (did you actually answer the question and hold interest?). Most TT contestants lose here by not committing to a clear point.",plain:"The question is a door — what matters is where you go once you walk through it. Find one idea, commit to it fully. Open with something specific, make one clear point through a real moment or opinion, close somewhere that echoes where you started. Most people lose here by trying to answer the question rather than saying something real. (Note: the official ballot does ask if the speech related to the question — this is a philosophical stance on how to interpret that criterion, not a disagreement with the ballot itself.)",links:[{label:"▶ Story shapes (Vonnegut)",url:"https://www.youtube.com/watch?v=oP3c1h8v2ZQ"},{label:"📋 Official ballot",url:"https://content.toastmasters.org/image/upload/1180-table-topics-contest-judges-guide-and-ballot.pdf"}]},
+      {label:"Content",pct:55,desc:"The biggest category — 55 points, on its own ballot, not the International Speech one. Speech Development is 30: an opening, a body and a close, delivered smoothly. Effectiveness is 25: was your purpose clear, did it relate to the question, and was it logical? Most TT contestants lose here by not committing to a clear point.",plain:"The question is a door — what matters is where you go once you walk through it. Find one idea, commit to it fully. Open with something specific, make one clear point through a real moment or opinion, close somewhere that echoes where you started. Most people lose here by trying to answer the question rather than saying something real. (Note: the official ballot does ask if the speech related to the question — this is a philosophical stance on how to interpret that criterion, not a disagreement with the ballot itself.)",links:[{label:"▶ Story shapes (Vonnegut)",url:"https://www.youtube.com/watch?v=oP3c1h8v2ZQ"},{label:"📋 Official ballot",url:"https://content.toastmasters.org/image/upload/1180-table-topics-contest-judges-guide-and-ballot.pdf"}]},
       {label:"Delivery",pct:30,desc:"Physical presence, voice, and manner — under pressure, with no prep time. Composure at the start is everything. Judges notice the first 5 seconds before you say anything.",plain:"The first five seconds decide this category. Plant your feet, look at the room, then begin. Don't rush to fill the silence — own it. The speakers who look like they had 10 minutes to prepare almost always win here. That composure is a skill you can practice deliberately.",links:[{label:"📋 Official ballot",url:"https://content.toastmasters.org/image/upload/1180-table-topics-contest-judges-guide-and-ballot.pdf"}]},
-      {label:"Language",pct:20,desc:"One sharp phrase that makes judges write something down. In 90 seconds you get one shot at a memorable line. Make it count.",plain:"One line. That's all you need — something a judge is still thinking about three speeches later. Prepare a few sharp, true lines in advance and have them ready to drop into any answer when the moment fits.",links:[{label:"📋 Official ballot",url:"https://content.toastmasters.org/image/upload/1180-table-topics-contest-judges-guide-and-ballot.pdf"}]}
+      {label:"Language",pct:15,desc:"The smallest category — 15 points: 10 for words that suit your purpose and audience, 5 for grammar, pronunciation and word choice. One sharp phrase that makes judges write something down. In 90 seconds you get one shot at a memorable line. Make it count.",plain:"One line. That's all you need — something a judge is still thinking about three speeches later. Prepare a few sharp, true lines in advance and have them ready to drop into any answer when the moment fits.",links:[{label:"📋 Official ballot",url:"https://content.toastmasters.org/image/upload/1180-table-topics-contest-judges-guide-and-ballot.pdf"}]}
     ],
     killsIt:[
       "The 'well, that's a great question' opener. You've burned 4 seconds and signalled you're stalling.",
@@ -19477,7 +19477,7 @@ const CONTEST_DATA={
     killsIt:[
       "Praising everything. 'You were amazing, your eye contact was great, your pauses were perfect...' Judges know you're padding.",
       "Generic feedback. 'Work on your vocal variety' could apply to any speech ever given. Name the moment.",
-      "Ignoring the project objective. This is the most common mistake. What was the speech trying to achieve? Did they achieve it?",
+      "Guessing the project or its objective. In a contest, nobody is told what it is, not even the judges. Listen for what the speech itself is trying to do, and evaluate that.",
       "Going over time. You have 3 minutes. Landing a clean close at 2:45 is better than running out at 3:05."
     ],
     coachTakes:[
@@ -19540,7 +19540,7 @@ const EVAL_CONTEST_SPEECHES=[
     duration:"7 min",
     level:"2014 World Champion",
     url:"https://www.youtube.com/watch?v=bbz2boNSeL0",
-    note:"Watch closely: he opens with 'You and I are not very different from this flower' — instantly placing the audience inside the speech. The flower is both opening and close. Universal theme (a teacher seeing potential in a broken student) crosses every cultural border. Evaluate against content (50%), language (20%), delivery (30%) — what made this stand out from 8 other finalists?",
+    note:"Watch closely: he opens with 'You and I are not very different from this flower' — instantly placing the audience inside the speech. The flower is both opening and close. Universal theme (a teacher seeing potential in a broken student) crosses every cultural border. What made this stand out from 8 other finalists?",
     synopsis:"A flower as central metaphor. Speaker recounts being a 17-year-old who flunked school, got arrested, and was placed with an accountant named Sam who said 'I see something in you, but I don't know what it is.' Mentor figures repeat across the speech. Refrain returns at the end as the speaker invites the audience: 'When I look at you I see something in you, but I don't know what it is.' Circular structure — flower opens and closes the speech. Years of refinement; he competed for 10 years before winning."
   },
   {
@@ -19662,7 +19662,7 @@ function _ctTiming(c){
   return '<div class="ct-fld"><div class="ct-trow"><span class="ct-kick">Contest timing</span><span class="ct-tr">'+mn+'–'+mx+' min</span></div>'
     +'<div class="ct-tline">'+marks+'</div>'
     +'<div class="ct-tl"><span style="color:#8FD6A2">Green '+f(mn)+'</span><span style="color:#F5CE85">Amber '+f(mid)+'</span><span style="color:#F5A497">Red '+f(mx)+'</span></div>'
-    +'<div class="ct-note">Under '+f(Math.max(0,mn-0.5))+' or over '+f(mx+0.5)+' is disqualified.</div></div>';
+    +'<div class="ct-note">Under '+_psClock(_ctLimits(c)[0])+' or over '+_psClock(_ctLimits(c)[1])+' is disqualified.</div></div>';
 }
 function _ctCtx(kick,title,meta,extra){
   return '<section class="ct-card ct-ctx"><div class="ct-kick" style="color:var(--cc-hi)">'+kick+'</div><div class="ct-rt">'+title+'</div>'+(meta?'<div class="ct-meta">'+meta+'</div>':'')+(extra||'')+'</section>';
@@ -19699,7 +19699,7 @@ function renderContestDetail(app){
   };
   const sub=V._contestSub||null;
   const firstBold=t=>{const s=String(t||'');const m=s.match(/^(.+?[.!?])(\s|$)/);return m?'<b>'+m[1]+'</b>'+s.slice(m[1].length):'<b>'+s+'</b>';};
-  const third=c.id==='international'?{k:'champs',t:'Why they won',s:(c.champAnalysis||[]).length+' world champions',ico:'cup',tone:'blue'}
+  const third=c.id==='international'?{k:'champs',t:'Why they won',s:'5 world champions and a 3rd place',ico:'cup',tone:'blue'}
     :c.id==='tabletopics'?{k:'topics',t:'Practice questions',s:'5 contest-style questions',ico:'q',tone:'blue'}
     :{k:'watch',t:'Watch these first',s:EVAL_CONTEST_SPEECHES.length+' world champion speeches',ico:'vid',tone:'gold'};
   const killNoun=c.id==='tabletopics'?'answers':c.id==='evaluation'?'evaluations':'speeches';
