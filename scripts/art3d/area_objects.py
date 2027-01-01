@@ -87,8 +87,8 @@ elif kind=='clock':
     n=fuse([tube([(0,-.08,0),(0,.26,0)],.085),tube([(0,-.08,0),(.24,-.08,0)],.085),ball(0,-.08,0,.1),ball(0,.26,0,.085),ball(.24,-.08,0,.085)],.01,8);parts=[r,t,n]
 elif kind=='people':
     parts=[]
-    for x,z,k in ((.40,-.30,.92),(-.26,.16,1.08)):
-        a=ball(x,.30*k+.02,z,.27*k);a.data.materials.append(g);bpy.ops.object.shade_smooth();n=24;pr=[(x+.46*k*math.cos(math.radians(180*i/n)),-.52*k+.44*k*math.sin(math.radians(180*i/n))) for i in range(n+1)]
+    for x,z,k in ((.42,-.42,.86),(-.24,.22,1.0)):
+        a=ball(x,.33*k,z,.31*k);a.data.materials.append(g);bpy.ops.object.shade_smooth();n=24;pr=[(x+.50*k*math.cos(math.radians(180*i/n)),-.56*k+.52*k*math.sin(math.radians(180*i/n))) for i in range(n+1)]
         parts+=[a,fuse([slab(pr,.44*k,.1)],.014,30)]
 elif kind=='flag':
     po=fuse([tube([(-.5,-.86,0),(-.5,.78,0)],.095),ball(-.5,.78,0,.13),ball(-.5,-.86,0,.095)],.011,8);n=36;V=[];F=[]
@@ -130,7 +130,7 @@ px,py={'icon':(0,0),'tile':(.74,.20),'hero':(.84,.14),'tall':(.02,.12)}[shape];c
 yy,xx=np.mgrid[0:PX[1],0:PX[0]].astype(float);u=xx/PX[0];v=yy/PX[1];asp=W/H
 lin=lambda h:np.array(rgb(h)[:3]);gg=lambda cx,cy,sx,sy:np.exp(-(((u-cx)/sx)**2+((v-cy)/sy)**2))[...,None]
 C=np.ones((PX[1],PX[0],3))*lin(PAL[0]);sc=1.0 if shape=='icon' else .9
-for col,w,pos in ((PAL[1],.95,(cu,cv+.05,.8*sc,.62)),(PAL[4],.85,(cu-.5,cv-.25,.5,.5)),(PAL[2],.95,(cu+.05,cv,.42*sc,.38)),(PAL[3],.9,(cu+.2,cv-.24,.28*sc,.24)),(PAL[4],.4,(cu+.45,cv+.4,.4,.3))):
+for col,w,pos in ((PAL[1],.95,(cu,cv+.05,.8*sc,.62)),(PAL[4],.85,(cu-.5,cv-.25,.5,.5)),(PAL[2],.95,(cu+.05,cv,(.62 if shape=='icon' else .42)*sc,.55 if shape=='icon' else .38)),(PAL[3],.34 if shape=='icon' else .9,(cu+.2,cv-.24,.28*sc,.24)),(PAL[4],.4,(cu+.45,cv+.4,.4,.3))):
     m=gg(*pos)*w;C=C*(1-m)+lin(col)*m
 if shape=='tall':
     BK=lin('#0A0B0E');m=np.clip((v-.62)/.36,0,1)[...,None];m=m*m*(3-2*m);C=C*(1-m)+BK*m
@@ -139,8 +139,10 @@ elif shape!='icon':
     if shape=='hero':m=np.clip((.62-u)/.5,0,1)[...,None]*.62;C=C*(1-m)+lin(PAL[0])*m
 bg=bpy.data.images.new('bg',PX[0],PX[1],float_buffer=True);bg.colorspace_settings.name='Linear Rec.709';bg.pixels.foreach_set(np.dstack([C,np.ones(C.shape[:2])])[::-1].astype('f').ravel())
 TINT=tuple(.72+.28*c**.5 for c in rgb(PAL[3])[:3])+(1,);p.inputs['Base Color'].default_value=TINT
+if shape=='icon':
+    p.inputs['Base Color'].default_value=tuple(.86+.14*c**.5 for c in rgb(PAL[3])[:3])+(1,);p.inputs['Transmission Weight'].default_value=.80;p.inputs['Roughness'].default_value=.09;p.inputs['Emission Color'].default_value=(1,1,1,1);p.inputs['Emission Strength'].default_value=.05
 R={'question':(14,-24,-9),'story':(-46,14,16),'opinion':(10,-22,8),'mic':(18,-20,-30),'list':(12,-26,6),'case':(16,-26,7),'check':(12,-24,4),'clock':(14,-26,-8),'people':(14,-18,0),'flag':(8,-22,-8),'layers':(-60,0,0),'cup':(20,-16,-8),'sprout':(10,-22,-6)}[kind];e.rotation_euler=[math.radians(v) for v in R]
-k={'question':.86,'story':1.0,'opinion':.98,'mic':.92,'list':.92,'case':1.0,'check':1.05,'clock':.90,'people':1.0,'flag':.92,'layers':1.06,'cup':.98,'sprout':.92}[kind]*{'icon':1.1,'tile':.66,'hero':.98,'tall':.98}[shape]
+k={'question':.86,'story':1.0,'opinion':.98,'mic':.92,'list':.92,'case':1.0,'check':1.05,'clock':.90,'people':1.0,'flag':.92,'layers':1.06,'cup':.98,'sprout':.92}[kind]*{'icon':1.14,'tile':.66,'hero':.98,'tall':.98}[shape]
 off={'mic':(0,.0),'story':(0,.04),'people':(0,.08),'sprout':(0,.14),'opinion':(0,.06)}.get(kind,(0,0));e.scale=(k,k,k);e.location=(px+off[0]*k,py+off[1]*k,.62)
 wb=next(x for x in s.world.node_tree.nodes if x.type=='BACKGROUND');wb.inputs[0].default_value=rgb(PAL[2]);wb.inputs[1].default_value=.42
 s.cycles.max_bounces=14;s.cycles.transmission_bounces=12;s.cycles.samples=smp
