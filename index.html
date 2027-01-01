@@ -2498,8 +2498,8 @@ html:has(.cx),body:has(.cx){overflow-x:clip;overflow-y:visible}
 .cx-pick .cx-obj{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none}
 @media (max-width:380px),(max-height:700px){.cx-pick .ln{max-width:calc(100% - 46px);font-size:14.5px;line-height:1.3}.cx-pick .nm{font-size:27px}.ct .cx-pick{padding:17px 20px 18px}.ct .cx-pick .go{right:16px;bottom:16px}}
 @media (max-height:600px){.cx-pick .nm{font-size:23px}.cx-home h1{font-size:30px;margin:8px 0 2px}.cx-pick .cx-obj{height:88%}}
-.cx>.cx-obj{position:absolute;right:-20px;top:calc(env(safe-area-inset-top,0px) - 2px);width:min(292px,75vw);height:auto;max-width:none;pointer-events:none}.cx>.cx-obj~*{position:relative}
-@media (min-width:500px){.cx>.cx-obj{right:0;-webkit-mask-image:linear-gradient(to left,transparent,#000 22%);mask-image:linear-gradient(to left,transparent,#000 22%)}}
+.cx-hero .cx-obj{position:absolute;right:-20px;top:calc(env(safe-area-inset-top,0px) - 2px);width:min(292px,75vw);height:auto;max-width:none;pointer-events:none}.cx-hero{flex:none}.cx-top{position:relative}.cx>.cx-nav{position:relative;z-index:2}
+@media (min-width:500px){.cx-hero .cx-obj{right:0;-webkit-mask-image:linear-gradient(to left,transparent,#000 22%);mask-image:linear-gradient(to left,transparent,#000 22%)}}
 .cx-top{margin-top:46px;flex:none}.cx-top h1{font-size:33px;letter-spacing:-.045em;line-height:1.06;margin:0 0 7px}@media (max-width:350px){.cx-top h1{font-size:29px}}
 .cx-nav{display:flex;align-items:center;justify-content:space-between;min-height:44px;flex:none}.ct .cx-nav button{display:flex;align-items:center;gap:7px;min-height:44px;margin-left:-5px;color:var(--ct-ink);font-size:16.5px;text-align:left}.cx-nav b{font-weight:640;letter-spacing:-.018em}.cx-nav svg{width:22px;height:22px}.cx-nav span{font-size:15px;color:var(--cx-t);font-variant-numeric:tabular-nums}
 .ct .cx-h{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:10px;font-size:17.5px;font-weight:680;letter-spacing:-.02em;text-align:left;color:var(--ct-ink)}
@@ -4421,9 +4421,14 @@ html[data-theme="light"] .hub2[data-mode="mentor"]{--cr:59;--cg:95;--cb:214;--mh
 html[data-theme="light"] .bottom-nav{background:linear-gradient(to top,rgba(243,244,247,.97) 55%,rgba(243,244,247,0))}
 html[data-theme="light"] .hub2[data-mode="grow"]{--mcta:#237A46}
 /* Contests: the gold and green stay bright as fills; text and icons use a deeper shade */
-html[data-theme="light"] .ct.cx,html[data-theme="light"] .cx .cx-pick{--cxc:#F5C85B;--cxi:#1B1403;--cxt:#8A6208;--cx-l:#DDE0E6}
-html[data-theme="light"] .ct.cx.cx-tabletopics,html[data-theme="light"] .cx .cx-pick.cx-tabletopics{--cxc:#8FCB72;--cxi:#0D1F06;--cxt:#35751C}
-html[data-theme="light"] .ct .cx-pick{background:#fff;box-shadow:0 1px 2px rgba(20,26,33,.05),0 6px 20px rgba(20,26,33,.06)}html[data-theme="light"] .ct .cx-pick .go{background:rgba(20,26,33,.06)}
+html[data-theme="light"] .ct.cx,html[data-theme="light"] .cx .cx-pick{--cxc:#F5C85B;--cxi:#1B1403;--cxt:#15171C;--cx-l:#DDE0E6}
+html[data-theme="light"] .ct.cx.cx-tabletopics,html[data-theme="light"] .cx .cx-pick.cx-tabletopics{--cxc:#8FCB72;--cxi:#0D1F06;--cxt:#15171C}
+/* the pictures are lit for black, so they always sit on black */
+html[data-theme="light"] .ct .cx-pick,html[data-theme="light"] .ct .cx-hero{--ct-ink:#F4F4F6;--cx-t:rgba(244,244,246,.72);color:#F4F4F6;background:radial-gradient(90% 80% at 72% 30%,#2A2C33,#121317 75%);box-shadow:0 10px 30px rgba(20,26,33,.16)}
+html[data-theme="light"] .ct .cx-pick .go{background:rgba(255,255,255,.13);color:#F4F4F6}
+html[data-theme="light"] .ct .cx-hero{position:relative;overflow:hidden;border-radius:28px;margin-top:6px;padding:0 20px 19px}
+html[data-theme="light"] .ct .cx-hero .cx-obj{top:0;right:-26px;width:auto;height:136%;-webkit-mask-image:none;mask-image:none}
+html[data-theme="light"] .ct .cx-hero h1,html[data-theme="light"] .ct .cx-pick .nm{color:#F4F4F6}html[data-theme="light"] .ct .cx-hero h1{font-size:30px}@media (max-width:350px){html[data-theme="light"] .ct .cx-hero h1{font-size:25px}html[data-theme="light"] .ct .cx-hero .cx-obj{right:-40px}}html[data-theme="light"] .ct .cx-hero small{color:rgba(244,244,246,.72)}
 html[data-theme="light"] .cx-dock .cx-btn{box-shadow:0 0 0 7px rgba(243,244,247,.7),0 10px 28px rgba(20,26,33,.22)}
 html[data-theme="light"] .nav-hub-btn,html[data-theme="light"] .nav-hub-btn.active{background:#141A21;border-color:rgba(20,26,33,.08);box-shadow:0 4px 14px rgba(20,26,33,.18);color:#fff}
 </style>
@@ -19834,8 +19839,8 @@ function renderContestDetail(app){
   }
 
   if(state==="guide"){
-    h+=_ctObj(W.obj)+head('Contests','','contest-back');
-    h+='<div class="cx-top"><h1>'+(W.name2||cName)+'</h1><small>'+c.time.min+' to '+c.time.max+' minutes</small></div>';
+    h+=head('Contests','','contest-back');
+    h+='<div class="cx-hero">'+_ctObj(W.obj)+'<div class="cx-top"><h1>'+(W.name2||cName)+'</h1><small>'+c.time.min+' to '+c.time.max+' minutes</small></div></div>';
     h+='<button class="cx-h" data-ct-sub="ballot">The ballot, in plain words'+CI.chev+'</button>';
     h+='<div class="cx-ballot">'+c.criteria.map((cr,i)=>'<button data-ct-crit="'+i+'"><b>'+cr.pct+'</b><span><strong>'+cr.label+'</strong>'+((W.ballot[i]||{}).short||'')+'</span></button>').join('')+'</div>';
     const takes=W.takes||c.coachTakes||[];
