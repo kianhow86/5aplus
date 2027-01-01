@@ -2546,7 +2546,7 @@ body:has(.cx-live){background:#0B0C0F}
 .cx-lamps{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 20px;flex:none}.cx-lamps div{display:flex;flex-direction:column;align-items:center;transition:opacity .3s}.cx-lamps i{width:16px;height:16px;border-radius:50%;margin-bottom:8px;background:color-mix(in srgb,var(--l) 30%,#0B0C0F);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--l) 75%,transparent)}.cx-lamps b{font-size:18px;font-weight:660;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}.cx-lamps small{font-size:13.5px}
 .cx-lamps .on i{background:var(--l);box-shadow:0 0 0 5px color-mix(in srgb,var(--l) 24%,transparent)}.cx-lamps .off{opacity:.45}
 .cx-btn .sq{width:15px;height:15px;border-radius:4px;background:#E5484D;margin-right:10px}.ct .cx-btn:disabled{background:#26282F;color:rgba(244,244,246,.7);cursor:default}
-.rec-wave,.cx-wave{display:flex;align-items:center;gap:4px;height:64px;flex:none}.rec-wave i,.cx-wave i{flex:1;height:100%;border-radius:3px;transform:scaleY(.06);transition:transform .09s linear;background:linear-gradient(#B79BFF,#FF6FA8)}.cx-wave i{background:var(--cxc)}.cx-wave{position:relative;margin-top:-52px;gap:5px}.cx-wave.sm{margin:20px 0 0!important;height:56px}
+.rec-wave,.cx-wave{display:flex;align-items:center;gap:4px;height:64px;flex:none}.rec-wave,.cx-wave{transition:opacity .4s}.rec-wave i,.cx-wave i{flex:1;height:100%;border-radius:3px;transform:scaleY(.06);transition:transform .09s linear;background:linear-gradient(#B79BFF,#FF6FA8)}.cx-wave i{background:var(--cxc)}.cx-wave{position:relative;margin-top:-52px;gap:5px}.cx-wave.sm{margin:20px 0 0!important;height:56px}
 .ttp-a-panel .rec-wave{margin:18px 4px}.psr-stage .rec-wave{width:min(74vw,290px);height:84px;margin-top:26px}@media(max-height:700px){.psr-stage .rec-wave{height:52px;margin-top:12px}.psr .psr-ring .psr-clock.ps-active-display{font-size:min(13vw,46px)}.psr .psr-ring .psr-rec{font-size:9px}}.t1.rwx .live:has(.rec-wave){background:none;border:0;box-shadow:none;padding:0 6px;justify-content:center}.t1.rwx .live .rec-wave{height:96px}
 .cx-stage{flex:1 1 0;min-height:0;position:relative;container-type:size;display:grid;place-items:center;margin-top:10px}
 .cx-deck{--h:min(94cqh,112cqw,430px);--w:calc(var(--h)*.78);width:var(--w);height:var(--h);position:relative;perspective:1300px;--sy:0px;--ss:1}.cx-deck[data-d="deck"],.cx-deck[data-d="spin"]{--dh:1}.cx-deck[data-d="deck"]{--h:min(84cqh,98cqw,400px)}
@@ -12723,6 +12723,7 @@ function _ttpRenderQuestion(app){
 
 // ── START RECORDING ─────────────────────────────────────────────────────────
 async function ttpStart(){
+  _recPrime();
   TTP.elapsed=0;
   TTP.transcript="";
   TTP.totalWords=0;
@@ -13781,15 +13782,45 @@ function _ttPlayBell(){
 // 32 kbps is plenty for speech and keeps a 7-minute recording around 1.7 MB (the server refuses anything near 5 MB).
 const REC_BPS=32000;
 const _recOpts=mimeType=>({mimeType,audioBitsPerSecond:REC_BPS});
+// One audio engine for the whole app. Phones only let it run if it wakes inside a tap, and allow just a few,
+// so every record button calls _recPrime() before it waits for the microphone.
+let _recAC=null,_recUse=0;
+function _recPrime(fresh){
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    if(fresh&&_recAC){try{_recAC.close();}catch(e){}_recAC=null;}
+    if(!_recAC||_recAC.state==='closed')_recAC=new C();
+    if(_recAC.state!=='running')Promise.resolve(_recAC.resume()).catch(()=>{});
+  }catch(e){}
+  return _recAC;
+}
 // Bars that follow the real voice. sel is looked up on every beat, so a redraw of the screen never breaks it.
+// ok = real sound is arriving, heard = someone has spoken, last = when they last did.
+// If the phone gives us nothing to draw, the bars hide: a flat line would say the recording isn't working.
 function _recWave(stream,sel){
-  const N=34,lv=new Array(N).fill(0),W={heard:false,ok:false,last:0,stop(){clearInterval(iv);try{ctx&&ctx.close();}catch(e){}}};let ctx,an,buf,iv,pk=.03;
-  try{const C=window.AudioContext||window.webkitAudioContext;ctx=new C();an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);buf=new Uint8Array(an.fftSize);if(ctx.state!=='running')ctx.resume().catch(()=>{});}catch(e){return W;}
-  iv=setInterval(()=>{
-    if(stream.active===false)return W.stop();
-    an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const d=(buf[i]-128)/128;s+=d*d;}
-    const r=Math.sqrt(s/buf.length);W.ok=ctx.state==='running';if(r>.012){W.heard=true;W.last=Date.now();}pk=Math.max(pk*.997,r,.03);lv.shift();lv.push(r<.006?0:Math.min(1,Math.pow(r/pk,.7)));
+  const N=34,lv=new Array(N).fill(0),W={heard:false,ok:false,last:0,stop};
+  let ctx,src,an,mute,buf,cl,nf=0,pk=.008,got=0,t0=Date.now(),tries=0,done=false;
+  const cut=()=>{try{src&&src.disconnect();an&&an.disconnect();mute&&mute.disconnect();}catch(e){}if(cl){cl.getTracks().forEach(t=>t.stop());cl=null;}};
+  const hook=fresh=>{cut();try{ctx=_recPrime(fresh);if(!ctx)return;
+    if(tries%2)cl=stream.clone();
+    src=ctx.createMediaStreamSource(cl||stream);an=ctx.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);
+    mute=ctx.createGain();mute.gain.value=0;src.connect(an);an.connect(mute);mute.connect(ctx.destination);}catch(e){an=null;}};
+  function stop(){if(done)return;done=true;clearInterval(iv);document.removeEventListener('click',tap,true);cut();const u=--_recUse;setTimeout(()=>{if(!u&&!_recUse&&_recAC&&_recAC.state==='running')_recAC.suspend().catch(()=>{});},900);}
+  const tap=()=>{if(ctx&&ctx.state!=='running')_recPrime();}; // any tap while recording wakes it too
+  document.addEventListener('click',tap,true);
+  _recUse++;hook(false);
+  const iv=setInterval(()=>{
+    if(stream.active===false)return stop();
+    const now=Date.now();let r=0;
+    if(an&&ctx.state==='running'){an.getFloatTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++)q+=buf[i]*buf[i];r=Math.sqrt(q/buf.length);}
+    else if(ctx&&ctx.state!=='closed')Promise.resolve(ctx.resume()).catch(()=>{});
+    if(r>0)got=now;W.ok=now-got<2000;
+    if(!W.ok&&now-Math.max(t0,got)>1500&&tries<6){tries++;t0=now;hook(!ctx||ctx.state!=='running'||tries===4);} // keep the engine the tap woke, unless it's dead
+    // Judge the voice against this room and this phone, not a fixed loudness
+    if(r>0){nf=nf?Math.min(r,nf*1.004,.02):r;pk=Math.max(pk*.997,r,.008);}
+    if(r>Math.max(.003,nf*2.5)){W.heard=true;W.last=now;}
+    const f=nf*1.5;lv.shift();lv.push(r>f?Math.min(1,Math.pow((r-f)/Math.max(pk-f,.004),.6)):0);
     const el=document.querySelector(sel);if(!el)return;if(el.childElementCount!==N)el.innerHTML='<i></i>'.repeat(N);
+    el.style.opacity=W.ok||now-t0<900&&!tries?1:0;
     for(let i=0;i<N;i++)el.children[i].style.transform='scaleY('+(.06+lv[i]*.94).toFixed(3)+')';
   },70);
   return W;
@@ -13799,9 +13830,7 @@ function _recordSfx(starting){
   try{if(navigator.vibrate)navigator.vibrate(starting?[15,30,15]:20);}catch{}
   // Audio
   try{
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx)return;
-    const ac=new Ctx();
+    const ac=_recPrime();if(!ac)return;
     const o=ac.createOscillator();const g=ac.createGain();
     o.type="sine";
     if(starting){
@@ -14260,6 +14289,7 @@ async function fdStart(){
   FD.totalWords=0;
   FD.startedAt=Date.now();
   FD.elapsedMs=0;
+  _recPrime();
   FD._shouldReconnect=false;
   FD.audioChunks=[];
   FD.audioBlobType="audio/webm";
@@ -20045,7 +20075,7 @@ function _ctTick(){
   const i='gar'.indexOf(k);w.querySelectorAll('.cx-lamps div').forEach((d,j)=>{d.className=k&&j===i?'on':k?'off':'';});
 }
 async function _ctStart(c){
-  if(_ctR)return;const R=_ctR={phase:'wait',c,sec:0,chunks:[]};render();
+  if(_ctR)return;_recPrime();const R=_ctR={phase:'wait',c,sec:0,chunks:[]};render();
   try{R.stream=await navigator.mediaDevices.getUserMedia({audio:true});}
   catch(e){if(_ctR!==R)return;_ctR=null;render();alert("I need your microphone for this. Allow it for this site in your browser settings, then try again.");return;}
   if(_ctR!==R){R.stream.getTracks().forEach(t=>t.stop());return;}
@@ -21669,6 +21699,7 @@ function psStart(timerOnly){
   FD.phase="active";
   const wrap=document.querySelector(".ps-view");
   if(wrap)wrap.setAttribute("data-ps-state","active");
+  if(!timerOnly)_recPrime();
   const stateElImm=document.getElementById("ps-active-state");
   if(stateElImm)stateElImm.textContent="WAITING FOR MIC…";
 
