@@ -2547,7 +2547,7 @@ body:has(.cx-live){background:#0B0C0F}
 .cx-lamps .on i{background:var(--l);box-shadow:0 0 0 5px color-mix(in srgb,var(--l) 24%,transparent)}.cx-lamps .off{opacity:.45}
 .cx-btn .sq{width:15px;height:15px;border-radius:4px;background:#E5484D;margin-right:10px}.ct .cx-btn:disabled{background:#26282F;color:rgba(244,244,246,.7);cursor:default}
 .rec-wave,.cx-wave{display:flex;align-items:center;gap:4px;height:64px;flex:none}.rec-wave i,.cx-wave i{flex:1;height:100%;border-radius:3px;transform:scaleY(.06);transition:transform .09s linear;background:linear-gradient(#B79BFF,#FF6FA8)}.cx-wave i{background:var(--cxc)}.cx-wave{position:relative;margin-top:-52px;gap:5px}.cx-wave.sm{margin:20px 0 0!important;height:56px}
-.ttp-a-panel .rec-wave{margin:18px 4px}.t1.rwx .live:has(.rec-wave){background:none;border:0;box-shadow:none;padding:0 6px;justify-content:center}.t1.rwx .live .rec-wave{height:96px}
+.ttp-a-panel .rec-wave{margin:18px 4px}.psr-stage .rec-wave{width:min(74vw,290px);height:84px;margin-top:26px}@media(max-height:700px){.psr-stage .rec-wave{height:52px;margin-top:12px}.psr .psr-ring .psr-clock.ps-active-display{font-size:min(13vw,46px)}.psr .psr-ring .psr-rec{font-size:9px}}.t1.rwx .live:has(.rec-wave){background:none;border:0;box-shadow:none;padding:0 6px;justify-content:center}.t1.rwx .live .rec-wave{height:96px}
 .cx-stage{flex:1 1 0;min-height:0;position:relative;container-type:size;display:grid;place-items:center;margin-top:10px}
 .cx-deck{--h:min(94cqh,112cqw,430px);--w:calc(var(--h)*.78);width:var(--w);height:var(--h);position:relative;perspective:1300px;--sy:0px;--ss:1}.cx-deck[data-d="deck"],.cx-deck[data-d="spin"]{--dh:1}.cx-deck[data-d="deck"]{--h:min(84cqh,98cqw,400px)}
 .cx-deck .cd{position:absolute;inset:0;border-radius:calc(var(--h)*.0867)}.cx-deck .cd>img{width:100%;height:100%;display:block}.cx-deck .c1{transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
@@ -13783,12 +13783,12 @@ const REC_BPS=32000;
 const _recOpts=mimeType=>({mimeType,audioBitsPerSecond:REC_BPS});
 // Bars that follow the real voice. sel is looked up on every beat, so a redraw of the screen never breaks it.
 function _recWave(stream,sel){
-  const N=34,lv=new Array(N).fill(0),W={heard:false,ok:false,stop(){clearInterval(iv);try{ctx&&ctx.close();}catch(e){}}};let ctx,an,buf,iv,pk=.03;
+  const N=34,lv=new Array(N).fill(0),W={heard:false,ok:false,last:0,stop(){clearInterval(iv);try{ctx&&ctx.close();}catch(e){}}};let ctx,an,buf,iv,pk=.03;
   try{const C=window.AudioContext||window.webkitAudioContext;ctx=new C();an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);buf=new Uint8Array(an.fftSize);if(ctx.state!=='running')ctx.resume().catch(()=>{});}catch(e){return W;}
   iv=setInterval(()=>{
     if(stream.active===false)return W.stop();
     an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const d=(buf[i]-128)/128;s+=d*d;}
-    const r=Math.sqrt(s/buf.length);W.ok=ctx.state==='running';if(r>.012)W.heard=true;pk=Math.max(pk*.997,r,.03);lv.shift();lv.push(r<.006?0:Math.min(1,Math.pow(r/pk,.7)));
+    const r=Math.sqrt(s/buf.length);W.ok=ctx.state==='running';if(r>.012){W.heard=true;W.last=Date.now();}pk=Math.max(pk*.997,r,.03);lv.shift();lv.push(r<.006?0:Math.min(1,Math.pow(r/pk,.7)));
     const el=document.querySelector(sel);if(!el)return;if(el.childElementCount!==N)el.innerHTML='<i></i>'.repeat(N);
     for(let i=0;i<N;i++)el.children[i].style.transform='scaleY('+(.06+lv[i]*.94).toFixed(3)+')';
   },70);
@@ -21474,9 +21474,9 @@ function renderPracticeStudio(app){
     +'<circle class="psr-progress" id="ps-active-progress" cx="50" cy="50" r="46" fill="none" stroke="#C4AEFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 '+aC+'" data-total="'+aTotal+'"/></svg>';
   h+='<span class="psr-center"><span class="psr-rec ps-active-state" id="ps-active-state">● RECORDING</span><span class="psr-clock ps-active-display" id="ps-active-display">0:00</span><span class="psr-mic stop"><svg width="16" height="16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg></span></span></button>';
   if(activeDur)h+='<div class="psr-marks"><span style="color:#5EB975"><i style="background:#5EB975"></i>Green '+_psFmtMin(activeDur.min)+'</span><span style="color:#E85D5D"><i style="background:#E85D5D"></i>Red '+_psFmtMin(activeDur.max)+'</span></div>';
-  h+='<div class="psr-hint">Tap the ring to stop</div>';
+  h+='<div class="rec-wave" id="ps-wave" aria-hidden="true"></div>';
   h+='</div>';
-  h+='<div class="ps-silence-alert" id="ps-silence-alert" style="display:none;margin-top:12px">⚠️ No audio detected for 10 seconds. Still recording — tap stop when done.</div>';
+  h+='<div class="ps-silence-alert" id="ps-silence-alert" style="display:none;margin-top:12px">I can’t hear you. Still recording, but check your microphone.</div>';
   h+='<div class="ps-mic-denied-note" id="ps-mic-denied-note" style="display:none;margin-top:12px">⚠️ Mic access denied — only timing is tracked.</div>';
   h+='</section>';
   h+='<button class="psr-cta stop" data-action="ps-stop-cta"><svg width="16" height="16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>Stop &amp; get notes</button>';
@@ -21678,7 +21678,7 @@ function psStart(timerOnly){
 
     const startWithStream=(stream)=>{
       if(stream){
-        PS.micStream=stream;
+        PS.micStream=stream;PS.wave=_recWave(stream,'#ps-wave');
         PS.audioChunks=[];
         try{
           const mr=new MediaRecorder(stream,_recOpts(MediaRecorder.isTypeSupported("audio/webm")?'audio/webm':'audio/mp4'));
@@ -21746,7 +21746,8 @@ function psUpdateActiveDisplay(){
   // Silence alert — show if no audio detected for 10+ seconds
   const silenceEl=document.getElementById("ps-silence-alert");
   if(silenceEl){
-    const lastResult=PS.lastResultAt||PS.startedAt||Date.now();
+    // Go by the sound itself. The browser's own listener can miss a voice that is being recorded fine.
+    const w=PS.wave,lastResult=(w&&w.ok?w.last:PS.lastResultAt)||PS.startedAt||Date.now();
     const silentFor=(Date.now()-lastResult)/1000;
     const show=PS.elapsed>10&&silentFor>10&&!PS.timerOnly;
     silenceEl.style.display=show?"block":"none";
