@@ -1,5 +1,5 @@
 // /.netlify/functions/transcribe
-// Proxies audio to OpenAI Whisper. Uses only Node.js built-ins — no npm packages.
+// Proxies audio to OpenAI speech-to-text. Uses only Node.js built-ins — no npm packages.
 
 const https = require("https");
 const { getStore } = require("@netlify/blobs");
@@ -86,8 +86,7 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: "Audio too short or empty" }) };
   }
 
-  // ── Build multipart/form-data manually ───────────────────────────────────
-  const boundary = "----TMCBoundary" + Date.now().toString(16);
+  // ── Build the upload ─────────────────────────────────────────────────────
   const contentType = (event.headers["content-type"] || "audio/webm").split(";")[0].trim();
   const ext = contentType.includes("webm") ? "webm"
     : contentType.includes("mp4")  ? "mp4"
@@ -96,61 +95,63 @@ exports.handler = async (event) => {
 
   const prompt = "This is a Toastmasters speech or evaluation. The speaker may reference speech timing, projects, audience, evaluation criteria, and public speaking techniques.";
 
-  const parts = [];
-
-  // model field
-  parts.push(Buffer.from(
-    `--${boundary}\r\nContent-Disposition: form-data; name="model"\r\n\r\nwhisper-1\r\n`
-  ));
-  // language field
-  parts.push(Buffer.from(
-    `--${boundary}\r\nContent-Disposition: form-data; name="language"\r\n\r\nen\r\n`
-  ));
-  // response_format field
-  parts.push(Buffer.from(
-    `--${boundary}\r\nContent-Disposition: form-data; name="response_format"\r\n\r\ntext\r\n`
-  ));
-  // prompt field
-  parts.push(Buffer.from(
-    `--${boundary}\r\nContent-Disposition: form-data; name="prompt"\r\n\r\n${prompt}\r\n`
-  ));
-  // audio file
-  parts.push(Buffer.from(
-    `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="speech.${ext}"\r\nContent-Type: ${contentType}\r\n\r\n`
-  ));
-  parts.push(audioBuffer);
-  parts.push(Buffer.from(`\r\n--${boundary}--\r\n`));
-
-  const body = Buffer.concat(parts);
+  // whisper-1 is switched off by OpenAI on 26 February 2027. gpt-transcribe replaces it;
+  // whisper-1 is only tried if the new model refuses the request (e.g. not enabled on this key).
+  const ATTEMPTS = [
+    { model: "gpt-transcribe", response_format: "json", prompt },
+    { model: "whisper-1", response_format: "json", language: "en", prompt }
+  ];
+  const buildBody = (fields) => {
+    const boundary = "----TMCBoundary" + Date.now().toString(16);
+    const parts = Object.entries(fields).map(([k, v]) => Buffer.from(
+      `--${boundary}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`));
+    parts.push(Buffer.from(
+      `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="speech.${ext}"\r\nContent-Type: ${contentType}\r\n\r\n`));
+    parts.push(audioBuffer, Buffer.from(`\r\n--${boundary}--\r\n`));
+    return { boundary, body: Buffer.concat(parts) };
+  };
 
   // ── Send to OpenAI ────────────────────────────────────────────────────────
   try {
-    const result = await httpsPost({
-      hostname: "api.openai.com",
-      path: "/v1/audio/transcriptions",
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${OPENAI_KEY}`,
-        "Content-Type": `multipart/form-data; boundary=${boundary}`,
-        "Content-Length": body.length
-      }
-    }, body);
+    let result, used;
+    for (const fields of ATTEMPTS) {
+      const { boundary, body } = buildBody(fields);
+      used = fields.model;
+      result = await httpsPost({
+        hostname: "api.openai.com",
+        path: "/v1/audio/transcriptions",
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${OPENAI_KEY}`,
+          "Content-Type": `multipart/form-data; boundary=${boundary}`,
+          "Content-Length": body.length
+        }
+      }, body);
+      // Only a refusal of the model or its settings is worth a second try
+      if (![400, 403, 404].includes(result.status)) break;
+      console.error("OpenAI refused", used, result.status, result.body.slice(0, 300));
+    }
 
     if (result.status !== 200) {
       console.error("OpenAI error:", result.status, result.body);
       return { statusCode: result.status, body: JSON.stringify({ error: "Transcription failed", detail: result.body }) };
     }
 
+    let transcript = "";
+    try { transcript = String(JSON.parse(result.body).text || ""); } catch { transcript = result.body; }
+    console.log("[transcribe]", used, audioBuffer.length, "bytes", transcript.length, "chars");
+
     return {
       statusCode: 200,
       headers: {
         "Content-Type": "application/json",
         "x-client-token": token,
+        "x-transcriber": used,
         "x-day-usage":   String(dayUsage + 1),
         "x-day-limit":   String(DAILY_LIMIT),
         "x-month-usage": String(monthUsage + 1)
       },
-      body: JSON.stringify({ transcript: result.body.trim() })
+      body: JSON.stringify({ transcript: transcript.trim() })
     };
 
   } catch (e) {

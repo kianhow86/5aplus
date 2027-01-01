@@ -2526,6 +2526,40 @@ html:has(.cx),body:has(.cx){overflow-x:clip;overflow-y:visible}
 .cx-steal{border-radius:22px;background:var(--cxc);color:var(--cxi);padding:18px 19px;margin-top:26px}.cx-steal small{color:inherit;font-weight:620;opacity:.8}.cx-steal p{font-size:21px;font-weight:680;letter-spacing:-.03em;line-height:1.2;margin-top:5px}.cx-steal u{text-underline-offset:3px;text-decoration-thickness:2px}
 .cx-more{margin-top:20px;border-top:1px solid var(--cx-l)}.cx-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:54px;font-size:16.5px;font-weight:620;cursor:pointer}.cx-more summary::-webkit-details-marker{display:none}.cx-more[open] summary svg{transform:rotate(90deg)}.cx-more div p{font-size:16px;line-height:1.55;color:var(--ct-ink);margin-top:8px}.cx-more p.d{color:var(--cx-t);font-size:15px;margin-top:14px}.cx-more .ct-links{margin-top:16px}
 .cx:not(.cx-home)>.ct-fld,.cx>.ct-qcard,.cx>.ct-lv,.cx>.ct-ctx,.cx>.cn,.cx>.ct-acts,.cx>.ct-btn,.cx>#contest-timer-card,.cx>.ct-ctx{margin-top:12px}
+/* Practice: set-up */
+.ct .cx-nav .rt{font-size:15px;font-weight:580;color:var(--cx-t);margin:0;padding:0 0 0 14px;white-space:nowrap}
+.cx-opts{display:flex;flex-direction:column;gap:8px;margin-top:16px;flex:none}.ct .cx-opts button{display:flex;align-items:center;gap:14px;padding:12px 16px 13px;border-radius:20px;background:var(--cx-s);color:var(--ct-ink);text-align:left;transition:transform .12s}.ct .cx-opts button:active{transform:scale(.985)}
+.cx-opts b{display:block;font-size:18px;font-weight:660;letter-spacing:-.025em}.cx-opts i{margin-left:auto;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(139,143,155,.55);display:grid;place-items:center;flex:none}.cx-opts svg{width:14px;height:14px;stroke-width:3.4;opacity:0}
+.ct .cx-opts [aria-checked="true"]{background:var(--cxc);color:var(--cxi)}.cx-opts [aria-checked="true"] small{color:inherit;opacity:.8}.cx-opts [aria-checked="true"] i{background:var(--cxi);box-shadow:none;color:var(--cxc)}.cx-opts [aria-checked="true"] svg{opacity:1}
+.cx .cx-q2{font-size:23px;font-weight:700;letter-spacing:-.035em;margin-top:28px}
+.cx-lvls{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;flex:none}.ct .cx-lvls button{height:44px;padding:0 16px;border-radius:22px;background:var(--cx-s);color:var(--ct-ink);font-size:15.5px;font-weight:600;letter-spacing:-.015em}.ct .cx-lvls [aria-checked="true"]{background:var(--cxc);color:var(--cxi)}
+.ct .cx-in{display:block;width:100%;min-height:54px;border-bottom:1px solid var(--cx-l);border-radius:0;font-size:18px;letter-spacing:-.018em;color:var(--ct-ink);outline:none;padding:0;margin-top:8px;flex:none}.ct .cx-in.sm{font-size:16px;min-height:46px;margin-top:0}.ct .cx-in::placeholder,.ct .cx-ta::placeholder{color:var(--cx-t);opacity:.8}.ct .cx-in[hidden]{display:none}.ct .cx-in:focus{border-color:var(--cxc)}
+.cx .cx-hint{display:block;margin-top:9px;font-size:15.5px;text-wrap:pretty;flex:none}.cx .cx-hint.c{text-align:center}
+.ct .cx-ta{display:block;width:100%;flex:1;min-height:190px;margin-top:16px;border-radius:20px;background:var(--cx-s);color:var(--ct-ink);padding:15px 17px;font-size:16.5px;line-height:1.5;outline:none;resize:none}.ct .cx-ta:focus{box-shadow:inset 0 0 0 1.5px var(--cxc)}
+/* Practice: speaking. Always dark, like a stage */
+body:has(.cx-live){background:#0B0C0F}
+.cx:has(.cx-live){height:calc(var(--app-h,100dvh) - var(--nav-h) - var(--nav-sb));min-height:520px;padding-bottom:10px;--ct-ink:#F4F4F6;--cx-t:rgba(244,244,246,.68);--cx-l:#2A2C33;--cx-s:#191B20;--cxt:var(--cxc)}
+.cx-live{flex:1;min-height:0;display:flex;flex-direction:column;color:#F4F4F6}.cx-live h1{flex:none;font-size:32px;margin-top:16px}
+.cx-pic{flex:1;min-height:0;position:relative}.cx-pic .cx-obj{position:absolute;left:50%;top:10px;transform:translateX(-50%);height:calc(100% + 26px);width:auto;max-width:none;pointer-events:none}.cx-pic .m{-webkit-mask-image:linear-gradient(#000 58%,transparent 96%);mask-image:linear-gradient(#000 58%,transparent 96%)}.cx-tabletopics .cx-pic .cx-obj{height:calc(100% - 20px);left:50%;transform:translateX(-66%)}
+.cx-clk{text-align:center;flex:none;margin-top:20px}.cx-clk div{font-size:clamp(76px,29vw,116px);font-weight:660;letter-spacing:-.045em;line-height:.98;font-variant-numeric:tabular-nums;transition:color .3s}.cx-clk small{display:block;font-size:17px;margin-top:8px;min-height:24px}
+.cx-live[data-s="count"] .cx-clk div{color:var(--cxc)}.cx-live[data-light="g"] .cx-clk div{color:#4CC38A}.cx-live[data-light="a"] .cx-clk div{color:#F5B83D}.cx-live[data-light="r"] .cx-clk div{color:#F0605D}.cx-live[data-light="g"] .cx-clk small,.cx-live[data-light="a"] .cx-clk small,.cx-live[data-light="r"] .cx-clk small{color:#F4F4F6}
+.cx-lamps{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 20px;flex:none}.cx-lamps div{display:flex;flex-direction:column;align-items:center;transition:opacity .3s}.cx-lamps i{width:16px;height:16px;border-radius:50%;margin-bottom:8px;background:color-mix(in srgb,var(--l) 30%,#0B0C0F);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--l) 75%,transparent)}.cx-lamps b{font-size:18px;font-weight:660;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}.cx-lamps small{font-size:13.5px}
+.cx-lamps .on i{background:var(--l);box-shadow:0 0 0 5px color-mix(in srgb,var(--l) 24%,transparent)}.cx-lamps .off{opacity:.45}
+.cx-btn .sq{width:15px;height:15px;border-radius:4px;background:#E5484D;margin-right:10px}.ct .cx-btn:disabled{background:#26282F;color:rgba(244,244,246,.7);cursor:default}
+.rec-wave,.cx-wave{display:flex;align-items:center;gap:4px;height:64px;flex:none}.rec-wave i,.cx-wave i{flex:1;height:100%;border-radius:3px;transform:scaleY(.06);transition:transform .09s linear;background:linear-gradient(#B79BFF,#FF6FA8)}.cx-wave i{background:var(--cxc)}.cx-wave{position:relative;margin-top:-52px;gap:5px}.cx-tabletopics .cx-wave{margin-top:0;height:84px}.cx-wave.sm{margin:20px 0 0!important;height:56px}
+.ttp-a-panel .rec-wave{margin:18px 4px}.t1.rwx .live:has(.rec-wave){background:none;border:0;box-shadow:none;padding:0 6px;justify-content:center}.t1.rwx .live .rec-wave{height:96px}
+.cx-qcard{position:relative;flex:0 1 auto;min-height:150px;margin-top:14px;border-radius:28px;background:linear-gradient(160deg,#1B1D1F,#0C0D0E);padding:34px 30px;display:flex;align-items:center;box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}.cx-qcard:after{content:"";position:absolute;inset:12px;border-radius:18px;border:1.5px solid #6FBF4A;pointer-events:none}.cx-qcard p{font-size:27px;font-weight:690;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
+.cx-live[data-s="ready"] .cx-qcard,.cx-live[data-s="count"] .cx-qcard{min-height:min(300px,38vh)}.cx-live[data-s="ready"] .cx-qcard p,.cx-live[data-s="count"] .cx-qcard p{font-size:31px}
+.cx-foc{margin-top:14px;padding-left:15px;border-left:3px solid var(--cxc);flex:none}.cx-foc small{display:block;color:var(--cxt);font-weight:620}.cx-foc b{display:block;font-size:18px;font-weight:660;letter-spacing:-.025em;line-height:1.25;margin-top:1px}.cx-foc p{font-size:15.5px;color:var(--cx-t);line-height:1.35;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Lines to bring to life */
+.cx-aud{text-align:center;font-size:14px;font-weight:600;color:var(--cx-t);margin:16px 0 5px}.cx svg.cx-plan{width:100%;height:auto;stroke:none}.cx-plan .f{fill:#1D1E22}.cx-plan .e{stroke:#F5C85B;stroke-width:2}.cx-plan .w{stroke:rgba(245,200,91,.6);stroke-width:2;stroke-dasharray:1 7}.cx-plan circle{fill:#F5C85B}.cx-plan text{font:720 16px Inter,system-ui,sans-serif;fill:#1B1403}
+.cx-moms{display:flex;flex-direction:column;margin-top:12px;flex:none}.ct .cx-moms button,.cx-moms>div{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--cx-l);text-align:left;color:var(--ct-ink)}.cx-moms>:first-child{border-top:0!important}.cx-moms i{width:32px;height:32px;border-radius:50%;background:var(--cxc);color:var(--cxi);display:grid;place-items:center;font-size:16px;font-weight:720;font-style:normal;flex:none}.cx-moms span{flex:1;min-width:0}.cx-moms b{display:block;font-size:18px;font-weight:660;letter-spacing:-.025em;line-height:1.25}.cx-moms small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cx-moms>svg,.cx-moms button>svg{width:20px;height:20px;color:var(--cx-t)}.cx-moms.s{margin-top:8px}.cx-moms.s>div{padding:10px 0}
+.cx .cx-line{font-size:35px;line-height:1.1;margin-top:18px}.cx .cx-line.s{font-size:29px}.cx .cx-line.xs{font-size:24px;letter-spacing:-.03em}
+.cx-plays{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;flex:none}.ct .cx-plays button{display:flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 15px;border-radius:23px;background:var(--cx-s);color:var(--ct-ink);font-size:16px;font-weight:620;letter-spacing:-.015em}.cx-plays svg{width:18px;height:18px;fill:var(--cxt);stroke:none}.ct .cx-plays .on{background:var(--cxc);color:var(--cxi)}.cx-plays .on svg{fill:var(--cxi)}.cx-plays .on small{color:inherit;opacity:.75}
+.cx-do{margin-top:16px;flex:none}.cx-do div{display:grid;grid-template-columns:76px 1fr;padding:12px 0;border-top:1px solid var(--cx-l);font-size:17px;letter-spacing:-.018em;line-height:1.32}.cx-do div:first-child{border-top:0}.cx-do span{color:var(--cxt);font-weight:640}.cx-do p{font-weight:560}.cx-do+.cx-steal{margin-top:12px;padding:15px 18px 17px}.cx-do+.cx-steal p{font-size:18.5px}
+.ct .cx-life{display:block;position:relative;width:100%;text-align:left;border-radius:22px;background:#141519;color:#F4F4F6;padding:16px 18px 17px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .12s}.ct .cx-life:active{transform:scale(.985)}.cx-life b{display:block;font-size:19px;font-weight:680;letter-spacing:-.028em}.cx-life small{display:block;color:rgba(244,244,246,.72);margin-top:2px;padding-right:34px}.cx-life>svg:last-child{position:absolute;right:16px;bottom:22px;width:22px;height:22px;color:rgba(244,244,246,.7)}.cx .cx-life .cx-plan{margin-bottom:12px}.cx-life .cx-plan .f{fill:#202126}
+@media (max-height:700px){.cx-live h1{font-size:27px;margin-top:8px}.cx-clk{margin-top:10px}.cx-lamps{margin:8px 0 12px}.cx-live .cx-btn{height:52px}.cx-clk div{font-size:84px}.cx-live[data-s] .cx-qcard{padding:28px 28px;min-height:120px}.cx-live[data-s] .cx-qcard p{font-size:23px}.cx-tabletopics .cx-wave{height:56px}.ct .cx-opts button{padding:9px 15px 10px}.cx .cx-q2{margin-top:18px}}
+@media (max-height:700px){.cx-opts small,.cx-opts~.cx-hint{display:none}.ct .cx-opts button{min-height:50px}.cx .cx-opts~.cx-q2{margin-top:16px}.ct .cx-opts~.cx-in{margin-top:0;min-height:48px}}@media (max-width:350px){.cx-nav b{font-size:15.5px;white-space:nowrap}.ct .cx-nav .rt{font-size:14px;padding-left:8px}.cx-clk small{font-size:15.5px}}@media (max-height:600px){.cx-opts~.cx-hint{display:none}.cx-opts+.cx-q2{margin-top:14px}.cx .cx-opts~.cx-in{margin-top:2px}}
 /* ═══ Speech Coach project picker (bottom sheet) ═══ */
 body.pk-open .bottom-nav{display:none}
 .pk{position:fixed;inset:0;z-index:300;--pk-card:#131519;--pk-card-2:#171A1F;--pk-line:rgba(255,255,255,.07);--pk-line-2:rgba(255,255,255,.12);--pk-ink:#F2F2F4;--pk-ink-2:rgba(235,235,245,.74);--pk-ink-3:rgba(235,235,245,.48);--pk-vio:#8B6FF7;--pk-vio-hi:#C4AEFF;--pk-vio-bg:rgba(139,111,247,.12);--pk-vio-line:rgba(139,111,247,.34);--pk-blue-hi:#9CC0F5;--pk-blue-bg:rgba(59,130,246,.1);--pk-blue-line:rgba(59,130,246,.3);color:var(--pk-ink)}
@@ -4430,6 +4464,12 @@ html[data-theme="light"] .ct .cx-hero{position:relative;overflow:hidden;border-r
 html[data-theme="light"] .ct .cx-hero .cx-obj{top:0;right:-26px;width:auto;height:136%;-webkit-mask-image:none;mask-image:none}
 html[data-theme="light"] .ct .cx-hero h1,html[data-theme="light"] .ct .cx-pick .nm{color:#F4F4F6}html[data-theme="light"] .ct .cx-hero h1{font-size:30px}@media (max-width:350px){html[data-theme="light"] .ct .cx-hero h1{font-size:25px}html[data-theme="light"] .ct .cx-hero .cx-obj{right:-40px}}html[data-theme="light"] .ct .cx-hero small{color:rgba(244,244,246,.72)}
 html[data-theme="light"] .cx-dock .cx-btn{box-shadow:0 0 0 7px rgba(243,244,247,.7),0 10px 28px rgba(20,26,33,.22)}
+/* Practice: the speaking screen stays dark, like a stage */
+html[data-theme="light"] body:has(.cx-live){background:#0B0C0F}html[data-theme="light"] body:has(.cx-live) .bottom-nav{background:linear-gradient(to top,rgba(11,12,15,.97) 55%,rgba(11,12,15,0))}html[data-theme="light"] body:has(.cx-live) .nav-hub-btn{background:#1C1E24}
+html[data-theme="light"] .ct.cx:has(.cx-live){--ct-ink:#F4F4F6;--cx-t:rgba(244,244,246,.72);--cx-l:#2A2C33;--cx-s:#191B20;--cxt:var(--cxc);color:#F4F4F6;background:#0B0C0F}html[data-theme="light"] .cx-live{color:#F4F4F6}html[data-theme="light"] .cx-live :is(h1,b,input,p,.cx-nav button){color:#F4F4F6}html[data-theme="light"] .cx-live .cx-moms i{color:var(--cxi)}
+html[data-theme="light"] .cx-live .cx-btn{background:#F4F4F6;color:#0B0C0F;box-shadow:none}html[data-theme="light"] .cx-live .cx-btn:disabled{background:#26282F;color:rgba(244,244,246,.7)}html[data-theme="light"] .cx-live .cx-qcard{background:linear-gradient(160deg,#1B1D1F,#0C0D0E)}
+html[data-theme="light"] .cx-live[data-s="count"] .cx-clk div{color:var(--cxc)}html[data-theme="light"] .cx-live[data-light="g"] .cx-clk div{color:#4CC38A}html[data-theme="light"] .cx-live[data-light="a"] .cx-clk div{color:#F5B83D}html[data-theme="light"] .cx-live[data-light="r"] .cx-clk div{color:#F0605D}html[data-theme="light"] .cx-live[data-light]:not([data-light=""]) .cx-clk small{color:#F4F4F6}html[data-theme="light"] .cx-live .cx-lamps i{background:color-mix(in srgb,var(--l) 30%,#0B0C0F);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--l) 75%,transparent)}html[data-theme="light"] .cx-live .cx-lamps .on i{background:var(--l);box-shadow:0 0 0 5px color-mix(in srgb,var(--l) 24%,transparent)}html[data-theme="light"] .cx-live .cx-btn .sq{background:#E5484D}
+html[data-theme="light"] .cx svg.cx-plan .f{fill:#1D1E22}html[data-theme="light"] .cx svg.cx-plan circle{fill:#F5C85B}html[data-theme="light"] .cx svg.cx-plan .e{stroke:#F5C85B}html[data-theme="light"] .cx svg.cx-plan .w{stroke:rgba(245,200,91,.65)}html[data-theme="light"] .cx svg.cx-plan text{fill:#1B1403}html[data-theme="light"] .ct .cx-life svg.cx-plan .f{fill:#26282E}html[data-theme="light"] .ct .cx-life>svg:last-child{color:rgba(244,244,246,.8)}html[data-theme="light"] .ct .cx-life{background:#17181C;color:#F4F4F6}html[data-theme="light"] .ct .cx-life b{color:#F4F4F6}html[data-theme="light"] .ct .cx-life small{color:rgba(244,244,246,.75)}
 html[data-theme="light"] .nav-hub-btn,html[data-theme="light"] .nav-hub-btn.active{background:#141A21;border-color:rgba(20,26,33,.08);box-shadow:0 4px 14px rgba(20,26,33,.18);color:#fff}
 </style>
 <script>
@@ -6388,9 +6428,18 @@ if(window.visualViewport){
 window.addEventListener('load',()=>{setTimeout(()=>{try{window.scrollTo(0,1);window.scrollTo(0,0);}catch{}setAppHeight();},50);});
 
 // Single source of truth for the version shown in the app. Bump here only.
-const APP_VERSION='2.5';
+const APP_VERSION='2.6';
 // What's new — newest first. Plain language, a few lines per version.
 const CHANGELOG=[
+  {v:'2.6',date:'Jan 2027',items:[
+    'Contests, redesigned around the International Speech Contest and Table Topics®. See what wins, what costs points and who won before, on clean pages with one thing on each.',
+    'Practice at any stage. Bring an outline, a draft or the full speech, and K coaches what matters at that stage.',
+    'Tell K who’s in the room. Pick the contest level, from club to international, and describe your audience. K coaches for that room.',
+    'Stage directions for your own lines. K picks up to three moments from your speech and suggests where to stand, and what to do with your hands, face and voice.',
+    'Hear how you said it. Play back one line from your recording, try it again, and compare the two.',
+    'The timing lights now work like contest day: green, amber, red, then the seconds you have left.',
+    'Full-length speeches now record and send reliably. While you speak you’ll see your voice moving instead of rough live words. Your words are written down properly once you finish.'
+  ]},
   {v:'2.5',date:'Dec 2026',items:[
     'Make home yours. Tap ✎ Edit above your tools, tick what you do at your club (speeches, Table Topics, meeting roles, evaluating, mentoring, contests), and home shows just those tools. Untick any single tool you don’t need. To get every tool back, tap ✎ Edit, then Show every tool instead.',
     'Ask K gives real answers now. Ask about a project (like your Ice Breaker) and K knows its timing, objectives and tips. Ask about structure and K can open a guide to that shape. K also stops showing the same button again and again.',
@@ -6774,8 +6823,8 @@ function renderAIError(err,onRetryAction){
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-action="contest-retry"],[data-action="ps-retry-ai"]');if(!b)return;
   if(b.dataset.action==='ps-retry-ai'){PS.aiAnalysis=null;psAnalyzeWithAI();return;}
-  const c=CONTEST_DATA[V._contestId],CD=V._contestData||{};if(!c||!CD.transcript||CD.loading)return;
-  V._contestData={...CD,error:null,loading:true};render();_contestRunEval(c,CD.transcript);
+  const c=CONTEST_DATA[V._contestId],CD=V._contestData||{};if(!c||!(CD.transcript||CD.redo)||CD.loading)return;
+  V._contestData={...CD,error:null,loading:true};render();if(CD.transcript)_contestRunEval(c,CD.transcript);else _ctSend(c);
 });
 
 // ── Offline banner ─────────────────────────────────────────────────────────
@@ -6962,6 +7011,8 @@ function render(){
   if(V.view!=="timer"&&T.running)pauseTimer();
   // Safety: if we leave the filler detector while it's active, stop it
   if(V.view!=="filler"&&FD.phase==="active")fdStop(false);
+  // Safety: if we leave contest practice while the mic is on, let go of it
+  if(V.view!=="contest-detail"){_ctDrop();_ctHush();}
 
   // ── V._ stale-state reset ──
   // Clear tool-specific view state when navigating AWAY from that tool.
@@ -12168,7 +12219,7 @@ function _rwRenderQuestion(app){
   h+='<div class="ask"><div class="lbl">'+escHtml(who)+(inFu?' asks':' says')+'</div><div class="ask-t">'+escHtml(TTP.fuQ||TTP.question)+'</div></div>';
   h+='<div class="clock" id="ttp-active-card"><div class="rec"><i></i>Recording</div><div class="time" id="ttp-active-display">0:00</div>';
   h+='<div class="time-sub">'+(_rwFree()?'No time limit · say it the way you would':'<span class="mk g">'+fm(tm[0])+'</span><span class="mk a">'+fm(tm[1])+'</span><span class="mk r">'+fm(tm[2])+'</span>')+'</div></div>';
-  h+='<div class="live"><div class="live-h"><div class="lbl">Live transcript</div><span><b id="ttp-active-words">0</b> words</span></div><div class="live-t" id="ttp-active-transcript" data-rw="1">Listening…</div></div>';
+  h+='<div class="live"><div class="rec-wave" id="ttp-wave" aria-hidden="true"></div></div>';
   h+='<div class="stop"><button data-action="ttp-stop" aria-label="Stop"><i></i></button><small>Tap when you’re done</small></div>';
   h+='</div></main>';
   app.innerHTML=h;
@@ -12606,12 +12657,7 @@ function _ttpRenderQuestion(app){
   h+='<span class="ps-marker red">🔴 '+_f(_tm[2])+'</span>';
   h+='</div>';
   h+='</div>';
-  h+='<div class="ps-active-stats"><div class="ps-stat-chip"><span class="ps-stat-n" id="ttp-active-words">0</span><span class="ps-stat-lbl">Words</span></div></div>';
-  h+='<div class="ps-transcript-wrap">';
-  h+='<div class="ps-transcript-label">LIVE TRANSCRIPT</div>';
-  h+='<div class="ps-transcript-live" id="ttp-active-transcript">Listening…</div>';
-  h+='<div class="ps-transcript-hint">Speak naturally. AI evaluates when you stop.</div>';
-  h+='</div>';
+  h+='<div class="rec-wave" id="ttp-wave" aria-hidden="true"></div>';
   h+='<div class="ps-mic-wrap">';
   h+='<div class="ps-mic-btn active" data-action="ttp-stop"><div class="ps-mic-ring active"><div class="ps-mic-icon">■</div></div></div>';
   h+='<div class="ps-mic-label">Tap to stop</div>';
@@ -12660,12 +12706,12 @@ async function ttpStart(){
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
     try{
       stream=await navigator.mediaDevices.getUserMedia({audio:true});
-      TTP.micStream=stream;
+      TTP.micStream=stream;_recWave(stream,'#ttp-wave');
       TTP.audioChunks=[];
       TTP.audioBlobType="audio/webm";
       try{
         const mimeType=MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":"audio/mp4";
-        const mr=new MediaRecorder(stream,{mimeType});
+        const mr=new MediaRecorder(stream,_recOpts(mimeType));
         mr.ondataavailable=e=>{if(e.data&&e.data.size>0)TTP.audioChunks.push(e.data);};
         mr.start(1000);TTP.mediaRecorder=mr;TTP.audioBlobType=mr.mimeType;
       }catch(e){
@@ -12720,18 +12766,6 @@ function _ttpUpdateActive(){
 
   // Bell chimes
   if(!_rwFree()&&(TTP.elapsed===60||TTP.elapsed===90||TTP.elapsed===120||(TTP.elapsed===150&&_ttGrace())))_ttPlayBell();
-
-  // Live transcript
-  const tr=document.getElementById("ttp-active-transcript");
-  if(tr&&TTP.transcript){
-    if(tr.dataset.rw){const w=TTP.transcript.slice(-320).split(' '),k=Math.max(0,w.length-14);tr.innerHTML=escHtml(w.slice(0,k).join(' '))+(k?' ':'')+'<b>'+escHtml(w.slice(k).join(' '))+'</b>';}
-    else tr.textContent=TTP.transcript.slice(-280);
-    tr.scrollTop=tr.scrollHeight;
-  }
-
-  // Words
-  const wEl=document.getElementById("ttp-active-words");
-  if(wEl)wEl.textContent=TTP.totalWords;
 }
 
 function ttpStop(){
@@ -13706,6 +13740,23 @@ function _ttPlayBell(){
 }
 
 // ── Record button feedback: short ascending blip + haptic on start, descending on stop ──
+// ═══ Recording helpers shared by every mic in the app ═══
+// 32 kbps is plenty for speech and keeps a 7-minute recording around 1.7 MB (the server refuses anything near 5 MB).
+const REC_BPS=32000;
+const _recOpts=mimeType=>({mimeType,audioBitsPerSecond:REC_BPS});
+// Bars that follow the real voice. sel is looked up on every beat, so a redraw of the screen never breaks it.
+function _recWave(stream,sel){
+  const N=34,lv=new Array(N).fill(0),W={heard:false,ok:false,stop(){clearInterval(iv);try{ctx&&ctx.close();}catch(e){}}};let ctx,an,buf,iv,pk=.03;
+  try{const C=window.AudioContext||window.webkitAudioContext;ctx=new C();an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);buf=new Uint8Array(an.fftSize);if(ctx.state!=='running')ctx.resume().catch(()=>{});}catch(e){return W;}
+  iv=setInterval(()=>{
+    if(stream.active===false)return W.stop();
+    an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const d=(buf[i]-128)/128;s+=d*d;}
+    const r=Math.sqrt(s/buf.length);W.ok=ctx.state==='running';if(r>.012)W.heard=true;pk=Math.max(pk*.997,r,.03);lv.shift();lv.push(r<.006?0:Math.min(1,Math.pow(r/pk,.7)));
+    const el=document.querySelector(sel);if(!el)return;if(el.childElementCount!==N)el.innerHTML='<i></i>'.repeat(N);
+    for(let i=0;i<N;i++)el.children[i].style.transform='scaleY('+(.06+lv[i]*.94).toFixed(3)+')';
+  },70);
+  return W;
+}
 function _recordSfx(starting){
   // Haptic
   try{if(navigator.vibrate)navigator.vibrate(starting?[15,30,15]:20);}catch{}
@@ -14181,10 +14232,10 @@ async function fdStart(){
   render();
 
   navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
-    FD._stream=stream;
+    FD._stream=stream;_recWave(stream,'#fd-wave');
     try{
       const mimeType=MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":"audio/mp4";
-      const mr=new MediaRecorder(stream,{mimeType});
+      const mr=new MediaRecorder(stream,_recOpts(mimeType));
       mr.ondataavailable=e=>{if(e.data&&e.data.size>0)FD.audioChunks.push(e.data);};
       mr.start(1000);
       FD.mediaRecorder=mr;
@@ -14456,7 +14507,7 @@ function renderFDProcessing(app){
   let h='<div class="fade-up" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:16px">';
   h+='<div style="font-size:40px">🔍</div>';
   h+='<div style="font-size:16px;font-weight:600;color:var(--text-primary)">Analysing your speech…</div>';
-  h+='<div style="font-size:13px;color:var(--text-secondary)">Transcribing with Whisper</div>';
+  h+='<div style="font-size:13px;color:var(--text-secondary)">Writing down what you said</div>';
   h+='</div>';
   app.innerHTML=h;
 }
@@ -14476,9 +14527,9 @@ function renderFDIdle(app){
 
   h+='<ul class="fd-intro-list">';
   h+='<li>Speak naturally — practice a speech, answer a Table Topic, or read aloud</li>';
-  h+='<li>Hit stop when you\'re done — Whisper transcribes your recording accurately</li>';
+  h+='<li>Hit stop when you\'re done, and your recording is written down accurately</li>';
   h+='<li>Get a detailed report: counts per specific filler, percentage, and your filler-per-minute rate</li>';
-  h+='<li>Your recording is sent to Whisper for transcription, then discarded</li>';
+  h+='<li>Your recording is used to write down your words, and the app does not keep it</li>';
   h+='</ul>';
 
   h+='<button class="fd-start-cta" data-action="fd-start">🎙️ Start recording</button>';
@@ -14520,6 +14571,7 @@ function renderFDActive(app){
   h+='<div class="fd-listening-label">'+(isRecording?'Recording':'Starting…')+'</div>';
   h+='<div class="fd-timer-big" id="fd-timer">'+fmtMs(elapsed)+'</div>';
   h+='<div class="fd-words-sub" style="color:var(--text-secondary);font-size:13px;margin-top:4px">Speak naturally — filler analysis runs when you stop</div>';
+  h+='<div class="rec-wave" id="fd-wave" aria-hidden="true"></div>';
   h+='</div>';
 
   h+='<button class="fd-stop-cta" data-action="fd-stop">⏹ Stop & Analyse</button>';
@@ -16191,7 +16243,7 @@ function _evalPracticeMic(btn,pid){
       timerInt=setInterval(()=>{seconds++;update();},1000);
       try{
         const mimeType=MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":"audio/mp4";
-        mediaRecorder=new MediaRecorder(stream,{mimeType});
+        mediaRecorder=new MediaRecorder(stream,_recOpts(mimeType));
         blobType=mediaRecorder.mimeType;
       }catch(e){
         try{mediaRecorder=new MediaRecorder(stream);}catch(e2){console.warn("MediaRecorder failed",e2);}
@@ -19747,6 +19799,266 @@ function _ctMic(hidden){
   return '<div class="ct-mic ps-mic-wrap"'+(hidden?' style="display:none"':'')+'><div class="ps-mic-btn" id="contest-mic-btn" data-action="contest-mic"><div class="ps-mic-ring"><div class="ps-mic-icon">🎙️</div></div></div><div class="ct-mic-l"><span id="contest-timer-state">Tap to start</span> · <span id="contest-timer-display">0:00</span></div></div>';
 }
 
+// ═══ Contest practice: what you have, who's in the room, speaking, and lines to bring to life ═══
+const CT_STAGES=[['outline','Outline','Just the main points'],['draft','Draft','Written, not memorized yet'],['full','Full speech','Ready to say out loud']];
+const _ctLevels=c=>['Club','Area','Division','District'].concat(c.id==='international'?['International']:[]);
+const _ctStage=c=>c.id==='international'?(V._ctStage||'full'):'full';
+const _ctWrites=c=>c.id==='international'&&(_ctStage(c)!=='full'||V._contestScriptMode==='paste');
+const _ctLights=c=>{const a=c.time.min*60,b=c.time.max*60;return [a,(a+b)/2,b];};
+let _ctR=null;            // the recording in progress: {phase:'wait'|'count'|'rec', sec, n, …}
+const _ctA={};            // the last recording, kept on this phone only: {blob,pcm,sr,scan,at}
+const _ctSleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+// ── Who it's for ──
+function _ctRoomPrompt(c){
+  const r=S.contestRoom||{},room=String(r.room||'').trim().slice(0,160),lv=_ctLevels(c).includes(r.level)?r.level:'';
+  if(!lv&&!room)return '\n\nWHO IT IS FOR: they have not said. Do not assume a level or a country.';
+  const by={Club:'People who mostly know each other. Local references, shared jokes and local words are a strength here. Never ask them to make those universal.',
+    Area:'A few clubs together, mostly from the same place. Local references are a strength here. Never ask them to make those universal.',
+    Division:'More clubs, not everyone knows the speaker. Local references are fine. Only if one truly needs background, ask for one short line of it.',
+    District:'A wide mix of clubs, perhaps several cities or languages. Keep the local detail, and where a listener could miss it ask for one short line of background.',
+    International:'People from many countries, many of them second-language listeners. Keep the local detail, because it makes the story theirs, but each one needs to be clear from the words around it.'}[lv]||'';
+  return '\n\nWHO IT IS FOR'+(lv?': '+lv+' contest. '+by:'.')+(room?'\nThe speaker describes the room as: "'+room.replace(/["“”]/g,"'")+'". Fit your advice to that.':'')+
+    '\nThe ballot is the same at every level, only the listeners change. Use only what the speaker told you about them. Never say or guess what people from a country, culture, age or job like.';
+}
+// ── What they gave us ──
+function _ctStagePrompt(c,words,secs){
+  if(c.id!=='international'||secs)return '';
+  const st=_ctStage(c),[lo,hi]=_ctLimits(c),est=Math.round(words/130*60);
+  if(st==='outline')return '\n\nTHIS IS AN OUTLINE, only the main points. Coach three things: is there one clear message, does the story build, and which point deserves the most time. Never fault missing detail, wording or grammar: those come later. For Language write only: "That comes with the draft." WHAT WORKED quotes a point that already has life in it. ONE ACTION is a change to the plan, and its quoted sentence is a point for their outline, in their words. Do not mention time.';
+  return '\n\nTHIS IS A WRITTEN DRAFT, not spoken yet. '+words+' words, about '+_psClock(est)+' read aloud. Say which line to keep and which to cut or move. '+(est>hi?'Disqualification starts only after '+_psClock(hi)+' (the red light at '+_psClock(hi-30)+' is not the limit), and this would run past it. Say '+_psClock(hi)+' if you name the limit. So CONTEST GAP and ONE ACTION must both be about what to cut.':est<lo?'It is shorter than the '+_psClock(lo)+' minimum, so there is room to grow one moment. Say which one.':est>hi-45?'That is close to the '+_psClock(hi)+' limit, and laughs and pauses add time, so name one part to trim.':'Do not mention time.');
+}
+// ── Lines to bring to life ──
+function _ctMomentPrompt(c,words){
+  const tt=c.id==='tabletopics',ol=c.id==='international'&&_ctStage(c)==='outline',n=tt?1:3;if(words<(ol?12:tt?30:60))return '';
+  return '\n\nLINES TO BRING TO LIFE. You cannot see them, so you direct them, the way a stage director reads a script. Delivery is 30 of the 100 points: body and speaking area, voice, and manner. After the K KEYS line add exactly '+n+' more line'+(n>1?'s, in the order they come in the '+(ol?'outline':'speech'):'')+', each on one line, exactly in this form:\n'+
+    'K STAGE 1: "<'+(ol?'one point copied exactly from their outline':'one sentence copied exactly, 14 words at most')+'>" | <what to do, 2 to 4 words, a plain action> | <one of: left, middle, right, front, front left, front right> | Stage: <where to stand or move> | Hands: <…> | Face: <…> | Voice: <…> | Why: <why it earns points on this exact line, 16 words at most>\n'+
+    (tt?'- Pick the one line in the answer where the body could help most.\n':'- Pick three lines that do different jobs, for example one that enters a scene, the heaviest line, and one that speaks straight to the listeners. Spread them across the '+(ol?'outline':'speech')+'.\n- The three spots must make one sensible path. Movement needs a reason: a change of time, place or person. At the heaviest line they stand still.\n')+
+    '- Stage, Hands, Face and Voice: one short instruction each, 8 words at most, something a nervous beginner can do. Each must come from what that line means. Never the same advice twice.\n- Left and right are the speaker’s own left and right, and Stage must agree with the spot.\n- Natural, never acting: no miming every word, no fake tears, no props unless they named one. They must stay inside the speaking area.\n- Why is for the speaker, in everyday words: what the listeners will feel or understand. No ballot terms.\n- Never assume the speaker is a man or a woman.\n- You are suggesting what to try. Never say or guess what they did.'+(ol?' There are no final words yet, so suggest what the moment could look like.':'');
+}
+const _ctQ=t=>escHtml(_nxCurl(t).replace(/([\p{L}\p{N}])'(?=\p{L})/gu,'$1’'));
+// The line K points to must be theirs. If it is not in what they said or wrote, leave it out
+function _ctOwnLine(raw,text){
+  return String(raw).replace(/^[\s\S]*?(?=📋)/u,'').replace(/^-{3,}\s*$/gm,'').replace(/(ONE ACTION\s*[:：][^\n"“]*?)[:：]?\s*["“]([^"”\n]+)["”]/u,(m,a,q)=>_psFind([q.replace(/[.…,!?\s]+$/,'')],text)[0]!=null?m:a.trim().replace(/[.:：]+$/,'')+'.');
+}
+function _ctMoments(raw,text){
+  const out=[],clean=x=>String(x||'').replace(/\*+/g,'').replace(/\s+[—–-]\s+/g,', ').trim(),keep=String(raw).split('\n').filter(l=>{
+    const m=l.match(/^[\s*#_>`-]*K\s*STAGE\s*\d*[\s*_]*[:：]\s*(.+)$/i);if(!m)return true;
+    const p=m[1].split('|').map(clean),q=(p[0]||'').replace(/^["“”'\s]+|["“”'\s]+$/g,''),f={};
+    p.slice(3).forEach(x=>{const k=x.match(/^(Stage|Hands|Face|Voice|Why)\s*[:：]\s*(.+)$/i);if(k)f[k[1].toLowerCase()]=k[2].replace(/^\p{Ll}/u,y=>y.toUpperCase());});
+    const at=q?_psFind([q],text)[0]:null;
+    if(at!=null&&p[1]&&(f.stage||f.hands||f.face||f.voice))out.push(Object.assign(f,{q,do:p[1].replace(/[.]+$/,'').replace(/^\p{Ll}/u,y=>y.toUpperCase()),spot:(p[2]||'middle').toLowerCase().replace(/[^a-z ]/g,'').trim(),at}));
+    return false;});
+  return {text:keep.join('\n'),list:out.sort((a,b)=>a.at-b.at).slice(0,3)};
+}
+const CT_SPOTS={left:[72,122],middle:[173,118],right:[274,122],front:[173,60],'front left':[92,68],'front right':[254,68]};
+function _ctStageSvg(list,cur){
+  const P=[];list.forEach(m=>{const s=CT_SPOTS[m.spot]||CT_SPOTS.middle;let x=s[0],y=s[1];while(P.some(p=>Math.hypot(p[0]-x,p[1]-y)<34))x+=36;P.push([x,y]);});
+  const path=P.slice(1).map((b,i)=>{const a=P[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]),u=24/d;return d<50?'':'<path class="w" d="M'+(a[0]+(b[0]-a[0])*u).toFixed(1)+' '+(a[1]+(b[1]-a[1])*u).toFixed(1)+'L'+(b[0]-(b[0]-a[0])*u).toFixed(1)+' '+(b[1]-(b[1]-a[1])*u).toFixed(1)+'"/>';}).join('');
+  return '<svg class="cx-plan" viewBox="0 0 346 176" role="img" aria-label="The stage, seen from where you stand. '+list.map((m,i)=>(i+1)+', '+m.spot).join('. ')+'."><path class="f" d="M24 30Q173 0 322 30L344 160Q344 174 330 174H16Q2 174 2 160Z"/><path class="e" d="M24 30Q173 0 322 30"/>'+path+P.map((p,i)=>'<g'+(cur!=null&&cur!==i?' opacity=".35"':'')+'><circle cx="'+p[0]+'" cy="'+p[1]+'" r="15"/><text x="'+p[0]+'" y="'+(p[1]+5.6)+'" text-anchor="middle">'+(i+1)+'</text></g>').join('')+'</svg>';
+}
+
+// ── Listening to the recording on the phone: where the quiet parts are, and where each sentence starts ──
+function _ctScan(pcm,sr){
+  const n=Math.round(sr*.02),F=Math.floor(pcm.length/n),db=new Float32Array(F);
+  for(let i=0;i<F;i++){let s=0;for(let j=i*n,e=j+n;j<e;j++)s+=pcm[j]*pcm[j];db[i]=10*Math.log10(s/n+1e-10);}
+  const q=Float32Array.from(db).sort(),lo=q[Math.floor(F*.08)],hi=q[Math.floor(F*.9)];
+  if(!F||hi-lo<12)return null;                       // too noisy, or too quiet, to tell speech from silence
+  const th=Math.max(lo+(hi-lo)*.35,hi-32),P=[];let a=-1;
+  for(let i=0;i<=F;i++){const quiet=i<F&&db[i]<th;if(quiet){if(a<0)a=i;}else if(a>=0){if(i-a>=10)P.push([a*.02,i*.02]);a=-1;}}
+  return {dur:F*.02,pauses:P};
+}
+// Match sentences to pauses: each sentence should take about its share of the speaking time and end where there is a pause.
+function _ctAlign(text,sc){
+  const S=(String(text).match(/[^.!?…。！？]+[.!?…。！？]*["”’']*\s*/g)||[]).filter(x=>/[\p{L}\p{N}]/u.test(x)),w=S.map(x=>x.replace(/[^\p{L}\p{N}]/gu,'').length+x.trim().split(/\s+/).length*1.3);
+  const head=sc.pauses[0]&&sc.pauses[0][0]<.1?sc.pauses[0][1]:0,tl=sc.pauses[sc.pauses.length-1],end=tl&&tl[1]>sc.dur-.1?tl[0]:sc.dur;
+  const P=sc.pauses.filter(p=>p[0]>head&&p[1]<end),B=[[head,head],...P,[end,end]],U=[0];          // U = speaking time up to each pause
+  for(let i=1;i<B.length;i++)U[i]=U[i-1]+Math.max(0,B[i][0]-B[i-1][1]);
+  const M=B.length,N=S.length,tot=U[M-1],W=w.reduce((a,b)=>a+b,0);if(!N||!(tot>0))return null;
+  let cum=0,prev=new Float64Array(M).fill(1e9);prev[0]=0;const from=[];
+  for(let k=0;k<N;k++){
+    const ex=w[k]/W*tot,cur=new Float64Array(M).fill(1e9),f=new Int32Array(M).fill(-1);cum+=ex;
+    for(let j=1;j<M;j++){if(Math.abs(U[j]-cum)>12+tot*.06)continue;
+      const gain=Math.min(1.2,B[j][1]-B[j][0])*1.1;
+      for(let i=j-1;i>=0;i--){const d=U[j]-U[i];if(d>ex*2.6+2)break;if(prev[i]>=1e9)continue;
+        const r=Math.log((d+.25)/(ex+.25)),c=prev[i]+r*r*3-gain;if(c<cur[j]){cur[j]=c;f[j]=i;}}}
+    from.push(f);prev=cur;
+  }
+  const at=new Array(N);let j=M-1;
+  if(prev[j]>=1e9){let c=0;return S.map((x,k)=>{const at1=v=>{let i=1;while(i<M-1&&U[i]<=v)i++;return B[i-1][1]+(v-U[i-1]);},a=at1(c/W*tot);c+=w[k];return {x,t:a,e:at1(Math.min(c/W*tot,tot-.01))};});}
+  for(let k=N-1;k>=0;k--){const i=from[k][j];at[k]={x:S[k],t:B[i][1],e:B[j][0]};j=i;}
+  return at;
+}
+async function _ctListen(blob){
+  const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)return;
+  for(const sr of [16000,44100])try{const b=await new C(1,sr,sr).decodeAudioData(await blob.arrayBuffer());_ctA.pcm=b.getChannelData(0);_ctA.sr=b.sampleRate;_ctA.scan=_ctScan(_ctA.pcm,_ctA.sr);return;}catch(e){}
+}
+// Second where a quoted line starts (null when it can't be told)
+function _ctSecond(line,text){
+  const at=_ctA.at,i0=at&&_psFind([line],text)[0];if(!at||i0==null)return null;
+  const wc=x=>(x.toLowerCase().replace(/[’']/g,'').match(/[\p{L}\p{N}]+/gu)||[]).length;let i=Math.round(i0*wc(text));
+  for(const s of at){const n=wc(s.x);if(i<n)return s.t+(s.e-s.t)*i/n;i-=n;}return null;
+}
+function _ctWav(a,b){
+  const sr=_ctA.sr,p=_ctA.pcm.subarray(Math.max(0,Math.floor(a*sr)),Math.floor(b*sr)),n=p.length,d=new DataView(new ArrayBuffer(44+n*2)),t=(o,s)=>[...s].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+  let pk=.05;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(p[i]));const g=Math.min(4,.9/pk);
+  t(0,'RIFF');d.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);t(36,'data');d.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)d.setInt16(44+i*2,Math.max(-1,Math.min(1,p[i]*g))*32767,true);
+  return new Blob([d.buffer],{type:'audio/wav'});
+}
+// What the recording itself can tell us: pace, and the longest stretch without a one-second pause
+function _ctHeard(c,secs,words){
+  const sc=_ctA.scan;if(!sc||!secs||secs<30)return null;
+  const P=sc.pauses.filter(p=>p[1]-p[0]>=1&&p[0]>.3&&p[1]<sc.dur-.3),e=[0,...P.map(p=>p[1])],f=[...P.map(p=>p[0]),sc.dur];let a=0,b=0;
+  e.forEach((x,i)=>{if(f[i]-x>b-a){a=x;b=f[i];}});
+  return {n:P.length,a,b,run:Math.round(b-a),wpm:Math.round(words/(secs/60))};
+}
+function _ctHeardLine(c,h){
+  const long=c.id==='tabletopics'?25:40;
+  return (h.run>=long?'You went '+h.run+' seconds without a full pause, from '+_psClock(h.a):(h.n?'You gave them '+h.n+' full pause'+(h.n===1?'':'s'):'You never stopped for a full second'))+', at '+h.wpm+' words a minute';
+}
+
+// ── Recording ──
+const _ctNote=(c,s)=>{const [g,a,r]=_ctLights(c),hi=_ctLimits(c)[1];
+  return s<g?['','Green light at '+_psClock(g)]:s<a?['g','Green light. You can finish from here.']:s<r?['a','Amber light. Head for your close.']:s<=hi?['r','Red light. '+(hi-s)+' second'+(hi-s===1?'':'s')+' left to finish.']:['r','Over the '+_psClock(hi)+' limit. Finish when you’re ready.'];};
+function _ctTick(){
+  const R=_ctR,q=s=>document.querySelector(s),w=q('.cx-live');if(!R||!w)return;
+  const cl=q('#cx-clock'),nt=q('#cx-note');if(!cl||!nt)return;
+  if(R.phase==='count'){cl.textContent=R.n;return;}
+  if(R.phase!=='rec')return;
+  const [k,t]=_ctNote(R.c,R.sec);cl.textContent=_psClock(R.sec);w.dataset.light=k;
+  nt.textContent=R.sec>=7&&R.wave&&R.wave.ok&&!R.wave.heard?'I can’t hear you. Check your microphone.':t;
+  const i='gar'.indexOf(k);w.querySelectorAll('.cx-lamps div').forEach((d,j)=>{d.className=k&&j===i?'on':k?'off':'';});
+}
+async function _ctStart(c){
+  if(_ctR)return;const R=_ctR={phase:'wait',c,sec:0,chunks:[]};render();
+  try{R.stream=await navigator.mediaDevices.getUserMedia({audio:true});}
+  catch(e){if(_ctR!==R)return;_ctR=null;render();alert("I need your microphone for this. Allow it for this site in your browser settings, then try again.");return;}
+  if(_ctR!==R){R.stream.getTracks().forEach(t=>t.stop());return;}
+  try{if(navigator.wakeLock)R.lock=await navigator.wakeLock.request('screen');}catch(e){} // a 7-minute speech outlasts most screens
+  R.phase='count';R.n=c.id==='tabletopics'?5:3;render();window.scrollTo(0,0);
+  for(;R.n>0;R.n--){_ctTick();await _ctSleep(1000);if(_ctR!==R)return;}
+  _recordSfx(true);R.phase='rec';
+  const mime=MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'audio/mp4';
+  try{R.mr=new MediaRecorder(R.stream,_recOpts(mime));}catch(e){try{R.mr=new MediaRecorder(R.stream);}catch(e2){_ctDrop();render();alert("This browser can’t record. Paste your script instead, or try another browser.");return;}}
+  R.mr.ondataavailable=e=>{if(e.data&&e.data.size)R.chunks.push(e.data);};R.mr.start(1000);
+  R.t0=Date.now();R.wave=_recWave(R.stream,'#cx-wave');render();_ctTick();
+  R.iv=setInterval(()=>{const s=Math.floor((Date.now()-R.t0)/1000);if(s!==R.sec){R.sec=s;_ctTick();}if(s>=900)_ctStop();},200);
+}
+function _ctFree(R){clearInterval(R.iv);if(R.wave)R.wave.stop();try{R.lock&&R.lock.release();}catch(e){}if(R.stream)R.stream.getTracks().forEach(t=>t.stop());}
+function _ctDrop(){const R=_ctR;if(!R)return;_ctR=null;if(R.mr){R.mr.onstop=null;try{R.mr.stop();}catch(e){}}_ctFree(R);}
+function _ctStop(){
+  const R=_ctR;if(!R||R.phase!=='rec')return;_ctR=null;_recordSfx(false);clearInterval(R.iv);
+  const secs=Math.max(1,Math.round((Date.now()-R.t0)/1000)),type=R.mr.mimeType||'audio/webm';
+  V._contestData={phase:'done',transcript:'',loading:true,result:null,error:null,elapsed:secs};
+  R.mr.onstop=()=>{_ctFree(R);Object.assign(_ctA,{blob:new Blob(R.chunks,{type}),pcm:null,scan:null,at:null,again:null});_ctSend(R.c);};
+  try{R.mr.stop();}catch(e){_ctFree(R);}
+  render();window.scrollTo(0,0);
+}
+// Recording → text → K. Kept separate so a dropped connection can be retried without speaking again.
+async function _ctSend(c){
+  const D=V._contestData,blob=_ctA.blob,bad=m=>{V._contestData={phase:'done',loading:false,elapsed:D.elapsed,error:new Error(m),redo:blob&&blob.size>=5000};if(V.view==='contest-detail')render();};
+  if(!blob||blob.size<5000)return bad('I didn’t catch any words. Check your microphone and try again.');
+  const ready=_ctA.scan?Promise.resolve():_ctListen(blob);let text='';
+  try{
+    const cfg=S.aiConfig||{},token=localStorage.getItem('tmc-client-token')||'',headers={'Content-Type':blob.type||'audio/webm'};
+    if(token)headers['x-client-token']=token;if(cfg.ownerKey)headers['x-owner-key']=cfg.ownerKey;
+    const res=await fetch((cfg.endpoint||'/.netlify/functions/ai').replace(/\/ai$/,'/transcribe'),{method:'POST',headers,body:blob});
+    if(!res.ok)return V._contestData===D&&bad(res.status===429?'Daily AI limit reached for this feature. Your recording limit starts fresh tomorrow.':res.status===413?'That recording is too long to send. Try a shorter one.':'Error '+(res.status>=500?res.status:502));
+    text=String((await res.json()).transcript||'').trim();
+  }catch(e){return V._contestData===D&&bad('Failed to reach the server. Your recording is safe.');}
+  if(V._contestData!==D)return;
+  if(text.length<=10)return bad('I didn’t catch any words. Check your microphone and try again.');
+  await ready;_ctA.at=_ctA.scan?_ctAlign(text,_ctA.scan):null;
+  D.transcript=text;_contestRunEval(c,text);
+}
+
+// ── Screens ──
+function _ctSetupHtml(c,nav){
+  const r=S.contestRoom||{},intl=c.id==='international',st=_ctStage(c),tick='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>';
+  let h=nav;
+  if(intl)h+='<h1>What have<br>you got so far?</h1><div class="cx-opts" role="radiogroup" aria-label="What have you got so far?">'+CT_STAGES.map(([k,t,x])=>'<button role="radio" aria-checked="'+(k===st)+'" data-ct-stage="'+k+'"><span><b>'+t+'</b><small>'+x+'</small></span><i>'+tick+'</i></button>').join('')+'</div>';
+  h+=(intl?'<h2 class="cx-q2">Who’s in the room?</h2>':'<h1>Who’s in<br>the room?</h1>')+'<div class="cx-lvls" role="radiogroup" aria-label="Contest level">'+_ctLevels(c).map(l=>'<button role="radio" aria-checked="'+(l===r.level)+'" data-ct-level="'+l+'">'+l+'</button>').join('')+'</div>';
+  h+='<input class="cx-in" id="ct-room" maxlength="160" placeholder="Where is it, and who’s listening?" aria-label="Where is it, and who’s listening?" value="'+escHtml(r.room||'')+'">';
+  return h+'<small class="cx-hint">A joke that wins your club might need one more line further up. K will coach for this room.</small><div class="cx-dock"><button class="cx-btn" data-action="ct-setup-done">'+(intl?'Continue':'Done')+'</button></div>';
+}
+// One line from K's last notes: what to change this time
+function _ctFocus(){
+  const a=String(_coachBuckets(V._contestPrevFeedback||'').buckets.action||'').replace(/\*+/g,'').trim(),m=a.match(/^([^"“\n]{3,}?)\s*[:：]?\s*["“]([^"”\n]+)["”]/);if(!a)return '';
+  return '<div class="cx-foc"><small>K’s focus</small><b>'+_ctQ(m?m[1]:a.split(/(?<=[.!?])\s/)[0])+'</b>'+(m?'<p>“'+_ctQ(m[2])+'”</p>':'')+'</div>';
+}
+function _ctWriteHtml(c,nav){
+  const st=_ctStage(c),ol=st==='outline',fu=_ctFu(c),foc=fu?_ctFocus():'';
+  return nav+'<h1>'+(fu?'Your next version':ol?'Paste your outline':st==='draft'?'Paste your draft':'Paste your script')+'</h1>'+foc+
+    '<input class="cx-in"'+(fu?' hidden':'')+' id="contest-key-msg" placeholder="The one thing they’ll remember" aria-label="The one thing they’ll remember" value="'+escHtml(V._contestKeyMsg||'')+'"><input class="cx-in sm"'+(fu?' hidden':'')+' id="contest-speech-title" placeholder="Title, if you have one" aria-label="Speech title" value="'+escHtml(V._contestSpeechTitle||'')+'">'+
+    '<textarea class="cx-ta" id="contest-script-input" aria-label="'+(ol?'Your outline':'Your speech')+'" placeholder="'+(ol?'One point on each line':'Paste or type it here')+'">'+escHtml(V._contestScript||'')+'</textarea>'+
+    '<div class="cx-dock"><button class="cx-btn" id="contest-script-submit">Get coaching notes</button></div>';
+}
+function _ctSpeakHtml(c,nav){
+  const R=_ctR,ph=R?R.phase:'ready',tt=c.id==='tabletopics',rec=ph==='rec',cnt=ph==='count',L=_ctLights(c),show=tt&&(cnt||rec||V._ctKnown),plan=V._ctPlan;
+  const lamps='<div class="cx-lamps">'+['Green','Amber','Red'].map((n,i)=>'<div style="--l:'+['#4CC38A','#F5B83D','#F0605D'][i]+'"><i></i><b>'+_psClock(L[i])+'</b><small>'+n+'</small></div>').join('')+'</div>';
+  const card='<div class="cx-qcard"><p id="contest-tt-q">'+escHtml(V._contestTTQ||'')+'</p></div>';
+  const clock='<div class="cx-clk" aria-live="off"><div id="cx-clock">'+(cnt?R.n:rec?_psClock(R.sec):'')+'</div><small id="cx-note">'+(cnt?(tt?'Read it. Take a breath. Then speak.':'Take your spot. Breathe.'):'')+'</small></div>';
+  let h='<div class="cx-live" data-s="'+ph+'">'+nav;
+  if(cnt||rec)h+=(tt?card:'')+clock;
+  else if(tt)h+=show?card+'<small class="cx-hint c">You’ll get five seconds to read it again.</small>':'<h1>Your question<br>is waiting.</h1><small class="cx-hint">You’ll see it the moment you start.</small>';
+  else if(plan&&plan.length)h+='<h1>Bring these to life</h1><div class="cx-moms s">'+plan.map((m,i)=>'<div><i>'+(i+1)+'</i><span><b>'+escHtml(m.do)+'</b><small>“'+_ctQ((m.q))+'”</small></span></div>').join('')+'</div>';
+  else h+='<h1>What’s the one thing they’ll remember?</h1><input class="cx-in" id="contest-key-msg" placeholder="Say it in one sentence" aria-label="The one thing they’ll remember" value="'+escHtml(V._contestKeyMsg||'')+'"><input class="cx-in sm" id="contest-speech-title" placeholder="Title, if you have one" aria-label="Speech title" value="'+escHtml(V._contestSpeechTitle||'')+'">';
+  if(!R&&_ctFu(c)&&!(plan&&plan.length))h+=_ctFocus()||'<small class="cx-hint">K will compare this with your last go.</small>';
+  h+='<div class="cx-pic">'+(tt?(show?'':'<img class="cx-obj" src="/art/contest-cards.webp" alt="">'):'<img class="cx-obj m" src="/art/contest-mic-front.webp" alt="">')+'</div>';
+  if(rec)h+='<div class="cx-wave" id="cx-wave" aria-hidden="true"></div>';
+  h+=lamps+'<button class="cx-btn" data-action="ct-rec"'+(ph==='wait'||cnt?' disabled':'')+'>'+(rec?'<i class="sq"></i>Finish':ph==='wait'?'Waiting for your microphone…':cnt?'Get ready…':tt&&!show?'Show my question':'Start')+'</button>';
+  if(!(S.aiConfig&&S.aiConfig.enabled)&&!R)h+='<small class="cx-hint c">Turn on AI in AI Settings to get notes from K.</small>';
+  return h+'</div>';
+}
+function _ctMomentsHtml(c,nav){
+  const D=V._contestData||{},L=D.moments||[],ol=!D.elapsed&&_ctStage(c)==='outline';
+  return nav+'<h1>'+['','One moment','Two moments','Three moments'][L.length]+'<br>to bring to life</h1><small class="cx-hint">Delivery is 30 of your 100 points.</small><div class="cx-aud">Audience</div>'+_ctStageSvg(L)+
+    '<div class="cx-moms">'+L.map((m,i)=>'<button data-ct-mom="'+i+'"><i>'+(i+1)+'</i><span><b>'+escHtml(m.do)+'</b><small>“'+_ctQ((m.q))+'”</small></span>'+CX_CHEV+'</button>').join('')+'</div><div class="cx-dock"><button class="cx-btn" data-action="ct-practice-these">'+(ol?'Write the draft':'Practice these')+'</button></div>';
+}
+function _ctMomentHtml(c,nav){
+  const D=V._contestData||{},L=D.moments||[],i=Math.min(V._ctMom||0,L.length-1),m=L[i],s=_ctSecond(m.q,D.transcript||''),a=_ctA.again&&_ctA.again.q===m.q?_ctA.again:null,rec=_ctA.line,
+    play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>',row=(k,t)=>t?'<div><span>'+k+'</span><p>'+_ctQ((t))+'</p></div>':'';
+  const n=m.q.length;let h=nav+'<h1 class="cx-line'+(n>70?' xs':n>40?' s':'')+'">“'+_ctQ((m.q))+'”</h1>';
+  if(s!=null||a)h+='<div class="cx-plays">'+(s!=null?'<button data-ct-play="old">'+play+(a?'Before':'Hear how you said it')+'<small>'+_psClock(s)+'</small></button>':'')+(a?'<button data-ct-play="new">'+play+'Your new one</button>':'')+'</div>';
+  h+='<div class="cx-do">'+row('Stage',m.stage)+row('Hands',m.hands)+row('Face',m.face)+row('Voice',m.voice)+'</div>'+(m.why?'<div class="cx-steal"><small>Why it earns points</small><p>'+_ctQ((m.why))+'</p></div>':'');
+  if(rec)h+='<div class="cx-wave sm" id="cx-wave" aria-hidden="true"></div>';
+  return h+'<div class="cx-dock"><button class="cx-btn" data-action="ct-line">'+(rec?'<i class="sq"></i>Finish':a?'Try it again':'Try this line')+'</button></div>';
+}
+// Say one line again and hear it next to the first one. Stays on the phone, no AI.
+async function _ctLine(q){
+  const A=_ctA;if(A.line){const r=A.line;if(r.mr)try{r.mr.stop();}catch(e){}return;}
+  const r=A.line={};let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){A.line=null;alert("I need your microphone for this. Allow it for this site in your browser settings, then try again.");return;}
+  if(A.line!==r){st.getTracks().forEach(t=>t.stop());return;}
+  const ch=[],end=()=>{clearTimeout(r.to);r.wave.stop();st.getTracks().forEach(t=>t.stop());if(A.line!==r)return;A.line=null;const b=new Blob(ch,{type:r.mr.mimeType});if(b.size>1500)A.again={q,blob:b};render();};
+  try{r.mr=new MediaRecorder(st,_recOpts(MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'audio/mp4'));}catch(e){try{r.mr=new MediaRecorder(st);}catch(e2){A.line=null;st.getTracks().forEach(t=>t.stop());return;}}
+  r.mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data);};r.wave=_recWave(st,'#cx-wave');r.mr.onstop=end;r.mr.start();r.to=setTimeout(()=>{try{r.mr.stop();}catch(e){}},30000);render();
+}
+function _ctHush(){const A=_ctA;if(A.snd){A.snd.pause();URL.revokeObjectURL(A.snd.src);A.snd=null;}if(A.line){const r=A.line;A.line=null;if(r.mr)try{r.mr.stop();}catch(e){}}}
+function _ctPlay(which,m,btn){
+  const A=_ctA,was=A.snd&&A.snd.k===which;if(A.snd){A.snd.pause();URL.revokeObjectURL(A.snd.src);A.snd=null;document.querySelectorAll('[data-ct-play]').forEach(b=>b.classList.remove('on'));if(was)return;}
+  let blob=null;if(which==='new')blob=A.again&&A.again.blob;else{const s=_ctSecond(m.q,(V._contestData||{}).transcript||'');if(s!=null&&A.pcm)blob=_ctWav(s-1.5,s+Math.max(3,_wc(m.q)/2)+3);}
+  if(!blob)return;const a=A.snd=new Audio(URL.createObjectURL(blob));a.k=which;btn.classList.add('on');a.onended=()=>btn.classList.remove('on');a.play().catch(()=>btn.classList.remove('on'));
+}
+function _ctWire(app,c){
+  const on=(s,f)=>app.querySelectorAll(s).forEach(b=>b.addEventListener('click',()=>f(b)));
+  on('[data-ct-stage]',b=>{V._ctStage=b.dataset.ctStage;V._contestScriptMode='record';app.querySelectorAll('[data-ct-stage]').forEach(x=>x.setAttribute('aria-checked',x===b));});
+  on('[data-ct-level]',b=>{const r=S.contestRoom=S.contestRoom||{};r.level=r.level===b.dataset.ctLevel?'':b.dataset.ctLevel;save();app.querySelectorAll('[data-ct-level]').forEach(x=>x.setAttribute('aria-checked',x.dataset.ctLevel===r.level));});
+  const room=app.querySelector('#ct-room');if(room)room.addEventListener('input',()=>{(S.contestRoom=S.contestRoom||{}).room=room.value;});if(room)room.addEventListener('change',save);
+  on('[data-action="ct-setup-done"]',()=>{save();V._ctReady=true;V._ctRoomOpen=false;window.scrollTo(0,0);render();});
+  on('[data-action="ct-room"]',()=>{V._ctRoomOpen=true;window.scrollTo(0,0);render();});
+  on('[data-action="ct-paste"]',()=>{V._contestScriptMode='paste';window.scrollTo(0,0);render();});
+  on('[data-action="ct-speak"]',()=>{V._contestScriptMode='record';window.scrollTo(0,0);render();});
+  on('[data-action="ct-rec"]',()=>{if(_ctR)_ctStop();else _ctStart(c);});
+  on('[data-action="ct-moments"]',()=>{const n=((V._contestData||{}).moments||[]).length;V._ctMom=0;V._contestSub=n>1?'moments':'moment';window.scrollTo(0,0);render();});
+  on('[data-ct-mom]',b=>{V._ctMom=+b.dataset.ctMom;V._contestSub='moment';window.scrollTo(0,0);render();});
+  on('[data-action="ct-mom-next"]',()=>{_ctHush();V._ctMom=(V._ctMom||0)+1;window.scrollTo(0,0);render();});
+  const m=((V._contestData||{}).moments||[])[V._ctMom||0];
+  on('[data-ct-play]',b=>_ctPlay(b.dataset.ctPlay,m,b));on('[data-action="ct-line"]',()=>_ctLine(m.q));
+  on('[data-action="ct-practice-these"]',()=>{const D=V._contestData||{},ol=!D.elapsed&&_ctStage(c)==='outline';
+    V._contestPrevTranscript=D.transcript||'';V._contestPrevFeedback=String(D.result||'').trim();V._contestIsFollowup=true;V._contestFuKey=_ctKey(c);V._ctPlan=ol?null:D.moments;V._ctStage=ol?'draft':'full';if(ol)V._contestScript='';V._contestScriptMode='record';V._ctReady=true;V._contestSub=null;V._contestData={};window.scrollTo(0,0);render();});
+}
+
 function renderContestDetail(app){
   const c=CONTEST_DATA[V._contestId];
   if(!c||c.off){V.view="contests";render();return;}
@@ -19774,16 +20086,20 @@ function renderContestDetail(app){
     play:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>'
   };
   const sub=V._contestSub||null,W=CONTEST_SHOW[c.id]||{ballot:[],killers:[]};
-  const head=(t,right,act)=>'<header class="cx-nav"><button data-action="'+act+'" aria-label="Back">'+CI.back+'<b>'+t+'</b></button>'+(right?'<span id="cx-nav-r">'+right+'</span>':'')+'</header>';
+  const head=(t,right,act,btn)=>'<header class="cx-nav"><button data-action="'+act+'" aria-label="Back">'+CI.back+'<b>'+t+'</b></button>'+(right?'<span id="cx-nav-r">'+right+'</span>':'')+(btn?'<button class="rt" data-action="'+btn[0]+'">'+btn[1]+'</button>':'')+'</header>';
   const wireBack=(sel,fn)=>{const b=app.querySelector('[data-action="'+sel+'"]');if(b)b.addEventListener('click',fn);};
   // "Practice" always opens a fresh go; notes from the last one are in the notebook
-  const goPractice=q=>{const D=V._contestData||{};if(q)V._contestTTQ=q;if(q||(D.phase==='done'&&!D.loading&&!D.error))V._contestData={};V._contestState='practice';V._contestSub=null;render();};
+  const goPractice=q=>{const D=V._contestData||{};_ctHush();V._ctReady=false;V._ctRoomOpen=false;V._ctPlan=null;V._ctKnown=!!q;V._contestScriptMode='record';if(q)V._contestTTQ=q;if(q||(D.phase==='done'&&!D.loading&&!D.error))V._contestData={};V._contestState='practice';V._contestSub=null;render();};
   const more=(t,b)=>'<details class="cx-more"><summary>'+t+CI.chev+'</summary><div>'+b+'</div></details>';
 
   let h='<div class="fade-up ct cx cx-'+c.id+(sub==='killers'?' ct-fit':'')+'" style="'+ccVars+'">';
 
   // ── SUB-PAGES (one topic each) ──
-  if(sub){
+  if(sub==='moments'||sub==='moment'){
+    const L=(V._contestData||{}).moments||[],i=V._ctMom||0;
+    if(!L.length){V._contestSub=null;render();return;}
+    h+=sub==='moments'?_ctMomentsHtml(c,head('K’s notes','','ct-sub-back')):_ctMomentHtml(c,head(L.length>1?'Moment '+(i+1)+' of '+L.length:'K’s notes','','ct-sub-back',i<L.length-1?['ct-mom-next','Next']:null));
+  }else if(sub){
     if(sub==='killers'){
       const n=W.killers.length;
       h+=head('Contest killers','1 of '+n,'contest-sub-back');
@@ -19838,7 +20154,7 @@ function renderContestDetail(app){
     return;
   }
 
-  if(state==="guide"){
+  if(sub){/* drawn above */}else if(state==="guide"){
     h+=head('Contests','','contest-back');
     h+='<div class="cx-hero">'+_ctObj(W.obj)+'<div class="cx-top"><h1>'+(W.name2||cName)+'</h1><small>'+c.time.min+' to '+c.time.max+' minutes</small></div></div>';
     h+='<button class="cx-h" data-ct-sub="ballot">The ballot, in plain words'+CI.chev+'</button>';
@@ -19849,22 +20165,16 @@ function renderContestDetail(app){
     h+='<div class="cx-two">'+sq('killers','bomb','Contest killers',W.killers.length+' to avoid')+(W.champs?sq('champs','cup','Why they won',W.champs.length+' speeches'):sq('topics','questions','Questions','Pick one, answer it'))+'</div>';
     h+='<div class="cx-dock"><button class="cx-btn" data-action="contest-practice">Practice</button></div>';
   }else{
-    h+=head('Practice',cName,'contest-to-guide');
+    const CD=V._contestData||{},idle=!CD.phase||CD.phase==='ready',fresh=c.id==='international'&&!V._ctReady;
+    if(c.id==='tabletopics'&&!V._contestTTQ)V._contestTTQ=TT_CONTEST_TOPICS[Math.floor(Math.random()*TT_CONTEST_TOPICS.length)];
+    if(idle&&(fresh||V._ctRoomOpen))h+=_ctSetupHtml(c,head(cName,'',V._ctRoomOpen?'ct-room-back':'contest-to-guide'));
+    else if(idle&&_ctWrites(c))h+=_ctWriteHtml(c,head(cName,'','ct-back',_ctStage(c)==='full'?['ct-speak','Record it']:null));
+    else if(idle)h+=_ctSpeakHtml(c,head(cName,'','ct-back',_ctR?null:c.id==='international'?['ct-paste','Paste script']:['ct-room',(S.contestRoom||{}).level&&_ctLevels(c).includes(S.contestRoom.level)?S.contestRoom.level+' contest':'Which contest?']));
+    else h+=head('K’s notes',cName,'contest-to-guide');
 
-    // Practice — recording + AI
-    const CD=V._contestData||{};
-
-    // TT Contest: show a question to answer
+    // TT Contest
     if(c.id==="tabletopics"){
-      if(!V._contestTTQ){
-        V._contestTTQ=TT_CONTEST_TOPICS[Math.floor(Math.random()*TT_CONTEST_TOPICS.length)];
-      }
-      if(!CD.phase||CD.phase==="ready"){
-        h+='<div class="ct-qcard"><div class="ct-qrow"><span class="ct-kick" style="color:var(--cc-hi)">Your question</span><button class="ct-ib sm" data-action="contest-tt-shuffle" aria-label="Different question"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>';
-        h+='<p class="q" id="contest-tt-q">'+escHtml(V._contestTTQ)+'</p>';
-        h+='<div class="ct-note">No prep time — contest rules. Read it, tap the mic, answer.</div></div>';
-        h+=_ctTiming(c)+_ctMic(false);
-        if(!aiOn)h+='<div class="ttp-ai-off-note">Connect AI in ✨ AI Settings for contest-level coaching.</div>';
+      if(idle){
       }else if(CD.phase==="done"){
         // Show question above results
         h+=_ctCtx('You answered',escHtml(V._contestTTQ),'','');
@@ -19876,7 +20186,7 @@ function renderContestDetail(app){
           h+=renderSessionHistory(contestKey,c.color);
           h+='<button class="ct-btn ct-btn-g" data-action="contest-again">Try another question</button>';
         }else if(CD.error){
-          h+=renderAIError(CD.error,CD.transcript?'contest-retry':null);
+          h+=renderAIError(CD.error,CD.transcript||CD.redo?'contest-retry':null)+(CD.transcript||CD.redo?'':'<button class="cx-btn q" style="margin-top:12px" data-action="ct-redo">Record again</button>');
         }
       }
     }else if(c.id==="evaluation"){
@@ -19927,7 +20237,7 @@ function renderContestDetail(app){
           h+='<div class="cn cn-in fade-up">'+_cnNotesHtml(CD.result,{contest:true})+'</div>';
           h+='<button class="ct-btn ct-btn-g" data-action="contest-again">Try another speech</button>';
         }else if(CD.error){
-          h+=renderAIError(CD.error,CD.transcript?'contest-retry':null);
+          h+=renderAIError(CD.error,CD.transcript||CD.redo?'contest-retry':null)+(CD.transcript||CD.redo?'':'<button class="cx-btn q" style="margin-top:12px" data-action="ct-redo">Record again</button>');
         }
       }else if(evalSpeech){
         // Recording UI — speech context shown above
@@ -19944,36 +20254,12 @@ function renderContestDetail(app){
             h+='<div class="cn cn-in fade-up">'+_cnNotesHtml(CD.result,{contest:true})+'</div>';
             h+='<button class="ct-btn ct-btn-g" data-action="contest-again">Try another speech</button>';
           }else if(CD.error){
-            h+=renderAIError(CD.error,CD.transcript?'contest-retry':null);
+            h+=renderAIError(CD.error,CD.transcript||CD.redo?'contest-retry':null)+(CD.transcript||CD.redo?'':'<button class="cx-btn q" style="margin-top:12px" data-action="ct-redo">Record again</button>');
           }
         }
       }
     }else{
-      // International — generic recording, no question/speech
-      // International Speech — title + key message input
-      if(!CD.phase||CD.phase==="ready"){
-        if(c.id==="international"){
-          h+='<div class="ct-fld"><span class="ct-kick">Your speech <span style="text-transform:none;letter-spacing:0;font-weight:600">· optional</span></span>';
-          h+='<input id="contest-speech-title" placeholder="Title" value="'+escHtml(V._contestSpeechTitle||"")+'">';
-          h+='<input id="contest-key-msg" class="ct-fld-2" placeholder="Your one message" value="'+escHtml(V._contestKeyMsg||"")+'"></div>';
-
-          // K focus card — shown when coming from session history follow-up
-          if(_ctFu(c)){
-            h+=_renderKFocusCard(V._contestPrevFeedback,'contest');
-            h+='<div class="ps-followup-badge" style="margin-bottom:10px">↩ Follow-up — K will compare with your previous attempt</div>';
-          }
-
-          // ── Record / Paste Script toggle ──
-          const scriptMode=V._contestScriptMode||'record';
-          h+='<div class="ct-lv"><button class="'+(scriptMode==='record'?'on':'')+'" data-action="contest-mode-record">Record</button><button class="'+(scriptMode==='paste'?'on':'')+'" data-action="contest-mode-paste">Paste script</button></div>';
-          h+='<div id="contest-paste-panel" style="display:'+(scriptMode==='paste'?'block':'none')+';margin-bottom:12px">';
-          h+='<textarea class="ct-ta" id="contest-script-input" placeholder="Paste your speech script here..." rows="8">'+escHtml(V._contestScript||'')+'</textarea>';
-          h+='<button class="ct-btn ct-btn-p" id="contest-script-submit">Get coaching notes</button>';
-          h+='</div>';
-        }
-        h+='<div id="contest-timer-card"'+(V._contestScriptMode==='paste'?' style="display:none"':'')+'>'+_ctTiming(c)+'</div>';
-        h+=_ctMic(V._contestScriptMode==='paste');
-        if(!aiOn)h+='<div class="ttp-ai-off-note">Connect AI in ✨ AI Settings for contest-specific feedback.</div>';
+      if(idle){
       }else if(CD.phase==="done"){
         if(CD.loading){
           h+='<div class="cn cn-in">'+_cnLoadingHtml()+'</div>';
@@ -19982,10 +20268,10 @@ function renderContestDetail(app){
             h+='<div class="ps-followup-badge" style="margin-bottom:8px">↩ Follow-up — K will compare with your previous attempt</div>';
           }
           h+='<div class="cn cn-in fade-up">'+_cnNotesHtml(CD.result,{contest:true})+'</div>';
-          h+='<div class="ct-acts"><button class="ct-btn ct-btn-g" data-action="contest-fresh">New speech</button><button class="ct-btn ct-btn-g" data-action="contest-followup">Try again</button>';
+          h+='<div class="ct-acts"><button class="ct-btn ct-btn-g" data-action="contest-fresh">New speech</button><button class="ct-btn ct-btn-g" data-action="contest-followup">'+(!CD.elapsed?'New version':'Try again')+'</button>';
           h+='</div>';
         }else if(CD.error){
-          h+=renderAIError(CD.error,CD.transcript?'contest-retry':null);
+          h+=renderAIError(CD.error,CD.transcript||CD.redo?'contest-retry':null)+(CD.transcript||CD.redo?'':'<button class="cx-btn q" style="margin-top:12px" data-action="ct-redo">Record again</button>');
         }
       }
     }
@@ -20012,7 +20298,14 @@ function renderContestDetail(app){
   // Back
   const _cb=app.querySelector('[data-action="contest-back"]');
   if(_cb)_cb.addEventListener("click",()=>{V.view="contests";V._contestData={};V._contestSub=null;render();});
-  wireBack('contest-to-guide',()=>{V._contestState='guide';V._contestSub=null;render();});
+  wireBack('contest-to-guide',()=>{_ctHush();V._contestState='guide';V._contestSub=null;render();});
+  wireBack('ct-sub-back',()=>{_ctHush();V._contestSub=sub==='moment'&&(V._contestData.moments||[]).length>1?'moments':null;render();});
+  wireBack('ct-room-back',()=>{V._ctRoomOpen=false;render();});
+  wireBack('ct-redo',()=>{V._contestData={};render();});
+  wireBack('ct-back',()=>{
+    if(_ctR){if(_ctR.phase==='rec'&&_ctR.sec>10&&!confirm('Stop here? This recording won’t be kept.'))return;if(_ctR.phase!=='wait')V._ctKnown=true;_ctDrop();render();return;}
+    if(c.id==='international')V._ctReady=false;else V._contestState='guide';render();});
+  _ctWire(app,c);
   wireBack('contest-practice',()=>goPractice());
   const openSub=(k,o)=>{Object.assign(V,{_contestCrit:0,_contestKill:0},o||{});V._contestSub=k;render();};
   app.querySelectorAll('[data-ct-sub]').forEach(b=>b.addEventListener('click',()=>openSub(b.dataset.ctSub)));
@@ -20137,24 +20430,6 @@ function renderContestDetail(app){
   const micBtn=app.querySelector('[data-action="contest-mic"]');
   if(micBtn)_contestWireMic(micBtn,c);
 
-  // Record/Paste mode toggle
-  // Contest record/paste mode — toggle DOM directly, no render
-  const recBtn=app.querySelector('[data-action="contest-mode-record"]');
-  const pasteBtn=app.querySelector('[data-action="contest-mode-paste"]');
-  const contestPastePanel=app.querySelector('#contest-paste-panel');
-  const contestMic=app.querySelector('.ct-mic');
-  const contestTimerCard=app.querySelector('#contest-timer-card');
-  function setContestMode(mode){
-    V._contestScriptMode=mode;
-    if(recBtn){recBtn.classList.toggle('active',mode==='record');recBtn.classList.toggle('on',mode==='record');}
-    if(pasteBtn){pasteBtn.classList.toggle('active',mode==='paste');pasteBtn.classList.toggle('on',mode==='paste');}
-    if(contestPastePanel)contestPastePanel.style.display=mode==='paste'?'block':'none';
-    if(contestMic)contestMic.style.display=mode==='paste'?'none':'';
-    if(contestTimerCard)contestTimerCard.style.display=mode==='paste'?'none':'';
-  }
-  if(recBtn)recBtn.addEventListener('click',()=>setContestMode('record'));
-  if(pasteBtn)pasteBtn.addEventListener('click',()=>setContestMode('paste'));
-
   // Script input — save as typed
   const scriptInput=app.querySelector('#contest-script-input');
   if(scriptInput)scriptInput.addEventListener('input',()=>{V._contestScript=scriptInput.value;});
@@ -20163,7 +20438,8 @@ function renderContestDetail(app){
   const scriptSubmit=app.querySelector('#contest-script-submit');
   if(scriptSubmit)scriptSubmit.addEventListener('click',()=>{
     const script=scriptInput?scriptInput.value.trim():'';
-    if(!script){alert('Please paste your script first.');return;}
+    if(!script){if(scriptInput)scriptInput.focus();return;}
+    Object.assign(_ctA,{blob:null,pcm:null,scan:null,at:null,again:null});
     V._contestData={phase:'done',transcript:script,loading:true,result:null,error:null};
     render();
     _contestRunEval(c,script);
@@ -20175,19 +20451,10 @@ function renderContestDetail(app){
   const msgInput=app.querySelector('#contest-key-msg');
   if(msgInput)msgInput.addEventListener('input',()=>{V._contestKeyMsg=msgInput.value;});
 
-  // TT contest shuffle
-  const ttShuffle=app.querySelector('[data-action="contest-tt-shuffle"]');
-  if(ttShuffle)ttShuffle.addEventListener("click",()=>{
-    const remaining=TT_CONTEST_TOPICS.filter(q=>q!==V._contestTTQ);
-    V._contestTTQ=remaining[Math.floor(Math.random()*remaining.length)];
-    const el=document.getElementById("contest-tt-q");
-    if(el)el.textContent=V._contestTTQ;
-  });
-
   // Again — reset data and question for TT
   const againBtn=app.querySelector('[data-action="contest-again"]');
   if(againBtn)againBtn.addEventListener("click",()=>{
-    V._contestData={};
+    V._contestData={};V._ctKnown=false;_ctHush();
     if(c.id==="tabletopics"){
       const remaining=TT_CONTEST_TOPICS.filter(q=>q!==V._contestTTQ);
       V._contestTTQ=remaining[Math.floor(Math.random()*remaining.length)];
@@ -20203,21 +20470,22 @@ function renderContestDetail(app){
     V._contestPrevTranscript=_CD.transcript||"";
     V._contestPrevFeedback=(_CD.result||"").replace(/<[^>]+>/g,"").trim();
     V._contestIsFollowup=true;
-    V._contestHistoryFocus=_coachBuckets(_CD.result||"").buckets.action||null;V._contestFuKey=_ctKey(c);
+    V._contestHistoryFocus=_coachBuckets(_CD.result||"").buckets.action||null;V._contestFuKey=_ctKey(c);V._ctKnown=true;V._ctReady=true;V._ctPlan=null;_ctHush();
     V._contestData={};window.scrollTo(0,0);render();
   });
   const cFreshBtn=app.querySelector('[data-action="contest-fresh"]');
   if(cFreshBtn)cFreshBtn.addEventListener("click",()=>{
     V._contestPrevTranscript="";V._contestPrevFeedback=null;V._contestIsFollowup=false;V._contestFuKey=null;
-    V._contestData={};render();
+    V._ctReady=false;V._ctPlan=null;V._contestScript="";V._contestSpeechTitle="";V._contestKeyMsg="";_ctHush();
+    V._contestData={};window.scrollTo(0,0);render();
   });
   const cFollowupBtn=app.querySelector('[data-action="contest-followup"]');
   if(cFollowupBtn)cFollowupBtn.addEventListener("click",()=>{
     const _CD=V._contestData||{};
     V._contestPrevTranscript=_CD.transcript||"";
     V._contestPrevFeedback=(_CD.result||"").replace(/<[^>]+>/g,"").trim();
-    V._contestIsFollowup=true;V._contestFuKey=_ctKey(c);
-    V._contestData={};render();
+    V._contestIsFollowup=true;V._contestFuKey=_ctKey(c);V._ctKnown=true;V._ctReady=true;V._ctPlan=null;_ctHush();
+    V._contestData={};window.scrollTo(0,0);render();
   });
 }
 
@@ -20274,7 +20542,7 @@ function _contestWireMic(btn,c){
       try{
         const mimeType=MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":"audio/mp4";
         audioBlobType=mimeType;
-        const mr=new MediaRecorder(stream,{mimeType});
+        const mr=new MediaRecorder(stream,_recOpts(mimeType));
         mr.ondataavailable=e=>{if(e.data&&e.data.size>0)audioChunks.push(e.data);};
         mr.start(1000);
         mediaRecorder=mr;
@@ -20327,7 +20595,7 @@ async function _contestRunEval(c,transcript){
   const cData=V._contestData;
   if(!c||!transcript){return;}
   const ballotLines=c.criteria.map(cr=>cr.label+' '+cr.pct+'%:\nOfficial: '+cr.desc+'\nWhat it actually means: '+cr.plain).join('\n\n');
-  const sys="You are K, a Toastmasters contest coach: honest, warm and brief.\n\nIf the transcript is very short — under 30 words, mostly silence, or clearly incomplete — reply with exactly: \"No worries, let's give it another go.\" Nothing else.\n\nCONTEST COACHING PRINCIPLES:\n- The ballot is the law. Every point of feedback must map to a ballot criterion. Don't coach things that don't affect placement.\n- CONTEST KILLERS: Going overtime (automatic disqualification). Too many ideas — one theme, fully committed. An opening that doesn't grab. A close that doesn't earn the opening. Characters with no dramatic function. A title that describes rather than intrigues.\n- WORLD CHAMPION STANDARD: One governing adjective — ONE emotional truth the whole speech serves. A 'special something' — a prop, a callback, a repeated phrase, a circular close — something that sticks beyond the room. Simplicity moves; complexity impresses but doesn't win. The speech should land in any culture, any room.\n- You cannot see or hear them. Comment only on what the transcript reveals: content, structure, language, theme clarity.\n\nACTUAL BALLOT — "+c.name+" ("+c.time.min+"\u2013"+c.time.max+" minutes):\n"+ballotLines+"\n\nReply in EXACTLY these four sections. No markdown. Begin with '📋 BALLOT CHECK:':\n\n📋 BALLOT CHECK: …\n\n✅ WHAT WORKED: …\n\n⚠️ CONTEST GAP: …\n\n💡 ONE ACTION: …\n\nUnder 180 words for the four sections.";
+  const sys="You are K, a Toastmasters contest coach: honest, warm and brief.\n\nIf the transcript is very short — under 30 words, mostly silence, or clearly incomplete — reply with exactly: \"No worries, let's give it another go.\" Nothing else.\n\nCONTEST COACHING PRINCIPLES:\n- The ballot is the law. Every point of feedback must map to a ballot criterion. Don't coach things that don't affect placement.\n- CONTEST KILLERS: Going overtime (automatic disqualification). Too many ideas — one theme, fully committed. An opening that doesn't grab. A close that doesn't earn the opening. Characters with no dramatic function. A title that describes rather than intrigues.\n- WORLD CHAMPION STANDARD: One governing adjective — ONE emotional truth the whole speech serves. A 'special something' — a prop, a callback, a repeated phrase, a circular close — something that sticks beyond the room. Simplicity moves; complexity impresses but doesn't win. The speech should land in the room it is written for.\n- You cannot see or hear them. Comment only on what the transcript reveals: content, structure, language, theme clarity.\n\nACTUAL BALLOT — "+c.name+" ("+c.time.min+"\u2013"+c.time.max+" minutes):\n"+ballotLines+"\n\nReply in EXACTLY these four sections. No markdown. Begin with '📋 BALLOT CHECK:':\n\n📋 BALLOT CHECK: …\n\n✅ WHAT WORKED: …\n\n⚠️ CONTEST GAP: …\n\n💡 ONE ACTION: …\n\nUnder 180 words for the four sections.";
   const istt=c.id==="tabletopics";
   const isEval=c.id==="evaluation";
   const isIntl=c.id==="international";
@@ -20342,10 +20610,11 @@ async function _contestRunEval(c,transcript){
     +(keyMsg?"\nSpeaker's intended key message: "+keyMsg+"\nCoach whether the speech actually delivered this message — was it clear, was it earned, did everything serve it?":"")
     +(evalSp?"\nSpeech being evaluated: \""+evalSp.title+"\" by "+evalSp.speaker+" ("+evalSp.duration+", "+evalSp.level+")"+(evalSp.transcript?"\n\nFull speech transcript:\n"+evalSp.transcript:(evalSp.synopsis?"\nSpeech synopsis: "+evalSp.synopsis:""))+"\n\nWhat to watch for in this speech: "+evalSp.note:"")
     +(genSp?"\nSpeech being evaluated: \""+genSp.title+"\" ("+genSp.level+" — AI-generated for practice)\n\nFull speech text:\n"+genSp.text:"")
-    +(()=>{const [lo,hi]=_ctLimits(c),e=cData.elapsed||0;return e?"\nTime: "+_psClock(e)+". Contest limits: "+_psClock(lo)+" to "+_psClock(hi)+". "+(e<lo||e>hi?"OUTSIDE the limits, which means disqualification. CONTEST GAP and ONE ACTION must both be about "+(e<lo?"which part to grow":"which part to cut")+" to get back inside.":"Inside the limits."):"\nThis is a pasted script, not spoken yet. Do not comment on time.";})()
+    +(()=>{const [lo,hi]=_ctLimits(c),e=cData.elapsed||0;return e?"\nTime: "+_psClock(e)+". Contest limits: "+_psClock(lo)+" to "+_psClock(hi)+". "+(e<lo||e>hi?"OUTSIDE the limits, which means disqualification. CONTEST GAP and ONE ACTION must both be about "+(e<lo?"which part to grow":"which part to cut")+" to get back inside.":"Inside the limits."):"\nThis is written, not spoken yet.";})()
+    +(()=>{const h=_ctHeard(c,cData.elapsed||0,_wc(transcript)),at=_ctA.at;if(!h)return"";const s=at&&at.find(x=>x.e>h.a);return"\nMeasured from the recording: "+h.wpm+" words a minute. Longest stretch without a one-second pause: "+h.run+" seconds"+(s?", starting near \""+s.x.trim().split(/\s+/).slice(0,8).join(" ")+"\"":"")+". Use this only in the Voice part of a K STAGE line, if it fits, as plain advice (take a breath before this line). Never write the numbers.";})()
     +"\n\n"+(isEval?"Evaluation transcript:\n":"Speech transcript:\n")+transcript;
   const champPrinciples=istt
-    ?"\n\nChampionship standard for TT answers:\n- Commit to a clear stance in the first sentence — no throat-clearing\n- One anchor idea the answer returns to (like a motif)\n- A close that echoes the opening — the audience feels completion\n- The answer travels — it would work in any room, any culture\n- The angle is unexpected — every other contestant in the room got the same question. What would they NOT have said?\n- Under 2 minutes, every sentence earning its place"
+    ?"\n\nChampionship standard for TT answers:\n- Commit to a clear stance in the first sentence — no throat-clearing\n- One anchor idea the answer returns to (like a motif)\n- A close that echoes the opening — the audience feels completion\n- The answer lands with the people in front of them\n- The angle is unexpected — every other contestant in the room got the same question. What would they NOT have said?\n- Under 2 minutes, every sentence earning its place"
     :(isEval
       ?"\n\nYou are coaching the EVALUATOR — not commenting on the speech they evaluated. The evaluator just watched the speech listed above and delivered a 2-3 minute CRC evaluation. Score them on:\n1. Did they identify SPECIFIC moments from the speech, or give generic feedback?\n2. Did they evaluate against what THIS speech was actually trying to do?\n3. Was their recommendation actionable and concept-first?\n4. Did the evaluation itself stand out? At contest level, every evaluator commends, recommends, commends. The winners say something only THEY could have said about that specific speech.\n5. Did their delivery feel like coaching — sensitive, encouraging — or clinical?"
       :"");
@@ -20358,8 +20627,10 @@ async function _contestRunEval(c,transcript){
   const userMsgWithHistory=userMsg+(historyCtx?'\n'+historyCtx:'')+nbContext('speech')+followupCtx;
 
   try{
-    const lay=_psParseLayout(await callCoach(sys+champPrinciples+_ctLayoutPrompt(c),userMsgWithHistory,{maxTokens:1150,featureId:"ps-eval"})),res=lay.text;
-    V._contestData={...cData,loading:false,result:res,lay,_nxOpen:{}};
+    const wn=_wc(transcript),raw=await callCoach(sys+champPrinciples+_ctRoomPrompt(c)+_ctLayoutPrompt(c)+_ctStagePrompt(c,wn,cData.elapsed||0)+_ctMomentPrompt(c,wn),userMsgWithHistory,{maxTokens:1700,featureId:"ps-eval"});
+    const mo=_ctMoments(_ctOwnLine(raw,transcript),transcript),lay=_psParseLayout(mo.text),res=lay.text;
+    if(V._contestData!==cData&&!(V._contestData||{}).loading)return; // they moved on to something else
+    V._contestData={...cData,loading:false,result:res,lay,moments:mo.list,stage:_ctStage(c),_nxOpen:{}};
     // Save session
     const elapsed=cData.elapsed||0;
     const words=_wc(transcript);
@@ -21289,7 +21560,7 @@ function psStart(timerOnly){
         PS.micStream=stream;
         PS.audioChunks=[];
         try{
-          const mr=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported("audio/webm")?'audio/webm':'audio/mp4'});
+          const mr=new MediaRecorder(stream,_recOpts(MediaRecorder.isTypeSupported("audio/webm")?'audio/webm':'audio/mp4'));
           mr.ondataavailable=e=>{if(e.data&&e.data.size>0)PS.audioChunks.push(e.data);};
           mr.start(1000);
           PS.mediaRecorder=mr;
@@ -23830,7 +24101,7 @@ function _ctLimits(c){return [c.id==='tabletopics'?60:c.time.min*60-30,c.time.ma
 function _ctTimeLine(c,secs,words){
   const [lo,hi]=_ctLimits(c),range='<span>'+c.time.min+' to '+c.time.max+' min</span>';
   if(secs)return '<div class="nx-st"><b class="'+(secs<lo||secs>hi?'red':'green')+'">'+_psClock(secs)+(secs<lo?' · under the '+_psClock(lo)+' limit':secs>hi?' · over the '+_psClock(hi)+' limit':' · inside the limits')+'</b>'+range+'</div>';
-  if(!words)return '';
+  if(!words||(c.id==='international'&&(V._contestData||{}).stage==='outline'))return '';
   const r=words/140*60;return '<div class="nx-st"><b class="'+(r<lo||r>hi?'amber':'green')+'">~'+_psClock(r)+' read aloud'+(r<lo?' · may be too short':r>hi?' · may be too long':'')+'</b>'+range+'</div>';
 }
 function _ctLayoutPrompt(c){
@@ -23839,15 +24110,15 @@ function _ctLayoutPrompt(c){
 
 THE HEART OF THIS APP: helping people become storytellers. ${ev?'A great evaluation tells the speaker the story of what their speech did, moment by moment, and leaves them wanting to try again.':'Judges remember a person, a place, a moment. Look for where that is alive in this '+thing+', and coach the next step in telling it.'} Never invent a story, a detail or a feeling for them.
 
-TONE: You are on their side. They are brave enough to compete. Be honest about what costs points and kind in how you say it. Never sharp, clever or sarcastic about their words, never "badly", "collapses", "throws away". Never guess how many points something costs, and never say it lost or will score low: say what is still waiting to be won. Do not mention an audience or a room: they practised alone. No fake praise either: if little worked, say so gently and point to the seed that is there. Everyday English for second-language speakers. No jargon, no idioms, no dashes.
+TONE: You are on their side. They are brave enough to compete. Be honest about what costs points and kind in how you say it. Never sharp, clever or sarcastic about their words, never "badly", "collapses", "throws away". Never guess how many points something costs, and never say it lost or will score low: say what is still waiting to be won. Never say how an audience reacted: they practised alone. No fake praise either: if little worked, say so gently and point to the seed that is there. Everyday English for second-language speakers. No jargon, no idioms, no dashes.
 
 HOW TO WRITE THE SECTIONS (this replaces anything different above):
 - BALLOT CHECK: one short sentence for each criterion.${ev?'':' For Delivery write only: "I only get your words, not your voice." Never judge or guess delivery, pacing or voice.'}
 - WHAT WORKED: two sentences at most, about one real moment, spoken to "you".
 - CONTEST GAP: three short sentences at most, about ONE thing. Name the part, then what a judge would feel there.
-- ONE ACTION is mandatory, never leave it out. Exactly this form: 💡 ONE ACTION: <what to do, 9 words at most>: "<one sentence they could actually say, 20 words at most>" <one short sentence on which part of the ballot it helps>
-  Example of the form: ${ev?'💡 ONE ACTION: Point to the exact spot: "After you said the word home, wait two seconds before you move on." It helps Recommendations, because they can try it on Monday.':'💡 ONE ACTION: Finish on the letter, then stop: "She had kept every letter." It helps Content, because the story closes itself.'}
-  The quoted sentence must be truthful. ${ev?'It is something they could say to the speaker about this speech, naming a real moment from it.':'Their own words are best: quote a line they already have, moved or cut. Only if they need a new line, start from THEIR words and stop at … so they finish it.'} Never write their feeling, thought or lesson for them, and never make up an event, an object or a fact, not even as an example. If the best fix is to cut or stop earlier, quote the sentence they should stop on. Never use square brackets. Only one quotation here.
+- ONE ACTION is mandatory, never leave it out. Exactly this form: 💡 ONE ACTION: <what to do, 9 words at most>: "<${ev?'one sentence they could actually say, 20 words at most':'one line of THEIRS, copied word for word, 20 words at most: the line to stay on, move, end on or cut'}>" <one short sentence on which part of the ballot it helps${ev?'':', or one question that helps them find the missing detail'}>
+  Example of the form: ${ev?'💡 ONE ACTION: Point to the exact spot: "After you said the word home, wait two seconds before you move on." It helps Recommendations, because they can try it on Monday.':'💡 ONE ACTION: Finish on the letter, then stop: "She had kept every letter." It helps Content, because the story closes itself. Another: 💡 ONE ACTION: Stay longer on this moment: "He never wrote back." What did you do that evening?'}
+  The quoted sentence must be truthful. ${ev?'It is something they could say to the speaker about this speech, naming a real moment from it.':'Never write a new line for them, not even the start of one: the story is theirs. If a detail is missing, ask for it.'} Never write their feeling, thought or lesson for them, and never make up an event, an object or a fact, not even as an example. If the best fix is to cut or stop earlier, quote the sentence they should stop on. Never use square brackets. Only one quotation here.
 - If the time is outside the limits given below, that is disqualification: say it kindly in CONTEST GAP and make it the ONE ACTION. Otherwise do not mention time.
 
 MORE LINES FOR THE APP, after everything else, each on one line, exactly in these forms. Keep the labels and the criterion names in English.
@@ -23857,7 +24128,7 @@ K CARD: <one sentence from you to them on where the points are waiting, 15 words
 K BALLOT: ${c.criteria.map(x=>x.label+' = '+(x.label==='Delivery'?'unheard':'<strong or waiting> @ "<why, a short natural sentence of 8 words at most, about THIS '+thing+'>"')).join(' ; ')}
 - strong = this part already does its job well. waiting = something here could clearly be better. Each must agree with what you wrote in BALLOT CHECK, and the reason must explain the word you chose. Write the reasons the way you would say them to a friend, for example "The coffee makes your point for you", never as clipped notes. Be honest: most first tries have both.
 K KEYS: <2 to 4 short phrases separated by |, copied exactly from K BEST and from the ONE ACTION sentence, that should be bold>
-Write nothing else after these lines.`;
+No other sections, headings or remarks, before or after. Write nothing else after these lines, except any K STAGE lines asked for below.`;
 }
 function _ctCardsHtml(raw){
   const CD=V._contestData||{},L=CD.lay,c=CONTEST_DATA[V._contestId];if(!L||!c)return '';
@@ -23869,12 +24140,15 @@ function _ctCardsHtml(raw){
     h+=_nxWorked(L.best,b.worked,text);
     const W={g:'Strong',o:'Points to win',n:'Not heard'};
     const rows=c.criteria.map(cr=>{
-      if(cr.label==='Delivery')return [cr,'n','I only get your words, not your voice'];
+      if(cr.label==='Delivery'){const hd=_ctHeard(c,CD.elapsed||0,_wc(text));return hd?[cr,'n',_ctHeardLine(c,hd),'Measured']:[cr,'n',CD.elapsed?'I only get your words, not your voice':'That comes when you say it out loud','Not heard'];}
+      if(cr.label==='Language'&&CD.stage==='outline'&&!CD.elapsed)return [cr,'n','That comes with the draft','Later'];
       const x=(L.ballot||[]).find(y=>y.l.slice(0,5).toLowerCase()===cr.label.slice(0,5).toLowerCase());
       return x?[cr,x.ok?'g':'o',x.t]:[cr,'',''];});
-    const draw=(L.ballot||[]).length?'<div class="ct-s" aria-hidden="true">'+rows.map(r=>'<div class="'+(r[1]||'n')+'" style="flex:'+r[0].pct+'">'+r[0].pct+'</div>').join('')+'</div><div class="ct-b">'+rows.map(r=>'<div class="'+r[1]+'"><b>'+escHtml(r[0].label)+'</b><em>'+(W[r[1]]||'')+'</em>'+(r[2]?'<small>'+escHtml(_nxCurl(r[2]))+'</small>':'')+'</div>').join('')+'</div>':'';
+    const draw=(L.ballot||[]).length?'<div class="ct-s" aria-hidden="true">'+rows.map(r=>'<div class="'+(r[1]||'n')+'" style="flex:'+r[0].pct+'">'+r[0].pct+'</div>').join('')+'</div><div class="ct-b">'+rows.map(r=>'<div class="'+r[1]+'"><b>'+escHtml(r[0].label)+'</b><em>'+(r[3]||W[r[1]]||'')+'</em>'+(r[2]?'<small>'+escHtml(_nxCurl(r[2]))+'</small>':'')+'</div>').join('')+'</div>':'';
     if(b.gap||b.ballot||draw)h+=_nxCard('i','te','📋 Ballot check',(L.card&&L.card.line?'<p>'+_nxMark(dot(L.card.line))+'</p>':p(_coachSplitSentences(b.gap||b.ballot)[0]))+draw,(b.gap?'<p><b>Contest gap:</b> '+escHtml(_nxCurl(b.gap))+'</p>':'')+(draw?'<p class="sc-note">The numbers are what each part is worth on the judges’ ballot, not a score from me.</p>':p(b.ballot)));
-    if(b.action)h+=_nxPriority(b.action,'💡 Next rehearsal · One priority','contest-followup-focus','Go again with this focus',c.id==='evaluation'?'':text);
+    const mo=CD.moments||[];
+    if(mo.length)h+='<button class="cx-life" data-action="ct-moments">'+(mo.length>1?_ctStageSvg(mo):'')+'<span><b>'+(mo.length>1?['','','Two','Three'][mo.length]+' moments to bring to life':'One moment to bring to life')+'</b><small>'+(mo.length>1?'Where to stand, and what to do on each line':'“'+_ctQ(mo[0].q)+'”')+'</small></span>'+CX_CHEV+'</button>';
+    if(b.action)h+=_nxPriority(b.action,'💡 '+(CD.stage&&!CD.elapsed&&c.id==='international'?'Next version':'Next rehearsal')+' · One priority','contest-followup-focus',CD.stage&&!CD.elapsed&&c.id==='international'?'Revise with this focus':'Go again with this focus',c.id==='evaluation'?'':text);
     return '<div class="kc" data-lt-keep>'+h+'</div>';
   }finally{TTP.keys=keep[0];TTP._nxOpen=keep[1];}
 }
