@@ -2,9 +2,9 @@
 import sys,math;sys.path.insert(0,'.')
 from common import *
 side,out,res,smp,font=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
-W,H,T,RR=1.755,2.25,.075,.17
+W,H,T,RR=1.755,2.25,.075,.195
 s=reset(936,1200,smp,res);F=side=='front'
-body=mat('b','#0B3F20' if F else '#07080a',0,.46 if F else .42,0,bump=.14 if F else .16,bscale=240)
+body=mat('b','#0B3F20' if F else '#07080a',0,.46 if F else .42,0,bump=.14 if F else .035,bscale=420)
 next(x for x in body.node_tree.nodes if x.type=='BSDF_PRINCIPLED').inputs['Specular IOR Level'].default_value=.22 if F else .16
 foil=mat('f','#8FDB62',1,.25);fine=mat('g','#4FA23A',1,.34);edge=mat('e','#6FBF4A',1,.22)
 def rr(w,h,r,z=0,notch=0):
@@ -42,7 +42,7 @@ if F:
         wires('r%d'%k,[q for q in L if len(q)>3],.0042-.0018*f,m)
     bpy.ops.mesh.primitive_cylinder_add(radius=.085,depth=.012,vertices=96,location=(cx,cy,Z+.004));d=bpy.context.object;d.data.materials.append(foil);bb=d.modifiers.new('b','BEVEL');bb.width=.005;bb.segments=3
 else:
-    wires('o',[rr(W-.2,H-.2,RR-.06,Z)],.0075,foil);txt('?',1.95,0,-.02)
+    txt('?',2.15,0,-.03)
 c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=H;co=bpy.data.objects.new('c',c);bpy.context.collection.objects.link(co);co.location=(0,0,9);s.camera=co
 light((-2.2,3.2,4.2),(-.2,.5,0),2.2,150 if F else 210,'#F2FFE6',sy=3)
 light((-1.5,1.0,7.5),(-.3,.45,0),1.6,120 if F else 90,'#F4FFEA',sy=1.6)
